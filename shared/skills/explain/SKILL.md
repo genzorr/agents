@@ -1,6 +1,6 @@
 ---
 name: explain
-description: Build clear, evidence-grounded in-chat explanations of a change, codebase, architecture, or technical concept, using concrete examples and a native interactive visual when it materially improves understanding and the host provides one. Do not use as the primary workflow for correctness review, debugging, architecture critique, or an exportable diagram artifact.
+description: Give a quick system map or a deeper evidence-grounded in-chat explanation of a change, codebase, architecture, or technical concept, using concrete examples and a native interactive visual when it materially improves understanding and the host provides one. Do not use as the primary workflow for correctness review, debugging, architecture critique, or an exportable diagram artifact.
 ---
 
 # Explain
@@ -10,9 +10,13 @@ Make the target usable in the reader's head: they should be able to describe the
 ## Scope and routing
 
 - Explain owns the narrative and the evidence trail. It is read-only unless the user separately asks for a change; an explanation request does not authorize source edits, untrusted execution, publication, or external writes.
-- Use `zoom-out` for a quick system map without a teaching sequence, `review-change` for a correctness or security verdict, `architecture-review` for architecture critique or refactoring opportunities, and `prototype` for a throwaway design question. Use `archify` when the requested deliverable is an exportable technical diagram artifact.
+- Use `review-change` for a correctness or security verdict, `architecture-review` for architecture critique or refactoring opportunities, and `prototype` for a throwaway design question. Use `archify` when the requested deliverable is an exportable technical diagram artifact.
 - Route destination-specific Figma or image-generation work only when the user requests that destination and the host exposes the capability. Explain still owns the evidence-backed narrative around the result.
 - Ask a clarification only when competing interpretations would materially change the answer. Otherwise state the bounded assumption and continue; do not require a fixed opening contract, mode, or reference-loading sequence.
+
+## Give a quick map when requested
+
+Trace one representative action from its entry to the owner of the effect. Name relevant callers, the important boundary or side effect, and the next file or check the reader can use. A quick orientation can stop there. Expand the causal explanation when the request asks what changes in a different case or how a failure is handled.
 
 ## Build the explanation
 

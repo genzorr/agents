@@ -38,7 +38,7 @@ One adapter remains a hypothetical seam. Add a port or platform abstraction only
 
 Use a short project-local capability contract only when implementation depends on resolving more than one entrypoint, durable state, authority, lifecycle, reconciliation, a public or asynchronous boundary, or user-visible stale/degraded behavior. For ordinary contained changes, record that no contract is needed.
 
-When needed, resolve the contract through `grill-with-docs`. If implementation depends on the result, capture it durably in project documentation or through `harness-record` before implementing; do not leave it only in chat. Include only fields that affect implementation or acceptance:
+When the contract is unsettled, use `prepare-change` where available or resolve the same questions from the current project evidence. Capture decisions the implementation depends on in the source owner’s spec and, when needed, through the active project record writer before implementing. Include only fields that affect implementation or acceptance:
 
 - capability and observable outcome;
 - current and planned entrypoints, including repair or administrative paths;

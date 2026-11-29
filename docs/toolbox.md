@@ -4,12 +4,16 @@ The [project guide](project-foundations.md) works without installed skills. Use 
 
 | Your task | Start here | What it leaves to the project |
 | --- | --- | --- |
-| Settle an unsettled behavior or plan | [Prepare Change](../codex/skills/prepare-change/SKILL.md) | Actual promises, deciding actor, sufficient examples and continuation authority; settled fixes proceed directly |
+| Settle an unsettled behavior or plan | [Prepare Change](../codex/skills/prepare-change/SKILL.md) in Codex or Claude | Actual promises, deciding actor, sufficient examples and continuation authority; settled fixes proceed directly |
+| Find where work enters and who owns the effect | [Explain](../shared/skills/explain/SKILL.md) | One representative path and a next file or check |
+| Investigate a failure or fix an obvious build break | [Diagnose](../codex/skills/diagnose/SKILL.md) or its [Claude counterpart](../claude/skills/diagnose/SKILL.md) | Proportionate investigation and verification within the request |
 | Review a delivered change or docs topic | [Review Change](../codex/skills/review-change/SKILL.md) or its [Claude counterpart](../claude/skills/review-change/SKILL.md) | Whole target versus fix scope, actual independent-review requirement and acceptance |
 | Supervise one separate owner | [Codex Orchestrate Feature](../codex/skills/orchestrate-feature/SKILL.md) or [Pi counterpart](../pi/skills/orchestrate-feature/SKILL.md) | Real runtime topology, authority, callback and acceptance contract |
 | Use authorized native assistance | [Codex Orchestrate Workers](../codex/skills/orchestrate-workers/SKILL.md) or [Pi counterpart](../pi/skills/orchestrate-workers/SKILL.md) | Existing execution/acceptance owner, scoped delegation and shared resources |
 
 The [request examples](orchestration-prompts.md) distinguish direct work, preparation-only work and a supervised owner. BB's runtime-specific skill stays at BB's maintained source; provider counterparts are complete procedures with real differences, not overlays. A task list neither activates absent tools nor authorizes agent creation.
+
+For older prompts, route Fix Build to Diagnose or ordinary repair, Zoom Out to Explain, and a design challenge from Grill With Docs to Prepare Change. Start preparation in Claude with `/prepare-change`. A settled repair can proceed directly under its existing mandate.
 
 ## Existing procedures and provider configuration
 

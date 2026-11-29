@@ -185,20 +185,6 @@
       "tags": ["domain:technical-learning", "role:driver"]
     },
     {
-      "id": "fix-build",
-      "kind": "skill",
-      "platforms": ["codex", "claude"],
-      "owner": "agents",
-      "source": {
-        "codex": "codex/skills/fix-build",
-        "claude": "claude/skills/fix-build"
-      },
-      "install_target": {
-        "codex": "skills/fix-build",
-        "claude": "skills/fix-build"
-      }
-    },
-    {
       "id": "goal-prompt",
       "kind": "skill",
       "platforms": ["codex", "claude"],
@@ -210,20 +196,6 @@
       "install_target": {
         "codex": "skills/goal-prompt",
         "claude": "skills/goal-prompt"
-      }
-    },
-    {
-      "id": "grill-with-docs",
-      "kind": "skill",
-      "platforms": ["codex", "claude"],
-      "owner": "agents",
-      "source": {
-        "codex": "codex/skills/grill-with-docs",
-        "claude": "claude/skills/grill-with-docs"
-      },
-      "install_target": {
-        "codex": "skills/grill-with-docs",
-        "claude": "skills/grill-with-docs"
       }
     },
     {
@@ -318,13 +290,15 @@
     {
       "id": "prepare-change",
       "kind": "skill",
-      "platforms": ["codex"],
+      "platforms": ["codex", "claude"],
       "owner": "agents",
       "source": {
-        "codex": [{"path": "codex/skills/prepare-change", "target": "skills/prepare-change"}, {"path": "docs/project-foundations.md", "target": "skills/prepare-change/docs/project-foundations.md"}, {"path": "docs/project-documents.md", "target": "skills/prepare-change/docs/project-documents.md"}, {"path": "docs/project-work.md", "target": "skills/prepare-change/docs/project-work.md"}, {"path": "docs/project-maintenance.md", "target": "skills/prepare-change/docs/project-maintenance.md"}, {"path": "docs/project-foundations-examples.md", "target": "skills/prepare-change/docs/project-foundations-examples.md"}, {"path": "docs/project-gardening.md", "target": "skills/prepare-change/docs/project-gardening.md"}, {"path": "docs/project-guide-distribution.md", "target": "skills/prepare-change/docs/project-guide-distribution.md"}, {"path": "docs/context-file-authoring.md", "target": "skills/prepare-change/docs/context-file-authoring.md"}, {"path": "docs/claim-discipline.md", "target": "skills/prepare-change/docs/claim-discipline.md"}, {"path": "docs/skill-authoring-principles.md", "target": "skills/prepare-change/docs/skill-authoring-principles.md"}, {"path": "docs/experiment-protocol-readout-contract.md", "target": "skills/prepare-change/docs/experiment-protocol-readout-contract.md"}, {"path": "docs/examples/shelf-report/AGENTS.md", "target": "skills/prepare-change/docs/examples/shelf-report/AGENTS.md"}, {"path": "docs/examples/shelf-report/README.md", "target": "skills/prepare-change/docs/examples/shelf-report/README.md"}, {"path": "docs/examples/shelf-report/docs/architecture.md", "target": "skills/prepare-change/docs/examples/shelf-report/docs/architecture.md"}, {"path": "docs/examples/shelf-report/docs/development.md", "target": "skills/prepare-change/docs/examples/shelf-report/docs/development.md"}, {"path": "docs/examples/shelf-report/docs/export-stock-report.md", "target": "skills/prepare-change/docs/examples/shelf-report/docs/export-stock-report.md"}, {"path": "docs/examples/shelf-report/history/bug-07/input.csv", "target": "skills/prepare-change/docs/examples/shelf-report/history/bug-07/input.csv"}, {"path": "docs/examples/shelf-report/history/bug-07/record.md", "target": "skills/prepare-change/docs/examples/shelf-report/history/bug-07/record.md"}, {"path": "docs/examples/shelf-report/history/bug-07/report-after.md", "target": "skills/prepare-change/docs/examples/shelf-report/history/bug-07/report-after.md"}, {"path": "docs/examples/shelf-report/history/bug-07/report-before.md", "target": "skills/prepare-change/docs/examples/shelf-report/history/bug-07/report-before.md"}, {"path": "docs/examples/shelf-report/history/change-12-low-stock.md", "target": "skills/prepare-change/docs/examples/shelf-report/history/change-12-low-stock.md"}, {"path": "docs/examples/shelf-report/history/export-v1.md", "target": "skills/prepare-change/docs/examples/shelf-report/history/export-v1.md"}, {"path": "docs/examples/shelf-report/samples/stock.csv", "target": "skills/prepare-change/docs/examples/shelf-report/samples/stock.csv"}]
+        "codex": [{"path": "codex/skills/prepare-change", "target": "skills/prepare-change"}, {"path": "docs/project-foundations.md", "target": "skills/prepare-change/docs/project-foundations.md"}, {"path": "docs/project-documents.md", "target": "skills/prepare-change/docs/project-documents.md"}, {"path": "docs/project-work.md", "target": "skills/prepare-change/docs/project-work.md"}, {"path": "docs/project-maintenance.md", "target": "skills/prepare-change/docs/project-maintenance.md"}, {"path": "docs/project-foundations-examples.md", "target": "skills/prepare-change/docs/project-foundations-examples.md"}, {"path": "docs/project-gardening.md", "target": "skills/prepare-change/docs/project-gardening.md"}, {"path": "docs/project-guide-distribution.md", "target": "skills/prepare-change/docs/project-guide-distribution.md"}, {"path": "docs/context-file-authoring.md", "target": "skills/prepare-change/docs/context-file-authoring.md"}, {"path": "docs/claim-discipline.md", "target": "skills/prepare-change/docs/claim-discipline.md"}, {"path": "docs/skill-authoring-principles.md", "target": "skills/prepare-change/docs/skill-authoring-principles.md"}, {"path": "docs/experiment-protocol-readout-contract.md", "target": "skills/prepare-change/docs/experiment-protocol-readout-contract.md"}, {"path": "docs/examples/shelf-report/AGENTS.md", "target": "skills/prepare-change/docs/examples/shelf-report/AGENTS.md"}, {"path": "docs/examples/shelf-report/README.md", "target": "skills/prepare-change/docs/examples/shelf-report/README.md"}, {"path": "docs/examples/shelf-report/docs/architecture.md", "target": "skills/prepare-change/docs/examples/shelf-report/docs/architecture.md"}, {"path": "docs/examples/shelf-report/docs/development.md", "target": "skills/prepare-change/docs/examples/shelf-report/docs/development.md"}, {"path": "docs/examples/shelf-report/docs/export-stock-report.md", "target": "skills/prepare-change/docs/examples/shelf-report/docs/export-stock-report.md"}, {"path": "docs/examples/shelf-report/history/bug-07/input.csv", "target": "skills/prepare-change/docs/examples/shelf-report/history/bug-07/input.csv"}, {"path": "docs/examples/shelf-report/history/bug-07/record.md", "target": "skills/prepare-change/docs/examples/shelf-report/history/bug-07/record.md"}, {"path": "docs/examples/shelf-report/history/bug-07/report-after.md", "target": "skills/prepare-change/docs/examples/shelf-report/history/bug-07/report-after.md"}, {"path": "docs/examples/shelf-report/history/bug-07/report-before.md", "target": "skills/prepare-change/docs/examples/shelf-report/history/bug-07/report-before.md"}, {"path": "docs/examples/shelf-report/history/change-12-low-stock.md", "target": "skills/prepare-change/docs/examples/shelf-report/history/change-12-low-stock.md"}, {"path": "docs/examples/shelf-report/history/export-v1.md", "target": "skills/prepare-change/docs/examples/shelf-report/history/export-v1.md"}, {"path": "docs/examples/shelf-report/samples/stock.csv", "target": "skills/prepare-change/docs/examples/shelf-report/samples/stock.csv"}],
+        "claude": [{"path": "codex/skills/prepare-change/SKILL.md", "target": "skills/prepare-change/SKILL.md"}, {"path": "codex/skills/prepare-change/references", "target": "skills/prepare-change/references"}, {"path": "docs/project-foundations.md", "target": "skills/prepare-change/docs/project-foundations.md"}, {"path": "docs/project-documents.md", "target": "skills/prepare-change/docs/project-documents.md"}, {"path": "docs/project-work.md", "target": "skills/prepare-change/docs/project-work.md"}, {"path": "docs/project-maintenance.md", "target": "skills/prepare-change/docs/project-maintenance.md"}, {"path": "docs/project-foundations-examples.md", "target": "skills/prepare-change/docs/project-foundations-examples.md"}, {"path": "docs/project-gardening.md", "target": "skills/prepare-change/docs/project-gardening.md"}, {"path": "docs/project-guide-distribution.md", "target": "skills/prepare-change/docs/project-guide-distribution.md"}, {"path": "docs/context-file-authoring.md", "target": "skills/prepare-change/docs/context-file-authoring.md"}, {"path": "docs/claim-discipline.md", "target": "skills/prepare-change/docs/claim-discipline.md"}, {"path": "docs/skill-authoring-principles.md", "target": "skills/prepare-change/docs/skill-authoring-principles.md"}, {"path": "docs/experiment-protocol-readout-contract.md", "target": "skills/prepare-change/docs/experiment-protocol-readout-contract.md"}, {"path": "docs/examples/shelf-report/AGENTS.md", "target": "skills/prepare-change/docs/examples/shelf-report/AGENTS.md"}, {"path": "docs/examples/shelf-report/README.md", "target": "skills/prepare-change/docs/examples/shelf-report/README.md"}, {"path": "docs/examples/shelf-report/docs/architecture.md", "target": "skills/prepare-change/docs/examples/shelf-report/docs/architecture.md"}, {"path": "docs/examples/shelf-report/docs/development.md", "target": "skills/prepare-change/docs/examples/shelf-report/docs/development.md"}, {"path": "docs/examples/shelf-report/docs/export-stock-report.md", "target": "skills/prepare-change/docs/examples/shelf-report/docs/export-stock-report.md"}, {"path": "docs/examples/shelf-report/history/bug-07/input.csv", "target": "skills/prepare-change/docs/examples/shelf-report/history/bug-07/input.csv"}, {"path": "docs/examples/shelf-report/history/bug-07/record.md", "target": "skills/prepare-change/docs/examples/shelf-report/history/bug-07/record.md"}, {"path": "docs/examples/shelf-report/history/bug-07/report-after.md", "target": "skills/prepare-change/docs/examples/shelf-report/history/bug-07/report-after.md"}, {"path": "docs/examples/shelf-report/history/bug-07/report-before.md", "target": "skills/prepare-change/docs/examples/shelf-report/history/bug-07/report-before.md"}, {"path": "docs/examples/shelf-report/history/change-12-low-stock.md", "target": "skills/prepare-change/docs/examples/shelf-report/history/change-12-low-stock.md"}, {"path": "docs/examples/shelf-report/history/export-v1.md", "target": "skills/prepare-change/docs/examples/shelf-report/history/export-v1.md"}, {"path": "docs/examples/shelf-report/samples/stock.csv", "target": "skills/prepare-change/docs/examples/shelf-report/samples/stock.csv"}]
       },
       "install_target": {
-        "codex": "skills/prepare-change"
+        "codex": "skills/prepare-change",
+        "claude": "skills/prepare-change"
       },
       "tags": ["role:helper", "domain:planning"]
     },
@@ -607,20 +581,6 @@
       "install_target": {
         "codex": "skills/tdd",
         "claude": "skills/tdd"
-      }
-    },
-    {
-      "id": "zoom-out",
-      "kind": "skill",
-      "platforms": ["codex", "claude"],
-      "owner": "agents",
-      "source": {
-        "codex": "codex/skills/zoom-out",
-        "claude": "claude/skills/zoom-out"
-      },
-      "install_target": {
-        "codex": "skills/zoom-out",
-        "claude": "skills/zoom-out"
       }
     }
   ],

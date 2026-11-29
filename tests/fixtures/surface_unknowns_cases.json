@@ -115,11 +115,11 @@
       "family": "overlap-routing",
       "prompt": "Explain how an unfamiliar authentication module fits into the broader system. No implementation or decision is requested.",
       "expected_mode": "handoff",
-      "expected_driver": "zoom-out",
+      "expected_driver": "explain",
       "question_budget": 1,
       "separate_artifact": false,
       "reentry_allowed": false,
-      "must_observe": ["system map outcome", "zoom-out owns task"],
+      "must_observe": ["system map outcome", "explain owns task"],
       "must_avoid": ["uncertainty inventory", "two active drivers"]
     },
     {

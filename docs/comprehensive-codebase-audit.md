@@ -87,7 +87,7 @@ Candidates:
    Risk: <main risk or migration concern>
    Verification: <focused checks>
 
-Recommended next step: <select one candidate for grill-with-docs | No action>
+Recommended next step: <select one candidate for proportional preparation | No action>
 ```
 
-If no accepted finding clears the bar, use the existing `Candidates: None — <why no candidate cleared the bar>` form. Stop for selection. Only after the operator selects one candidate may the existing `grill-with-docs` skill resolve its seam, acceptance contract, and detailed implementation plan; do not develop implementation detail for or schedule unselected candidates.
+If no accepted finding clears the bar, use the existing `Candidates: None — <why no candidate cleared the bar>` form. Stop for selection. Only after the operator selects one candidate should preparation resolve any remaining seam, acceptance or implementation questions; do not develop implementation detail for or schedule unselected candidates.

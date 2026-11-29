@@ -12,7 +12,7 @@ description: Prepare a development change when intended behavior, success eviden
 
 ## Read what the change needs to do
 
-Read how the result will be used, the affected current spec, relevant source and prior decisions. Resolve repository facts and ordinary reversible technical choices yourself. Separate existing promises, proposed behavior and implementation suggestions. A linked spec or filled template alone establishes neither correctness nor usefulness.
+Read how the result will be used, the affected current spec, relevant source and prior decisions. Resolve repository facts and ordinary reversible technical choices yourself. Separate existing promises, proposed behavior and implementation suggestions. Test a disputed design with an ordinary example and the smallest failure case that could change the decision. When evidence is missing, name what would distinguish the options and use the cheapest appropriate check, prototype or consultation. Retain an unresolved choice with its owner and evidence needed if it cannot be resolved yet.
 
 Ask the person responsible when a choice would change the intended result or require permission you do not have. Explain the known facts, your recommendation and its consequences. Continue work that does not depend on the answer. For example, adding a filter must preserve an existing promise to validate the whole input; filtering alone is no reason to reopen that promise.
 
@@ -22,7 +22,7 @@ Use the existing spec/task and concrete ordinary, boundary and failure examples 
 
 ## Plan the work and check the risks
 
-Plan the results, dependencies and checks. Include resources, environment, recovery and stop limits where they affect the work. Preserve scientific freezes, privacy, permission for external/destructive actions and the project's review requirements. Use existing project records; this method requires no universal form or new task tree.
+Plan the results, dependencies and checks. Include resources, environment, recovery and stop limits where they affect the work. Preserve scientific freezes, privacy, permission for external/destructive actions and the project's review requirements. Use the project's active record writer. Follow the workspace's current entry when task history is separate from source. Leave continuing behavior in the source owner's spec and record an agreed decision or next action in the existing task. This method requires no universal form or new task tree.
 
 Creating an independent reviewer requires explicit permission to delegate that review and supported tools. When review is requested or required and authorized, use a fresh independent context for each substantive request, including correction review; clarification can retain its issued report's context. An advisor who shaped the result cannot certify it. If required review is unavailable, report what is missing. Do not claim that review is complete or take a step that requires it; continue other authorized work. Self-review is not independent review, and optional advice creates no extra approval gate.
 
