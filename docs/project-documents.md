@@ -88,6 +88,8 @@ Separate current design from proposed design. A documentation edit can describe 
 
 For a Docker build change, use the [rebuild example](docker-rebuilds.md) to check cache behavior and adapt the smoke check to the project's image.
 
+For a change to diagnostic events or stalled log delivery, use [diagnostic logging](logging-diagnostics/README.md) and keep the project's actual acknowledgment, loss and recovery policy in its operations guidance.
+
 Document a command where the reader needs it, with its working directory, prerequisites, inputs, outputs and success/failure signals. Say whether it reads, writes, starts a service or consumes a significant resource. Put a real operational boundary before the command that needs it.
 
 The example's [development page](examples/shelf-report/docs/development.md) shows setup, export, checks and diagnosis in one place. Its commands are explicitly fictional. In a real project, obtain commands from its launcher, package configuration, help, tests and operating docs; verify the applicable ones when authorized. If you cannot verify a platform or environment, say exactly what remains unverified.

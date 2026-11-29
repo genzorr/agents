@@ -87,7 +87,6 @@ class AgentsConsolidationTest(unittest.TestCase):
         by_id = {asset.id: asset for asset in assets if asset.kind == "skill"}
         portable = {
             "design-experiment",
-            "logging-optimize",
             "review-experiment",
             "skill-lifecycle",
         }

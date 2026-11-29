@@ -5,6 +5,7 @@ The [project guide](project-foundations.md) works without installed skills. Use 
 | Your task | Start here | What it leaves to the project |
 | --- | --- | --- |
 | Edit a Dockerfile or diagnose a slow rebuild | [Check a Docker image rebuild](docker-rebuilds.md) | Supported builder, context, dependency inputs and runtime smoke command |
+| Change diagnostic events or handle a stalled log sink | [Improve diagnostic logging](logging-diagnostics/README.md) | Operator queries, loss and delivery policy, durable record owner |
 | Settle an unsettled behavior or plan | [Prepare Change](../codex/skills/prepare-change/SKILL.md) in Codex or Claude | Actual promises, deciding actor, sufficient examples and continuation authority; settled fixes proceed directly |
 | Find where work enters and who owns the effect | [Explain](../shared/skills/explain/SKILL.md) | One representative path and a next file or check |
 | Investigate a failure or fix an obvious build break | [Diagnose](../codex/skills/diagnose/SKILL.md) or its [Claude counterpart](../claude/skills/diagnose/SKILL.md) | Proportionate investigation and verification within the request |
@@ -47,4 +48,4 @@ CODEX_HOME="$HOME/.codex" python3 scripts/install-codex-permissions.py --approve
 
 `--configure-thread-bridge` patches the existing bridge server's created-task defaults and approval mode. `--configure-app-defaults` patches only `apps._default`. `--approve-codex-app-tools` approves the bundled Codex App MCP tools that otherwise prompt. Each option preserves unrelated app, tool, and MCP settings. See the [bridge and permission configuration contract](codex-thread-bridge.md).
 
-The former `docker-optimize` invocation is replaced by the Docker rebuild page. Existing owned copies are retired through an explicit prune of the shared Agents home and the Claude home. Codex, Devin and Pi discover the shared copy and their provider installers leave it to the shared installer. [Update and prune](installation.md#update-prune-or-remove)
+The former `docker-optimize` and `logging-optimize` invocations now have on-demand pages in the table above. Existing owned copies are retired through an explicit prune of the shared Agents home and the Claude home. Codex, Devin and Pi discover the shared copy and their provider installers leave it to the shared installer. [Update and prune](installation.md#update-prune-or-remove)
