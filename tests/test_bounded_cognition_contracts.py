@@ -346,5 +346,44 @@ class BoundedCognitionContractsTest(unittest.TestCase):
             self.assertIn(behavior, text)
 
 
+    def test_lifecycle_intake_is_version_bound_and_fail_closed(self) -> None:
+        skill_lifecycle = (REPO_ROOT / "shared" / "skills" / "skill-lifecycle" / "SKILL.md").read_text(encoding="utf-8")
+        policy = (REPO_ROOT / "docs" / "skill-lifecycle-policy.md").read_text(encoding="utf-8")
+        for phrase in ("version-bound evidence route", "candidate as evidence, not a verdict", "session-harvester-owned materializer", "`insufficient_evidence`"):
+            self.assertIn(phrase, skill_lifecycle)
+        for phrase in (
+            "proposal-only evidence source, not a lifecycle decision",
+            "This intake route accepts `session-analysis-4`",
+            "must map exactly to `add`, `change`, `slim`, `merge`, `deprecate`, `remove`, or `keep + watch`",
+            "Only `actionable` may proceed to the normal lifecycle threshold assessment",
+            "`asset_inventory.py materialize`",
+            "fresh external-scratch output",
+            "never hard-code a checkout path, reimplement the digest algorithm",
+            "A current digest mismatch invalidates the proposal instead of silently rebasing it",
+            "Use categorical findings plus `insufficient_evidence`; never compute an aggregate grade",
+            "The session-analysis path has no per-skill invocation telemetry",
+            "separate aggregate `usage_evidence.py` path",
+            "Neither silence, absent exact events, nor zero aggregate observations establishes disuse",
+        ):
+            self.assertIn(phrase, policy)
+        for dimension in ("discovery or invocation quality", "instruction adherence", "execution efficiency and rework", "observed outcome quality", "evidence coverage and attribution confidence"):
+            self.assertIn(dimension, policy)
+
+    def test_scalable_mechanism_tie_break_has_matching_constraints(self) -> None:
+        for path in ("codex/AGENTS.md", "claude/rules/think-before-coding.md"):
+            text = (REPO_ROOT / path).read_text(encoding="utf-8")
+            ladder = text.index("reuse-before-build ladder")
+            tie_break = text.index("when candidate designs otherwise satisfy", ladder)
+            self.assertGreater(tie_break, ladder, path)
+            for phrase in (
+                "correctness, safety, authority, proportional-proof, cost, latency, and maintainability constraints",
+                "stronger models, search, learning, evaluation, or compute",
+                "task-specific heuristics",
+                "does not override domain invariants, deterministic checks, or bounded task-specific logic",
+                "does not license a new evaluator, judge, corpus, runner, dependency, or abstraction",
+            ):
+                self.assertIn(phrase, text, path)
+
+
 if __name__ == "__main__":
     unittest.main()

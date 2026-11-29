@@ -467,21 +467,16 @@ class PiAssetsTest(unittest.TestCase):
         assets = load_catalog(ROOT)
         pi_ids = {a.id for a in assets if a.kind == "skill" and "pi" in a.platforms}
         shared_ids = {a.id for a in assets if a.kind == "skill" and "agents" in a.platforms}
-        self.assertEqual(pi_ids, {"integrate-research", "review-change", "ask-pro", "answer-pro", "distill-source", "diagnose", "explain", "architecture-review", "surface-unknowns", "archify", "text-prune", "orchestrate-feature", "orchestrate-workers"})
+        self.assertEqual(pi_ids, {"integrate-research", "review-change", "ask-pro", "answer-pro", "distill-source", "diagnose", "explain", "architecture-review", "surface-unknowns", "archify", "orchestrate-feature", "orchestrate-workers"})
         self.assertFalse(pi_ids & shared_ids)
         self.assertEqual({p.parent.name for p in (self.home / "skills").glob("*/SKILL.md")}, pi_ids)
         self.assertEqual((self.home / "skills/distill-source/SKILL.md").read_bytes(), (ROOT / "codex/skills/distill-source/SKILL.md").read_bytes())
-        for identity, source in (("architecture-review", "codex/skills/architecture-review"), ("archify", "codex/skills/archify"), ("surface-unknowns", "shared/skills/surface-unknowns"), ("text-prune", "shared/skills/text-prune")):
+        for identity, source in (("architecture-review", "codex/skills/architecture-review"), ("archify", "codex/skills/archify"), ("surface-unknowns", "shared/skills/surface-unknowns")):
             expected = inventory(ROOT / source)
             if identity == "architecture-review":
                 for name in ("multi-entrypoint-capability-review", "whole-system-review", "comprehensive-codebase-audit"):
                     path = ROOT / "docs" / f"{name}.md"
                     expected[f"docs/{name}.md"] = (stat.S_IMODE(path.stat().st_mode), path.read_bytes())
-            if identity == "text-prune":
-                for target, item in catalog_desired_files(ROOT, assets, "pi").items():
-                    prefix = f"skills/{identity}/docs/"
-                    if target.startswith(prefix):
-                        expected[target.removeprefix(f"skills/{identity}/")] = (item.mode, item.source.read_bytes())
             self.assertEqual(inventory(self.home / "skills" / identity), expected)
         for deferred in ("tdd", "ask-oracle"):
             self.assertFalse((self.home / "skills" / deferred).exists())
