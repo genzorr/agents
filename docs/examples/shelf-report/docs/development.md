@@ -13,15 +13,16 @@ uv run shelf-report export samples/stock.csv --output report.md
 
 `uv sync` prepares the project environment; `uv run` selects it. Callers need no separate activation instruction. The export reads the sample and creates or replaces `report.md`. Use an output path you own, especially during development. [The README](../README.md#try-the-ordinary-path) shows the filtered result; [the spec](export-stock-report.md) owns exact behavior and exit codes.
 
-For the workshop's actual stock, use the workshop's persistent data directory outside the source checkout. The operator puts the host's absolute directory in optional `AGENTS.local.md`; in the command below, set `SHELF_DATA` to that directory first. Keep the required CSV there in `inputs/stock.csv` and create `reports/last-good.md` there on the first real export. The directory stays private to the workshop.
+For the workshop's actual stock, use the workshop's private persistent data directory outside the source checkout. The operator puts the host's absolute directory in optional `AGENTS.local.md`. Set `SHELF_DATA` to that directory, keep the required CSV in `inputs/stock.csv` and create the `reports/` directory before the first real export. A successful export writes `reports/last-good.md`.
 
 Choose a local filesystem that supports same-directory replacement and use one writer per report destination. A scheduled export and a manual export to `reports/last-good.md` must run separately. See [EXP-3](export-stock-report.md#EXP-3).
 
 ```sh
+mkdir -p "${SHELF_DATA:?set the workshop data directory}/reports" &&
 uv run shelf-report export "${SHELF_DATA:?set the workshop data directory}/inputs/stock.csv" --output "$SHELF_DATA/reports/last-good.md"
 ```
 
-The exporter creates the report parent when needed and stages publication beside the destination. Use a different output filename for each concurrent preview. The sample command is a local, rebuildable preview. Shelf Report has no service database or release store.
+The exporter stages publication beside the destination. Use a different output filename for each concurrent preview. The sample command is a local, rebuildable preview. Shelf Report has no service database or release store.
 
 ## Checks
 
