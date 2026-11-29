@@ -92,6 +92,8 @@ The example's [development page](examples/shelf-report/docs/development.md) show
 
 When every caller must activate the same environment, generate the same prerequisite or remember an ordering rule, make the existing project command handle that preparation where practical. Keep task-specific input paths and resource choices explicit. Repeating shell preparation in prompts and skills gives future users more opportunities to get it wrong.
 
+For a Docker build change, use the [rebuild example](docker-rebuilds.md) to check cache behavior and adapt the smoke check to the project's image.
+
 ## Write the agent entry last
 
 Once the project docs exist, write the small entry that routes work to them. Include the boundaries a contributor must encounter before acting even if they have no private globals. A useful route says, “Before changing export behavior, read the export spec; use the development page for the CLI checks.” “Read the docs” leaves the reader to guess.

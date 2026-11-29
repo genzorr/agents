@@ -5,6 +5,7 @@ Agents maintains this collection under `docs/`. Copy these paths together, prese
 ```text
 project-foundations.md
 project-documents.md
+docker-rebuilds.md
 project-work.md
 project-maintenance.md
 project-foundations-examples.md
