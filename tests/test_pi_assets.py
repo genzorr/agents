@@ -17,7 +17,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from scripts.agent_catalog import CatalogError, desired_files as catalog_desired_files, load_catalog, validate_catalog
+from scripts.agent_catalog import CatalogError, load_catalog, validate_catalog
 
 ROOT = Path(__file__).resolve().parents[1]
 HARNESS_PI_REPO = Path(os.environ.get("HARNESS_PI_REPO", str(ROOT.parent / "harness-pi-support")))
