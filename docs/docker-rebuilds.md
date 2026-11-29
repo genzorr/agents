@@ -12,11 +12,13 @@ Use a separate build stage if compilers, development dependencies or generated i
 
 ## Prove source-only and dependency rebuilds
 
-This small Linux example uses Docker with BuildKit and `ubuntu:22.04` available to the selected builder. It uses no package network during the build. Run it from a new empty directory as a shell block. It creates a local image tag and leaves its build cache available. The dependency step copies a version marker to stand in for an install.
+This small Linux example uses Docker Buildx with a single-platform builder that can load its result into the local image store and already has access to `ubuntu:22.04`. It uses no package network during the build. Run it from a new empty directory as a shell block. It creates a local image tag and leaves its build cache available. The dependency step copies a version marker to stand in for an install.
 
 ```sh
 set -eu
-tag="docker-rebuild-demo:$(date +%s)-$$"
+run_id=$(od -An -N 8 -tx1 /dev/urandom | tr -d ' \n')
+test "${#run_id}" -eq 16
+tag="docker-rebuild-demo:$run_id"
 
 cat > Dockerfile <<'DOCKERFILE'
 FROM ubuntu:22.04
@@ -41,7 +43,7 @@ write_app() {
 }
 
 build() {
-    docker build --pull=false --network=none --progress=plain -t "$tag" .
+    docker buildx build --load --pull=false --network=none --progress=plain -t "$tag" .
 }
 
 write_dependency 1
@@ -51,7 +53,7 @@ write_app v2
 build
 write_dependency 2
 build
-docker run --rm --network=none "$tag"
+docker run --rm --pull=never --network=none "$tag"
 printf 'Local image: %s\n' "$tag"
 ```
 

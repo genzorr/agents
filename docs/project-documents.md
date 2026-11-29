@@ -86,13 +86,13 @@ Separate current design from proposed design. A documentation edit can describe 
 
 ## Write commands people can use
 
+For a Docker build change, use the [rebuild example](docker-rebuilds.md) to check cache behavior and adapt the smoke check to the project's image.
+
 Document a command where the reader needs it, with its working directory, prerequisites, inputs, outputs and success/failure signals. Say whether it reads, writes, starts a service or consumes a significant resource. Put a real operational boundary before the command that needs it.
 
 The example's [development page](examples/shelf-report/docs/development.md) shows setup, export, checks and diagnosis in one place. Its commands are explicitly fictional. In a real project, obtain commands from its launcher, package configuration, help, tests and operating docs; verify the applicable ones when authorized. If you cannot verify a platform or environment, say exactly what remains unverified.
 
 When every caller must activate the same environment, generate the same prerequisite or remember an ordering rule, make the existing project command handle that preparation where practical. Keep task-specific input paths and resource choices explicit. Repeating shell preparation in prompts and skills gives future users more opportunities to get it wrong.
-
-For a Docker build change, use the [rebuild example](docker-rebuilds.md) to check cache behavior and adapt the smoke check to the project's image.
 
 ## Write the agent entry last
 
