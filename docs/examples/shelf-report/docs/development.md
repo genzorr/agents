@@ -15,6 +15,8 @@ uv run shelf-report export samples/stock.csv --output report.md
 
 For the workshop's actual stock, use the workshop's persistent data directory outside the source checkout. The operator puts the host's absolute directory in optional `AGENTS.local.md`; in the command below, set `SHELF_DATA` to that directory first. Keep the required CSV there in `inputs/stock.csv` and create `reports/last-good.md` there on the first real export. The directory stays private to the workshop.
 
+Choose a local filesystem that supports same-directory replacement and use one writer per report destination. A scheduled export and a manual export to `reports/last-good.md` must run separately. See [EXP-3](export-stock-report.md#EXP-3).
+
 ```sh
 uv run shelf-report export "${SHELF_DATA:?set the workshop data directory}/inputs/stock.csv" --output "$SHELF_DATA/reports/last-good.md"
 ```
