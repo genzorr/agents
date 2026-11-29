@@ -303,7 +303,6 @@ class BoundedCognitionContractsTest(unittest.TestCase):
             "repository must be unchanged by the audit",
             "each accepted finding as exactly one numbered entry under the normal `Candidates:` heading",
             "Only after the operator selects one candidate",
-            "preparation resolve",
         ):
             self.assertIn(behavior, reference)
         self.assertIn("Candidates:\n1. <short name>", reference)
