@@ -268,7 +268,7 @@ class GoalSolLunaResearchContractsTest(unittest.TestCase):
         self.assertIn("If absent/unavailable, preserve the required review as pending", workers)
         self.assertIn("only when review is active", workers)
         self.assertIn("references/independent-reviewer-protocol.md", workers)
-        self.assertIn("an implementer/advisor who shaped the candidate cannot fill it", workers)
+        self.assertIn("An independent reviewer must have had no part in shaping the candidate", workers)
         protocol = self.read("codex/skills/orchestrate-workers/references/independent-reviewer-protocol.md")
         self.assertIn("only an authorized task-scoped waiver removes it", protocol)
         self.assertIn("read-only/no-delegation instructions", protocol)
