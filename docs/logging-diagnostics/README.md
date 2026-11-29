@@ -10,7 +10,7 @@ Prefer the existing logger and event format. Use stable names, units and correla
 
 A device capture loop can keep per-device failure state, hand off an initial failure and a recovery with a suppressed-repeat count, and let another worker own sink I/O. In this example a bounded queue drops the newest transition on overflow. The drop counter is observable, but both transitions for an episode can be lost. The worker retries the same pending event after one injected error before sink commit.
 
-Run the example from the logging guide’s directory with Python 3.
+Run the [capture example](capture_backpressure.py) from the logging guide’s directory with Python 3.
 
 ```sh
 python3 capture_backpressure.py
