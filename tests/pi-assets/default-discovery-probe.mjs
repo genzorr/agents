@@ -34,14 +34,14 @@ if (!model) throw new Error('Static native test model is unavailable');
 const { session } = await createAgentSession({ cwd: project, agentDir, modelRuntime, model, resourceLoader: loader, settingsManager, sessionManager: SessionManager.inMemory(project), tools: [] });
 try {
   // Public queue expansion does not start a turn or request provider credentials.
-  await session.steer('/skill:text-prune Tighten the supplied synthetic paragraph.');
-  const [textPruneExpansion] = session.getSteeringMessages();
+  await session.steer('/skill:review-change Review the supplied synthetic result.');
+  const [reviewChangeExpansion] = session.getSteeringMessages();
   const orchestrationExpansions = {};
   for (const name of ['orchestrate-feature', 'orchestrate-workers']) {
     await session.steer(`/skill:${name} Inspect the supplied synthetic contract only.`);
     orchestrationExpansions[name] = session.getSteeringMessages().at(-1);
   }
-  console.log(JSON.stringify({ untrusted, trusted, textPruneExpansion, orchestrationExpansions }));
+  console.log(JSON.stringify({ untrusted, trusted, reviewChangeExpansion, orchestrationExpansions }));
 } finally {
   session.dispose();
 }

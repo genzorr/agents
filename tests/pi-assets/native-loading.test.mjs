@@ -11,7 +11,7 @@ const root = process.env.PI_SDK_ROOT || join(homedir(), '.local/lib/node_modules
 const { loadSkills, formatSkillsForPrompt } = await import(pathToFileURL(join(root, 'dist/core/skills.js')));
 const { loadProjectContextFiles } = await import(pathToFileURL(join(root, 'dist/core/resource-loader.js')));
 const sharedIds = ['design-experiment', 'docker-optimize', 'logging-optimize', 'piecemeal-growth', 'review-experiment', 'skill-lifecycle'];
-const piIds = ['architecture-review', 'archify', 'ask-pro', 'answer-pro', 'diagnose', 'distill-source', 'explain', 'integrate-research', 'orchestrate-feature', 'orchestrate-workers', 'review-change', 'surface-unknowns', 'text-prune'];
+const piIds = ['architecture-review', 'archify', 'ask-pro', 'answer-pro', 'diagnose', 'distill-source', 'explain', 'integrate-research', 'orchestrate-feature', 'orchestrate-workers', 'review-change', 'surface-unknowns'];
 const explicitOnly = ['orchestrate-feature', 'orchestrate-workers', 'surface-unknowns'];
 
 async function materialize(t) {
@@ -54,7 +54,6 @@ test('all admitted catalog skills parse natively with one complete implementatio
   }
   const prompt = formatSkillsForPrompt(skills);
   for (const skill of skills) assert.equal(prompt.includes(`<name>${skill.name}</name>`), !explicitOnly.includes(skill.name));
-  assert.match(skills.find(s => s.name === 'text-prune').description, /Use when text pruning is the requested task;.*not.*skill lifecycle.*installed-asset pruning/);
   // Native metadata visibility does not relax piecemeal-growth's user-only trigger.
   assert.match(skills.find(s => s.name === 'piecemeal-growth').description, /only when the user names this skill or explicitly requests/);
 });
@@ -109,7 +108,7 @@ test('Pi frontmatter preserves explicit-only invocation while retaining the expl
 });
 
 
-test('native default discovery, project trust and explicit text-prune command expansion work without inference', async t => {
+test('native default discovery, project trust and explicit review-change command expansion work without inference', async t => {
   const fixture = await materialize(t);
   await rename(fixture.sharedDir, join(fixture.scratch, '.agents'));
   await copyFile(join(repo, 'AGENTS.md'), join(fixture.project, 'AGENTS.md'));
@@ -124,8 +123,8 @@ test('native default discovery, project trust and explicit text-prune command ex
     env: { ...process.env, HOME: fixture.scratch, PI_CODING_AGENT_DIR: fixture.agentDir, PI_SDK_ROOT: root, PI_OFFLINE: '1', XDG_CONFIG_HOME: join(fixture.scratch, 'config'), XDG_CACHE_HOME: join(fixture.scratch, 'cache') },
     encoding: 'utf8',
   }));
-  const body = (await readFile(join(repo, 'shared/skills/text-prune/SKILL.md'), 'utf8')).replace(/^---\n[\s\S]*?\n---\n/, '').trim();
-  assert.equal(result.textPruneExpansion, `<skill name="text-prune" location="${join(fixture.agentDir, 'skills/text-prune/SKILL.md')}">\nReferences are relative to ${join(fixture.agentDir, 'skills/text-prune')}.\n\n${body}\n</skill>\n\nTighten the supplied synthetic paragraph.`);
+  const body = (await readFile(join(repo, 'codex/skills/review-change/SKILL.md'), 'utf8')).replace(/^---\n[\s\S]*?\n---\n/, '').trim();
+  assert.equal(result.reviewChangeExpansion, `<skill name="review-change" location="${join(fixture.agentDir, 'skills/review-change/SKILL.md')}">\nReferences are relative to ${join(fixture.agentDir, 'skills/review-change')}.\n\n${body}\n</skill>\n\nReview the supplied synthetic result.`);
   for (const name of ['orchestrate-feature', 'orchestrate-workers']) {
     const body = (await readFile(join(repo, 'pi/skills', name, 'SKILL.md'), 'utf8')).replace(/^---\n[\s\S]*?\n---\n/, '').trim();
     assert.equal(result.orchestrationExpansions[name], `<skill name="${name}" location="${join(fixture.agentDir, 'skills', name, 'SKILL.md')}">\nReferences are relative to ${join(fixture.agentDir, 'skills', name)}.\n\n${body}\n</skill>\n\nInspect the supplied synthetic contract only.`);
