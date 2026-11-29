@@ -13,6 +13,14 @@ uv run shelf-report export samples/stock.csv --output report.md
 
 `uv sync` prepares the project environment; `uv run` selects it. Callers need no separate activation instruction. The export reads the sample and creates or replaces `report.md`. Use an output path you own, especially during development. [The README](../README.md#try-the-ordinary-path) shows the filtered result; [the spec](export-stock-report.md) owns exact behavior and exit codes.
 
+For the workshop's actual stock, use the workshop's persistent data directory outside the source checkout. The operator puts the host's absolute directory in optional `AGENTS.local.md`; in the command below, set `SHELF_DATA` to that directory first. Keep the required CSV there in `inputs/stock.csv` and create `reports/last-good.md` there on the first real export. The directory stays private to the workshop.
+
+```sh
+uv run shelf-report export "${SHELF_DATA:?set the workshop data directory}/inputs/stock.csv" --output "$SHELF_DATA/reports/last-good.md"
+```
+
+The exporter creates the report parent when needed and stages publication beside the destination. Use a different output filename for each concurrent preview. The sample command is a local, rebuildable preview. Shelf Report has no service database or release store.
+
 ## Checks
 
 The illustrative focused command is:
@@ -39,6 +47,8 @@ Use a small reproduction in an owned temporary directory. Retain the original fa
 
 ## Outputs and history
 
-The caller owns report files and any useful failed output. Keep decisive inputs, before/after results and source basis with the existing work record or a referenced retained artifact. A closed issue grants no permission to remove someone else's data.
+The test runner tears down successful test scratch. If an invalid production CSV reveals a defect, retain a small suitable reproduction and the failure result under the workshop's `evidence/<issue>/`; link the location, owner and review or retirement condition from the existing issue. Keep the report used by the workshop with its data.
+
+“Clean up the exporter” starts with the export spec and source. “Reclaim disk from old previews” starts with the generated preview locations. For the disk request, inspect and size those paths, check for readers, remove the authorized reproducible reports and measure again. Keep the working stock CSV and last good report in use, and keep evidence while its linked investigation needs it. The uv cache and installed tools follow their own maintenance commands.
 
 For this fictional collection, [bug 07](../history/bug-07/record.md) demonstrates retained original bytes and [change 12](../history/change-12-low-stock.md) demonstrates how a later feature links them without rewriting them. These are teaching artifacts, not runtime qualification.

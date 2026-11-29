@@ -8,11 +8,22 @@ That gives the reader a purpose, a first path and a consequential promise. The [
 
 ## Start with one useful path
 
-Write the outcome in terms of someone using the project: who does what, with which input, and what should happen. Name an important failure or action that must not occur. Distinguish an agreed need from a proposal. For research, start with the question and the evidence needed to answer it.
+Write the outcome in terms of someone using the project: who does what, with which input, and what should happen. If something can go wrong, describe what the reader will see and what they can still rely on. Distinguish an agreed need from a proposal. For research, start with the question and the evidence needed to answer it.
 
 For a small project, a README with Purpose, Behavior, Run, Check and Design sections may be enough. Add an agent entry only for relevant instructions and routes. A separate spec becomes useful when several changes need to refer to the same behavior. A separate architecture page becomes useful when someone needs to understand responsibilities or a tradeoff before changing the implementation. A development page earns its place when setup, diagnosis or recovery would crowd out the introduction.
 
 Build and exercise the first useful path as part of an implementation request. Do not create empty directories or pages for capabilities that have no reader yet. A plan-only request can describe the path and its proposed checks without pretending it runs.
+
+## Settle storage and cleanup at setup
+
+If you are setting up or adopting the project, decide where things go and how they are retired before the first run that creates them. In the project's existing setup or operations guidance, leave the actual destinations, defaults, owners and supported commands. Keep portable configuration with source. Put machine-specific mount, checkout or storage locators in an optional [AGENTS.local.md](context-file-authoring.md#local-bindings). Route contributors from AGENTS.md to the relevant instructions before they build, run or clean up. [Shelf Report's setup](examples/shelf-report/docs/development.md#setup-and-run) shows what a small project can leave behind.
+
+- **Live data and lasting inputs and results.** Create service state, catalogs, required inputs and unique results at their lasting configured owners from the start. A running application needs stable paths outside temporary directories, worktrees and task attachments. Prefer visible, purpose-specific workspace paths or an existing storage owner. Keep private data at an appropriately restricted destination and record a usable locator. Create directories when needed.
+- **Builds and tests.** Document one ordinary build or run command and where it writes. Use the tool’s usual build directory when it suits the project. Give concurrent builds separate writable locations and let the test runner clean up disposable checks. Add shared storage only when a named consumer needs files beyond the checkout or run. Keep branch and worktree handles short and stable through task title changes.
+- **Evidence, releases and caches.** Keep decisive evidence, including meaningful failed results, in a retained location suited to its consumers. Installed releases, shared caches and live controller state keep their own owners and native maintenance commands. A task account holds current progress and next action. Append a meaningful result once with its basis, limits and evidence links. Record any outstanding retention duty with its owner and when to revisit it. Store bulk bytes with the appropriate owner and collect logs when they answer a concrete question.
+- **Requested cleanup.** At task closure identify what is safe to retire and record actionable exceptions. Dispose of existing data, worktrees or releases within the scope of a cleanup request. Use the requested outcome to select the scope, such as improving source code, organizing project docs, arranging checkouts or reclaiming disk. “Aggressive” calls for a thorough pass within that scope. If two plausible readings would cause materially different deletions, clarify that part while doing safe work.
+
+For full disk or workspace-data cleanup, inspect and measure every in-scope root, including selected external destinations. Check for unique commits, working changes and ignored local files, plus active readers or writers, retained evidence and installed dependencies before removing authorized disposable material. Use the owner's supported removal commands, including for obsolete worktrees and branches, then measure the same scope and explain significant survivors.
 
 ## Find the document before reading it
 
@@ -91,6 +102,8 @@ Document a command where the reader needs it, with its working directory, prereq
 The example's [development page](examples/shelf-report/docs/development.md) shows setup, export, checks and diagnosis in one place. Its commands are explicitly fictional. In a real project, obtain commands from its launcher, package configuration, help, tests and operating docs; verify the applicable ones when authorized. If you cannot verify a platform or environment, say exactly what remains unverified.
 
 When every caller must activate the same environment, generate the same prerequisite or remember an ordering rule, make the existing project command handle that preparation where practical. Keep task-specific input paths and resource choices explicit. Repeating shell preparation in prompts and skills gives future users more opportunities to get it wrong.
+
+For a new or adopted setup, use the [storage and cleanup checklist above](#settle-storage-and-cleanup-at-setup) to give the commands concrete defaults.
 
 ## Write the agent entry last
 
