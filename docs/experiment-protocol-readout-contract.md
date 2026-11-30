@@ -42,6 +42,33 @@ This contract follows the accepted product decision `20260720-readout-area-brief
   set is closed at Protocol-freeze time (or explicitly amended only by a
   Protocol successor, never by appending to a frozen Protocol).
 
+### Compute the Protocol digest
+
+Use the chosen values in this exact order. The canonical JSON has UTF-8 text and no extra whitespace. Compute the digest before filling the template and recompute it when reviewing a result.
+
+```
+python3 - <<'PY'
+import hashlib, json
+
+fields = {
+    "mode": "<mode>",
+    "question": "<question>",
+    "baseline_ref": "<baseline_ref>",
+    "units": ["<unit>", "..."],
+    "metrics": ["<metric>", "..."],
+    "gates": ["<gate>", "..."],
+    "commands": ["<command>", "..."],
+    "artifacts": ["<artifact>", "..."],
+    "abort_conditions": ["<condition>", "..."],
+    "deviation_policy": "<deviation_policy>",
+}
+canonical = json.dumps(fields, ensure_ascii=False, separators=(",", ":"))
+print(hashlib.sha256(canonical.encode("utf-8")).hexdigest())
+PY
+```
+
+The digest excludes `protocol`, `run_set`, and `created_at`. The closed list and creation time still belong to the frozen Protocol. When reviewing a series, check the exact run list as well as the digest.
+
 ## 3. Flat portable fields
 
 Both the Protocol and the traveling Readout are **flat** artifacts: field
@@ -82,6 +109,18 @@ is invented for the traveling form.
   The frozen external source is never re-imported, and Harness never
   maintains two independently-editable Readouts for the same Protocol
   identity.
+
+### Use the canonical Harness writer
+
+Use the owning checkout's supported Harness command when it is available and the write is authorized. If a project is Harness-tracked but the command or authority is missing, report what is needed for the canonical write. Working notes remain provisional.
+
+- First Readout for this Protocol identity: `harness add-readout <area> <title> --date <date> --protocol <protocol> --protocol-sha256 <protocol_sha256> --run <run> [--run <run> ...] --execution <execution> --area-brief-disposition <area_brief_disposition> --adoption-disposition <adoption_disposition> [--adr <adr>] [--source-artifact <path> --source-sha256 <hash>] --observations <file-or-> --interpretation <file-or-> --scope-and-caveats <file-or-> --reuse <file-or->`. `harness` itself resolves zero/one/multiple current leaves and exact-repeat no-op/mismatch rejection — do not reimplement that logic here, and do not hand-edit a Harness Readout file directly.
+- Material correction to an existing canonical Readout: `harness replace-readout <old_readout_id> <title> --date <date> --protocol <protocol> --protocol-sha256 <protocol_sha256> --run <run> [...] --execution <execution> --area-brief-disposition <area_brief_disposition> --adoption-disposition <adoption_disposition> [--adr <adr>] --observations ... --interpretation ... --scope-and-caveats ... --reuse ...`. This is a successor, never a re-import — never pass `--source-artifact`/`--source-sha256` here even if the predecessor had them.
+- Retracting a canonical Readout (visible, not deleted): `harness retract-readout <readout_id> --date <date> --reason <reason>`.
+- `area` (the Harness Evidence-area slug) and `title` are Harness-write-time arguments, not portable Readout fields — use the area identified by the project or ask the responsible person which existing Area Brief it belongs to rather than inventing a new area.
+- Harness's canonical Readout also carries one free-text `--disposition` slot (a rationale for the two disposition enums) beyond this contract's field list. When writing directly into Harness, obtain that rationale from the decision owner and pass it via `--disposition`; this is a known Harness-side field the portable contract does not yet name — flag it, do not silently invent a matching portable field.
+- Use the id and path returned by Harness (`Created/Reused readout` and `Path`) as the canonical reference. Report those returned values verbatim; do not derive or substitute a title-based path.
+- When reviewing a Harness Runs experiment packet, use that packet's `readout_date` for `--date` and its complete `runs` list for the repeated `--run` arguments. Normalize Harness's returned `Path` to the repository-relative form if it prints an absolute path, then require the returned id/path to exactly match the packet's `readout_destination`; stop on a mismatch rather than merely reporting it. Standalone non-Runs review continues to use its own supplied date/runs and has no packet destination to compare.
 
 ## 5. Deterministic current-leaf resolution
 

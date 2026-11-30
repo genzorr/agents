@@ -52,7 +52,7 @@ Keep old results against their original requirements and source basis. Add a lat
 
 ## Research and experiments
 
-A research task starts with a question that the evidence can answer. Use the project's existing protocol and record format. Name the baseline/candidate, data, metric or correctness reference, conditions, resource budget and stopping rule when they affect interpretation. Preserve any frozen dataset, evaluator, analysis plan or scientific commitment.
+A research task starts with a question that the evidence can answer. Use the project's existing protocol and record format. Name the baseline/candidate, data, metric or correctness reference, conditions, resource budget and stopping rule when they affect interpretation. Preserve any frozen dataset, evaluator, analysis plan or scientific commitment. If the project needs a portable format, the [Protocol and Readout contract](experiment-protocol-readout-contract.md) covers the freeze before work, evidence review afterward and the optional Harness path.
 
 Suppose an experiment asks whether an incremental index reduces search latency without changing results. A tested candidate can match the correctness oracle and still miss the latency target. Check that the measurement is valid, retain the adverse result and conclude only about that candidate and those conditions. A failed run caused by broken measurement is invalid evidence of method quality. One failed implementation does not reject a whole family of methods.
 

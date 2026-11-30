@@ -2,24 +2,39 @@
 
 The [project guide](project-foundations.md) works without installed skills. Use an available skill where its method changes the work; ordinary implementation needs no skill for every phase. The catalog owns actual provider membership.
 
-| Your task | Start here | What it leaves to the project |
-| --- | --- | --- |
-| Edit a Dockerfile or diagnose a slow rebuild | [Check a Docker image rebuild](docker-rebuilds.md) | Supported builder, context, dependency inputs and runtime smoke command |
-| Change diagnostic events or handle a stalled log sink | [Improve diagnostic logging](logging-diagnostics/README.md) | Operator queries, loss and delivery policy, durable record owner |
-| Settle an unsettled behavior or plan | [Prepare Change](../codex/skills/prepare-change/SKILL.md) in Codex or Claude | Actual promises, deciding actor, sufficient examples and continuation authority; settled fixes proceed directly |
-| Try a disposable design or feasibility probe | [Prepare Change](../codex/skills/prepare-change/SKILL.md#run-a-disposable-feasibility-probe-when-useful) where installed, or a directly authorized probe | One question, a runnable check, the observed result and its limits |
-| Find where work enters and who owns the effect | [Explain](../shared/skills/explain/SKILL.md) | One representative path and a next file or check |
-| Investigate a failure or fix an obvious build break | [Diagnose](../codex/skills/diagnose/SKILL.md) or its [Claude counterpart](../claude/skills/diagnose/SKILL.md) | Proportionate investigation and verification within the request |
-| Review a delivered change or docs topic | [Review Change](../codex/skills/review-change/SKILL.md) or its [Claude counterpart](../claude/skills/review-change/SKILL.md) | Whole target versus fix scope, actual independent-review requirement and acceptance |
-| Supervise one separate owner | [Codex Orchestrate Feature](../codex/skills/orchestrate-feature/SKILL.md) or [Pi counterpart](../pi/skills/orchestrate-feature/SKILL.md) | Real runtime topology, authority, callback and acceptance contract |
-| Ask for external input or check a returned Pro answer | [Ask Pro](../shared/skills/ask-pro/SKILL.md) and [Answer Pro](../shared/skills/answer-pro/SKILL.md) | The consultation question, provenance, actual decisions and authority |
-| Assess sources or completed research | [Distill Source](../codex/skills/distill-source/SKILL.md#choose-the-intake) where installed | Mechanism fit for raw sources, or claims and authorized uptake for completed reports |
-| Prepare a coordinated Claude Code run | [Hand the task to Claude Code](claude-workflow-handoff.md) | Actual scope, evidence, delegated authority and the receiving Claude session |
-| Write a failing behavior test first or audit an existing suite | [Change tests without losing detection](test-suite/README.md) | Public behavior, independent expectations, actual baseline and authorized cleanup |
-| Repair a specific instruction or discoverability problem | [Improve a specific instruction](project-maintenance.md#improve-a-specific-instruction) | Actual reader path, owning mechanism and focused verification |
-| Leave pickup notes for a fresh session | [Descriptive handoff](project-work.md#leave-a-descriptive-handoff) | Current work, check evidence and unresolved choices |
-| Look up a specific API, such as GTSAM | [Versioned dependency pointers](project-documents.md#leave-versioned-dependency-pointers) | Actual package lock or source revision, matching API and examples |
-| Use authorized native assistance | [Codex Orchestrate Workers](../codex/skills/orchestrate-workers/SKILL.md) or [Pi counterpart](../pi/skills/orchestrate-workers/SKILL.md) | Existing execution/acceptance owner, scoped delegation and shared resources |
+## Understand and frame
+
+- Trace one path through an unfamiliar system or explain a decision with [Explain](../shared/skills/explain/SKILL.md). Use [Surface Unknowns](../shared/skills/surface-unknowns/SKILL.md) when important questions are still unclear. For an editable or exportable diagram, use [Archify](../codex/skills/archify/SKILL.md) where installed.
+
+## Define work and approach
+
+- Use [Prepare Change](../codex/skills/prepare-change/SKILL.md) in Codex or Claude when the intended behavior, approach or evidence is unsettled. For a disposable probe, state one question and test it in isolation. Pi can do that directly under the same authorization.
+- Use [Architecture Review](../codex/skills/architecture-review/SKILL.md) where installed when considering seams or competing designs. Start from the actual behavior and constraints.
+- Use [Design Experiment](../shared/skills/design-experiment/SKILL.md) to freeze a baseline, question, and gates before a decision-bearing experiment.
+
+## Execute and investigate
+
+- Start with the project's supported commands. Use [Diagnose](../codex/skills/diagnose/SKILL.md) or its [Claude counterpart](../claude/skills/diagnose/SKILL.md) when a failure needs investigation. Ask for the systemic lens when recurrence, feedback or interacting components are the question.
+- Use [Check a Docker image rebuild](docker-rebuilds.md) or [Improve diagnostic logging](logging-diagnostics/README.md) for work on those mechanisms. Use [versioned dependency pointers](project-documents.md#leave-versioned-dependency-pointers) for APIs such as GTSAM.
+
+## Assess the result
+
+- Start with the project's checks. Use [Review Change](../codex/skills/review-change/SKILL.md) or its [Claude counterpart](../claude/skills/review-change/SKILL.md) for a delivered change. Request the named thermo-nuclear lens if structural maintainability is the subject. For adding a test first or auditing test coverage, see [Change tests without losing detection](test-suite/README.md).
+- Use [Review Experiment](../shared/skills/review-experiment/SKILL.md) after the run. Compare actual evidence with the frozen Protocol and baseline, then record the conclusion separately from adoption.
+
+## Coordinate sustained work
+
+- For an authorized separate owner, use [Codex Orchestrate Feature](../codex/skills/orchestrate-feature/SKILL.md) or the [Pi counterpart](../pi/skills/orchestrate-feature/SKILL.md). For bounded assistance under the current assignment use [Codex Orchestrate Workers](../codex/skills/orchestrate-workers/SKILL.md) or the [Pi counterpart](../pi/skills/orchestrate-workers/SKILL.md). To hand off work to an authorized Claude Code session, see [the workflow handoff](claude-workflow-handoff.md).
+
+## Assess sources and improve guidance
+
+- [Ask Pro](../shared/skills/ask-pro/SKILL.md) prepares an external consultation. [Answer Pro](../shared/skills/answer-pro/SKILL.md) checks its return. For other supplied sources or completed reports, start with [Distill Source](../codex/skills/distill-source/SKILL.md#choose-the-intake) where installed and choose the route by input.
+- [Improve a specific instruction](project-maintenance.md#improve-a-specific-instruction) when a reader missed an action or decision. Use [Skill Lifecycle](../shared/skills/skill-lifecycle/SKILL.md) where installed for a requested overlap, retirement or inventory assessment.
+
+## Deliver, continue and retain
+
+- [Babysit PR](../shared/skills/babysit-pr/SKILL.md) supports requested CI follow-up. [Goal Prompt](../codex/skills/goal-prompt/SKILL.md) prepares a resumable execution assignment. Leave [descriptive pickup notes](project-work.md#leave-a-descriptive-handoff) when the next actor still needs to choose what to do. [Replace Orchestrator](../codex/skills/replace-orchestrator/SKILL.md) transfers an active Codex role when explicitly authorized.
+- Start storage work with the [project's storage and cleanup guidance](project-documents.md#settle-storage-and-cleanup-at-setup). For bounded inventory, retention and cleanup, use Storage Cleanup in [Codex](../codex/skills/storage-cleanup/SKILL.md) or [Claude](../claude/skills/storage-cleanup/SKILL.md). Actual removal depends on authority, active readers and writers, and what the project must retain.
 
 The [request examples](orchestration-prompts.md) distinguish direct work, preparation-only work and a supervised owner. BB's runtime-specific skill stays at BB's maintained source; provider counterparts are complete procedures with real differences, not overlays. A task list neither activates absent tools nor authorizes agent creation.
 
@@ -29,17 +44,13 @@ The former `tdd` and `test-audit` entries use the testing guide above. For `sess
 
 For the former `systemic-diagnosis` entry, request the systemic lens in Diagnose. For the former `thermo-nuclear-code-quality-review` entry, request the named structural lens in Review Change. Both apply only to the corresponding task.
 
-Use [Skill Lifecycle](../shared/skills/skill-lifecycle/SKILL.md) where installed for a requested overlap, retirement or inventory assessment. It keeps version-bound evidence and owner decisions separate from ordinary guidance repair.
-
-## Existing procedures and provider configuration
+## Provider setup and migration
 
 To create or maintain project `AGENTS.md` and provider-specific context, use [Context File Authoring](context-file-authoring.md). It covers inspecting the real project, verified commands, current documentation versus historical records, and maintaining guidance when behavior changes. The separate `codex-project-init` skill is retired in favor of this standalone route. Existing installed copies are reconciled by the normal Codex installer `--prune` ownership checks; modified or foreign copies are preserved for operator review.
 
 Provider global instructions route documentation setup to the project guide and instruction authoring to Context File Authoring. Ordinary code changes follow the project's own spec and command routes. Each provider installer delivers the guide and its conditional reference dependencies under that provider home's `docs/`; skill-relative copies keep their existing separate catalog ownership. The guide is read on demand, without an automatic startup import. The former `integrate-research` invocation is the completed-research route in Distill Source. If the relevant skill is unavailable, compare the answer with the original question and current evidence, separate proposals from decisions, and update only authorized owners.
 
 Browse the [shared skills](../shared/skills/), [Codex skills](../codex/skills/), and [Claude skills](../claude/skills/). Same-name provider skills can intentionally differ. A catalog entry is shared only when its complete installed behavior is provider-neutral; tool names, frontmatter, permissions, invocation, model behavior, and runtime metadata are reasons to retain complete provider twins.
-
-Use [replace-orchestrator](../codex/skills/replace-orchestrator/SKILL.md) to transfer a long-running Codex orchestrator role to a fresh chat while preserving active owners and callback continuity.
 
 For unsettled development, optional [prepare-change](../codex/skills/prepare-change/SKILL.md) clarifies the need, necessary agreement and evidence before the next commitment. Reuse sufficient preparation and skip it for small settled changes. The [human usage guide](orchestration-prompts.md) shows direct use, preparation before/during a separate-owner assignment and a supervised `orchestrate-feature` request; these examples change no default owner/team settings.
 
