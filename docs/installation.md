@@ -58,7 +58,7 @@ When migrating an existing Codex installation, install the shared surface first,
 
 Re-run the installer after updating your checkout. Install is copy-based and idempotent. Edit source files in this repository rather than installed copies; locally modified destinations are reported as conflicts and preserved.
 
-If you customized `logging-optimize` and still use its invocation, follow [Keep a customized logging skill](#keep-a-customized-logging-skill) before pruning the shared Agents or Claude home.
+If you customized a retired skill and still need its relative references, follow [Keep a customized retired skill](#keep-a-customized-retired-skill) before pruning its owning home.
 
 `--dry-run` and `--diff` are read-only. `--prune` removes unchanged, previously managed files no longer in that home's catalog. `--uninstall` removes unchanged managed assets and reconciles managed Claude hook settings or Devin config values. Both preserve modified and foreign files. Preview either operation before applying it:
 
@@ -68,15 +68,19 @@ bash scripts/install-codex.sh --uninstall --dry-run --diff
 
 The Claude installer merges its notification hooks while preserving unrelated settings. See the [installer contract](skill-installer-contract.md) for conflict handling and recovery.
 
-### Keep a customized logging skill
+<a id="keep-a-customized-logging-skill"></a>
 
-The [diagnostic logging guide](logging-diagnostics/README.md) replaces the shipped `logging-optimize` skill. An ordinary update keeps the old bundle available while you adopt the guide. Explicit prune reconciles individual files. It can keep an edited `SKILL.md` and remove the unchanged files it links to. Preview `--prune --dry-run --diff` on the actual owning home to see that plan.
+### Keep a customized retired skill
+
+An ordinary update keeps the old bundle available while you adopt its replacement. The [diagnostic logging guide](logging-diagnostics/README.md) replaces `logging-optimize`; the [test suite guide](test-suite/README.md) replaces `test-audit` and covers test-first work. Explicit prune reconciles individual files. It can keep an edited `SKILL.md` and remove the unchanged files it links to. Preview `--prune --dry-run --diff` on the actual owning home to see that plan.
 
 If you still need the customized invocation, keep its complete bundle through the migration:
 
-1. Close sessions using the selected copy and move its entire `skills/logging-optimize/` directory to a private holding location outside all skill discovery roots. Keep its relative layout and verify the edited body, referenced files and any local additions are present before continuing. If you lack a complete copy, recover the missing shipped files from a backup or a scratch install of the previously installed Agents revision before restoring or invoking it. Preserve local edits.
-2. Leave the original path empty. Preview and apply `--prune` with the installer for that home. Use `install-agents` for the shared copy read by Codex, Devin and Pi, or `install-claude` for Claude's separate copy. The installer can then clear the absent paths from its ownership ledger. Check that the preview has no unrelated actions you did not intend and that prune finishes successfully before restoring the bundle. Keep the held copy if reconciliation fails.
+1. Close sessions using the selected copy and move its entire `skills/<name>/` directory to a private holding location outside all skill discovery roots. Keep its relative layout and verify the edited body, referenced files and any local additions are present before continuing. If you lack a complete copy, recover the missing shipped files from a backup or a scratch install of the previously installed Agents revision before restoring or invoking it. Preserve local edits.
+2. Leave the original path empty. Preview and apply `--prune` with the installer for that home. For logging, select `install-agents` for the shared copy or `install-claude` for the Claude copy. The old test-audit used `install-codex` and `install-claude` for their separate provider homes. The installer can then clear the absent paths from its ownership ledger. Check that the preview has no unrelated actions you did not intend and that prune finishes successfully before restoring the bundle. Keep the held copy if reconciliation fails.
 3. With the original path still empty, return the full directory to that path. Open a fresh session and verify that the customized invocation and its relative references resolve. The restored directory is now user-owned. A repeat preview should leave it alone. When you have adopted the new guide and no longer need the customized invocation, retire the directory and any separate backup yourself under your normal local storage policy.
+
+The former GTSAM skill could write documentation notes under `skills/gtsam-doc/cache/` in the selected provider home. The catalog never owned those generated notes. Keep useful notes with their provenance and confirm the project’s library version before reusing their API details. [Versioned dependency pointers](project-documents.md#leave-versioned-dependency-pointers)
 
 ## Recover a conflict
 

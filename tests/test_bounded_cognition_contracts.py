@@ -68,26 +68,8 @@ class BoundedCognitionContractsTest(unittest.TestCase):
         self.assertIn("runtime’s supported escalation procedure", text)
         self.assertNotIn("A denied tool call means the user declined it", text)
 
-    def test_tdd_and_review_twins_require_reviewed_behavior_spine_semantics(self) -> None:
+    def test_review_twins_require_reviewed_behavior_spine_semantics(self) -> None:
         for platform in ("codex", "claude"):
-            tdd = self.read_skill(platform, "tdd")
-            for phrase in (
-                "Keep behavior authority separate from implementation",
-                "supported public seam",
-                "controlled external boundaries",
-                "independent oracle",
-                "claim ceiling",
-                "red-before-green evidence",
-                "legitimate implementation change that remains green",
-                "plausible production defect that turns the spine red",
-                "production defect it would catch",
-                "observable consequence it protects",
-                "documented public, safety, compatibility, or shipped-artifact contract",
-                "production identifiers, generated keys, internal paths, or source shape",
-                "implementation-derived rather than independent",
-            ):
-                self.assertIn(phrase, tdd, f"{platform} tdd: {phrase}")
-
             review = self.read_skill(platform, "review-change")
             for phrase in (
                 "decision-locking assertions",

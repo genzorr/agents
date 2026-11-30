@@ -109,6 +109,12 @@ When every caller must activate the same environment, generate the same prerequi
 
 For a new or adopted setup, use the [storage and cleanup checklist above](#settle-storage-and-cleanup-at-setup) to give the commands concrete defaults.
 
+## Leave versioned dependency pointers
+
+When a library's behavior matters to maintenance, link to the release or commit the project actually uses from its own development page. Start from the lockfile, vendored source or build manifest for the selected target. For signatures, overloads and binding behavior, inspect the matching headers, bindings and tests. Use upstream tutorials for general concepts and compare their version before treating an example as an API contract.
+
+For example, a Python project locked to GTSAM 4.2 can link [GTSAM source at 4.2](https://github.com/borglab/gtsam/tree/4.2). A native build or fork may select a different source revision. Record the pointer beside the project command or convention that needs it and keep a machine-specific local source path in the project's optional local binding. If the version cannot be established, state which API details remain unverified.
+
 ## Write the agent entry last
 
 Once the project docs exist, write the small entry that routes work to them. Include the boundaries a contributor must encounter before acting even if they have no private globals. A useful route says, “Before changing export behavior, read the export spec; use the development page for the CLI checks.” “Read the docs” leaves the reader to guess.

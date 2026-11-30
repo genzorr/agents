@@ -7,6 +7,7 @@ project-foundations.md
 project-documents.md
 docker-rebuilds.md
 logging-diagnostics/       all files below this directory
+test-suite/                all files below this directory
 project-work.md
 project-maintenance.md
 project-foundations-examples.md

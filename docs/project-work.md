@@ -16,6 +16,8 @@ A small transformation can use a focused check. Shared state, queues, retries, p
 
 When removing a check, explain what defect it used to detect and what still protects that behavior. A check for a private temporary filename can change with the design; a check that invalid input preserves the last good report still matters. If coverage is uncertain, try a plausible defect or a legitimate implementation variation to see whether the scenario distinguishes them. That is a useful investigation, not a compulsory exercise for every edit.
 
+If the user requests test-first work or a suite audit, follow [Change tests without losing detection](test-suite/README.md). Choose the production consequence before choosing the test's shape.
+
 ## Keep going within the request
 
 When asked to build or fix something, carry it through implementation, relevant execution, diagnosis and necessary retesting within the agreed limits. A failed check or progress update does not mean the person must authorize the same work again. Repair the problem, rerun the affected case and continue toward the requested result.
@@ -57,6 +59,14 @@ Suppose an experiment asks whether an incremental index reduces search latency w
 Separate the observation, its interpretation and a decision to adopt or try something else. Use [Claim Discipline](claim-discipline.md) when a result is becoming a broader claim or reusable rule. Existing scientific review and independent validation requirements remain in force; a concise guide does not waive them.
 
 Before substantial execution, resolve the actual host, input/output destinations, resource ownership and retention responsibilities through project configuration and any explicitly routed local bindings. A missing mount must not silently redirect a large run elsewhere. Preserve useful partial results and original failed attempts. Task completion or an ignored directory grants no cleanup permission.
+
+## Leave a descriptive handoff
+
+When asked for pickup notes or a brief for a fresh session, describe what the user wanted, what changed the understanding of the task, and where the work paused. Include the selected checkout, revision and pending paths where relevant, plus the results, actual checks, gaps, useful evidence and its location. Include a meaningful dead end if a new reader might repeat it. Link the existing issue or work record and use its own command if the user also asks to persist state.
+
+Distinguish the user's agreed decisions and still-current authorization from your candidate next steps and choices awaiting the user. For example, if one retry passed and cross-tab behavior remains undecided, say which retry passed, what it exercised and who still needs to decide about cross-tab behavior. A descriptive brief carries context and does not grant execution authority. Use Goal Prompt for a requested autonomous execution handoff or Replace Orchestrator for an actual transfer of that active role.
+
+For a prompt the user will paste into another session, return the brief in a copyable block. If the user asks for saved notes, use the project's selected output or a unique scratch file and give its path. For a compaction prompt with a saved copy, include the path inside the prompt so the next session can reread it. Rehearse the handoff as if the earlier conversation were unavailable. A fresh reader should be able to find the actual work state, tell what remains undecided and recover the relevant evidence.
 
 ## Review and finish
 
