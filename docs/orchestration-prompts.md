@@ -42,6 +42,16 @@ Use $prepare-change for the change we discussed. Inspect the current code/specs 
 
 Request scoped independent scrutiny explicitly when useful or required, for example: “I authorize fresh Astra/medium reviewers to challenge this preparation and verify substantive corrections.” This is a request-specific profile, not a generic skill default. Without delegation, the method can still prepare and self-review, labeling missing independent coverage honestly; unavailable required review holds only its dependent readiness/action. Unsupported role/delivery controls need resolution rather than silent substitution. To authorize an end-to-end change, say so in the implementation request and carry its real limits; preparation acceptance alone does not grant that authority.
 
+## Start a bounded Codex feature
+
+Use this short request when the work needs a separate owner and the outcome is already clear.
+
+```text
+Use $orchestrate-feature. Launch one owner to implement and verify [outcome and checks] in [checkout] within [limits]. Reuse the agreed preparation. I authorize fresh native independent final review and verification of blocking corrections for this assignment. Return the verified result to this chat for assessment.
+```
+
+Carry any existing review authorization into the assignment. This example's authorization applies when the user makes the request. Pi uses its own opt-in review and acceptance contract.
+
 ## Start a supervised run
 
 ```text

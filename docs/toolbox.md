@@ -24,7 +24,7 @@ The [project guide](project-foundations.md) works without installed skills. Use 
 
 ## Coordinate sustained work
 
-- For an authorized separate owner, use [Codex Orchestrate Feature](../codex/skills/orchestrate-feature/SKILL.md) or the [Pi counterpart](../pi/skills/orchestrate-feature/SKILL.md). For bounded assistance under the current assignment use [Codex Orchestrate Workers](../codex/skills/orchestrate-workers/SKILL.md) or the [Pi counterpart](../pi/skills/orchestrate-workers/SKILL.md). To hand off work to an authorized Claude Code session, see [the workflow handoff](claude-workflow-handoff.md).
+- For an authorized separate owner, use [Codex Orchestrate Feature](../codex/skills/orchestrate-feature/SKILL.md) or the [Pi counterpart](../pi/skills/orchestrate-feature/SKILL.md). For settled work, copy the [short Codex request](orchestration-prompts.md#start-a-bounded-codex-feature). For bounded assistance under the current assignment use [Codex Orchestrate Workers](../codex/skills/orchestrate-workers/SKILL.md) or the [Pi counterpart](../pi/skills/orchestrate-workers/SKILL.md). To hand off work to an authorized Claude Code session, see [the workflow handoff](claude-workflow-handoff.md).
 
 ## Assess sources and improve guidance
 
