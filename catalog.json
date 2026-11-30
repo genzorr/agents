@@ -134,16 +134,19 @@
         "codex": [
           {"path": "codex/skills/distill-source", "target": "skills/distill-source"},
           {"path": "docs/distill-source-contract.md", "target": "skills/distill-source/docs/distill-source-contract.md"},
+          {"path": "docs/claude-workflow-handoff.md", "target": "skills/distill-source/docs/claude-workflow-handoff.md"},
           {"path": "docs/claim-discipline.md", "target": "skills/distill-source/docs/claim-discipline.md"}
         ],
         "claude": [
           {"path": "claude/skills/distill-source", "target": "skills/distill-source"},
           {"path": "docs/distill-source-contract.md", "target": "skills/distill-source/docs/distill-source-contract.md"},
+          {"path": "docs/claude-workflow-handoff.md", "target": "skills/distill-source/docs/claude-workflow-handoff.md"},
           {"path": "docs/claim-discipline.md", "target": "skills/distill-source/docs/claim-discipline.md"}
         ],
         "pi": [
           {"path": "codex/skills/distill-source", "target": "skills/distill-source"},
           {"path": "docs/distill-source-contract.md", "target": "skills/distill-source/docs/distill-source-contract.md"},
+          {"path": "docs/claude-workflow-handoff.md", "target": "skills/distill-source/docs/claude-workflow-handoff.md"},
           {"path": "docs/claim-discipline.md", "target": "skills/distill-source/docs/claim-discipline.md"}
         ]
       },
@@ -277,14 +280,12 @@
     {
       "id": "prepare-dynamic-workflow",
       "kind": "skill",
-      "platforms": ["codex", "claude"],
+      "platforms": ["claude"],
       "owner": "agents",
       "source": {
-        "codex": "codex/skills/prepare-dynamic-workflow",
         "claude": [{"path": "claude/skills/prepare-dynamic-workflow", "target": "skills/prepare-dynamic-workflow"}, {"path": "docs/model-and-effort.md", "target": "skills/prepare-dynamic-workflow/docs/model-and-effort.md"}]
       },
       "install_target": {
-        "codex": "skills/prepare-dynamic-workflow",
         "claude": "skills/prepare-dynamic-workflow"
       }
     },

@@ -38,12 +38,14 @@ For a supplied bundle, identify every requested source before synthesis and keep
 
 ## 2. Escalate Large Work Deliberately
 
-`distill-source` owns one source or a bounded supplied bundle when its coverage and synthesis can be handled reliably. Source count alone is not a reason to escalate. Hand preparation to `prepare-dynamic-workflow` when the work requires larger coordination, for example:
+`distill-source` owns one source or a bounded supplied bundle when its coverage and synthesis can be handled reliably. Source count alone is not a reason to escalate. Consider separate contexts when the work requires larger coordination, for example:
 
 - the user requires complete coverage and the source is too large for reliable one-pass accounting;
 - independent section passes or adversarial completeness checks materially reduce omission risk;
 - the source must be mapped across several repositories with different authority boundaries; or
 - the source contains many claims that need separate verification before synthesis.
+
+In Claude Code, use `prepare-dynamic-workflow` when native Workflow is available and the request authorizes delegation. In Codex or Pi, use the current host's available orchestration only with explicit authority. For an operator-requested Claude Code run, prepare a [copyable Claude handoff](claude-workflow-handoff.md). If no delegation is available or authorized, continue bounded work directly and report unresolved coverage.
 
 The workflow returns one source map, findings with source attribution, coverage checking, and one synthesized adaptation brief. It does not change the proposal-only promotion boundary. Do not escalate merely because a source is long when it can still be read and accounted for reliably.
 

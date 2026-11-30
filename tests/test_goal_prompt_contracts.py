@@ -482,43 +482,42 @@ class GoalSolLunaResearchContractsTest(unittest.TestCase):
             "Every workflow must retain implementation and Git phases only when migration facts require them.",
             "Every workflow must include independent review only when evidence risk makes it decision-bearing.",
         )
-        for platform in ("codex", "claude"):
-            text = self.read(f"{platform}/skills/prepare-dynamic-workflow/SKILL.md")
-            prompt_only = text.split("## Prompt-only handoff (+ durable WORKFLOW.md)\n", 1)[1].split("### Handoff prompt output", 1)[0]
-            handoff = text.split("### Handoff prompt output\n", 1)[1].split("```text\n", 1)[1].split("\n```", 1)[0]
-            for anchor in (
-                "Add a P0/P1/P2 board only when",
-                "phases for audit, design/invariants, implementation, verification, and independent review only when task facts require them",
-                "Read-only research, verification, and planning keep their needed",
-                "without acquiring implementation or Git ceremony",
-                "Implementation or migration workflows may retain",
-                "completion-audit section only when",
-                "independent/adversarial review of objective *completeness* when task facts",
-                "second-pass self-audit only when",
-                "unselected, reversible approach detail",
-                "outcome, scope, authority, compatibility, acceptance, and frozen-Protocol envelope",
-                "record a material deviation in the existing handoff",
-                "Stop and route to the owner before changing",
-            ):
-                self.assertIn(anchor, prompt_only, f"{platform}: {anchor}")
-            self.assertNotIn("a P0/P1/P2 board where P0/P1 are\nclose-blocking", prompt_only)
-            self.assertIn("phases match task facts", handoff)
-            self.assertIn("always retain a final handoff", handoff)
-            self.assertIn("Read-only research, verification, and planning must not acquire implementation or Git phases", handoff)
-            self.assertIn("When WORKFLOW.md requires a completion audit", handoff)
-            bounded_workflow_sections = prompt_only + "\n" + handoff
-            for pattern in universal_dynamic_ceremony:
-                self.assertIsNone(pattern.search(bounded_workflow_sections), f"{platform}: {pattern.pattern}")
-            for mutation in contradictory_dynamic_requirements:
-                self.assertTrue(
-                    any(pattern.search(bounded_workflow_sections + "\n" + mutation) for pattern in universal_dynamic_ceremony),
-                    f"{platform}: detector missed {mutation}",
-                )
-            for valid_alternative in accepted_dynamic_alternatives:
-                self.assertFalse(
-                    any(pattern.search(bounded_workflow_sections + "\n" + valid_alternative) for pattern in universal_dynamic_ceremony),
-                    f"{platform}: detector rejected {valid_alternative}",
-                )
+        text = self.read("claude/skills/prepare-dynamic-workflow/SKILL.md")
+        prompt_only = text.split("## Prompt-only handoff (+ durable WORKFLOW.md)\n", 1)[1].split("### Handoff prompt output", 1)[0]
+        handoff = text.split("### Handoff prompt output\n", 1)[1].split("```text\n", 1)[1].split("\n```", 1)[0]
+        for anchor in (
+            "Add a P0/P1/P2 board only when",
+            "phases for audit, design/invariants, implementation, verification, and independent review only when task facts require them",
+            "Read-only research, verification, and planning keep their needed",
+            "without acquiring implementation or Git ceremony",
+            "Implementation or migration workflows may retain",
+            "completion-audit section only when",
+            "independent/adversarial review of objective *completeness* when task facts",
+            "second-pass self-audit only when",
+            "unselected, reversible approach detail",
+            "outcome, scope, authority, compatibility, acceptance, and frozen-Protocol envelope",
+            "record a material deviation in the existing handoff",
+            "Stop and route to the owner before changing",
+        ):
+            self.assertIn(anchor, prompt_only, anchor)
+        self.assertNotIn("a P0/P1/P2 board where P0/P1 are\nclose-blocking", prompt_only)
+        self.assertIn("phases match task facts", handoff)
+        self.assertIn("always retain a final handoff", handoff)
+        self.assertIn("Read-only research, verification, and planning must not acquire implementation or Git phases", handoff)
+        self.assertIn("When WORKFLOW.md requires a completion audit", handoff)
+        bounded_workflow_sections = prompt_only + "\n" + handoff
+        for pattern in universal_dynamic_ceremony:
+            self.assertIsNone(pattern.search(bounded_workflow_sections), pattern.pattern)
+        for mutation in contradictory_dynamic_requirements:
+            self.assertTrue(
+                any(pattern.search(bounded_workflow_sections + "\n" + mutation) for pattern in universal_dynamic_ceremony),
+                f"{platform}: detector missed {mutation}",
+            )
+        for valid_alternative in accepted_dynamic_alternatives:
+            self.assertFalse(
+                any(pattern.search(bounded_workflow_sections + "\n" + valid_alternative) for pattern in universal_dynamic_ceremony),
+                f"{platform}: detector rejected {valid_alternative}",
+            )
 
     def test_skill_authoring_requires_a_consumer_or_consequence_without_runtime_surface(self) -> None:
         text = self.read("docs/skill-authoring-principles.md")

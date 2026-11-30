@@ -38,6 +38,5 @@ the problem and its effects stay behind one local boundary.
 
 Keep existing ownership: `diagnose` drives a bounded software fault; `explain` maps code context;
 `architecture-review` examines module and interface shape; `prepare-change` helps resolve unsettled design decisions where available;
-`design-experiment` freezes an empirical test; and `prepare-dynamic-workflow` handles branch-space
-or independent refutation that exceeds one context. This lens adds questions and evidence discipline;
+`design-experiment` freezes an empirical test. For branch-space or independent refutation that exceeds one context, use the host's available orchestration with explicit authorization. Claude Code can use `prepare-dynamic-workflow` when its native Workflow tool is available. This lens adds questions and evidence discipline;
 it never takes lifecycle ownership or relaxes another skill's protocol.

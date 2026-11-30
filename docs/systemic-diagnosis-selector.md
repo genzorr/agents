@@ -19,4 +19,4 @@ Progressive disclosure:
 5. Separate symptom relief from mechanism change, then update the map and confidence as evidence arrives.
 
 The selector is a helper for an active driver, not a router or workflow. `diagnose`, `review-change`,
-`design-experiment`, and `prepare-dynamic-workflow` retain their existing ownership.
+and `design-experiment` retain their existing ownership. Coordinate separate investigations only through the selected host's authorized route.
