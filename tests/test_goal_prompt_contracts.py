@@ -511,12 +511,12 @@ class GoalSolLunaResearchContractsTest(unittest.TestCase):
         for mutation in contradictory_dynamic_requirements:
             self.assertTrue(
                 any(pattern.search(bounded_workflow_sections + "\n" + mutation) for pattern in universal_dynamic_ceremony),
-                f"{platform}: detector missed {mutation}",
+                f"The detector missed {mutation}",
             )
         for valid_alternative in accepted_dynamic_alternatives:
             self.assertFalse(
                 any(pattern.search(bounded_workflow_sections + "\n" + valid_alternative) for pattern in universal_dynamic_ceremony),
-                f"{platform}: detector rejected {valid_alternative}",
+                f"The detector rejected {valid_alternative}",
             )
 
     def test_skill_authoring_requires_a_consumer_or_consequence_without_runtime_surface(self) -> None:
