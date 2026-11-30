@@ -31,20 +31,22 @@ class ResearchDocConsolidationContractsTest(unittest.TestCase):
 
     def test_integration_compares_evidence_and_respects_authorized_scope(self) -> None:
         for platform in ("codex", "claude"):
-            text = self.read(f"{platform}/skills/integrate-research/SKILL.md")
-            self.assertIn("Compare research claims and citations with current documents and source evidence", text)
-            self.assertIn("If documentation updates are already authorized", text)
-            self.assertIn("Do not create a maintained findings file automatically", text)
-            self.assertIn("Leave research source files", text)
-            self.assertIn("distill-source", text)
-            self.assertIn("preserve provenance, conflicts, and uncertainty", text.lower())
-            self.assertIn("evidence update", text)
-            self.assertIn("chosen baseline", text)
-            self.assertIn("method semantics or essential components", text)
-            self.assertIn("A recommendation is advice, not authority", text)
-            self.assertIn("resolve them under existing authorization", text)
-            self.assertIn("Do not silently promote a recommendation into settled project direction or a worker assignment", text)
-            self.assertNotIn("## Optional findings artifact", text)
+            entry = self.read(f"{platform}/skills/distill-source/SKILL.md")
+            self.assertIn("docs/completed-research.md", entry)
+            self.assertIn("`answer-pro`", entry)
+        text = self.read("docs/completed-research.md")
+        self.assertIn("Compare research claims and citations with current documents and source evidence", text)
+        self.assertIn("If documentation updates are already authorized", text)
+        self.assertIn("Do not create a maintained findings file automatically", text)
+        self.assertIn("Leave research source files", text)
+        self.assertIn("preserve provenance, conflicts, and uncertainty", text.lower())
+        self.assertIn("evidence update", text)
+        self.assertIn("chosen baseline", text)
+        self.assertIn("method semantics or essential components", text)
+        self.assertIn("A recommendation is advice, not authority", text)
+        self.assertIn("resolve them under existing authorization", text)
+        self.assertIn("Do not silently promote a recommendation into settled project direction or a worker assignment", text)
+        self.assertNotIn("## Optional findings artifact", text)
 
     def test_retired_source_entries_are_absent(self) -> None:
         for path in (

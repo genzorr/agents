@@ -28,7 +28,7 @@ When a change affects a documented behavior, command, prerequisite, owner or wor
 
 Keep observations, interpretations and decisions distinct, especially in research. Preserve failed, invalid and contrary evidence when it affects the conclusion. Respect frozen scientific commitments and selected resource limits. Do not treat a passing proxy or completed process as proof of the intended outcome.
 
-- **Returned research.** Use `integrate-research` when available; otherwise compare the answer with the original question and current project evidence, separate proposals from decisions, and update only authorized owners.
+- **Returned research.** Use `answer-pro` for a Pro consultation or the completed-research route in `distill-source` when available; otherwise compare the answer with the original question and current project evidence, separate proposals from decisions, and update only authorized owners.
 - **State load-bearing assumptions.** Name assumptions that shape data, interfaces, or scope; resolve them under the decision-boundary rule below.
 - **Resolve decision-changing uncertainty selectively.** At a natural decision boundary, inspect when evidence supports multiple plausible resolutions that would lead to materially different actions or a missing fact or authority cannot be recovered locally. Ask only for user-owned or difficult-to-reverse choices; otherwise name a reversible default and continue. Do not interrupt when one interpretation dominates or resolution costs more than it can change.
 - **Preserve epistemic status.** For material claims and handoffs, distinguish observed evidence, user decisions, supported inferences, assumptions, and unresolved unknowns.

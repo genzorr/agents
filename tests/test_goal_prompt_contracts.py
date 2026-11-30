@@ -528,9 +528,9 @@ class GoalSolLunaResearchContractsTest(unittest.TestCase):
     def test_retired_research_and_audit_entries_have_retained_owners(self) -> None:
         catalog = json.loads(self.read("catalog.json"))
         entries = {entry["id"]: entry for entry in catalog["skills"]}
-        for retired in ("bro", "research-prompt", "doc-audit", "define-goal", "fix-build", "zoom-out", "grill-with-docs"):
+        for retired in ("bro", "research-prompt", "doc-audit", "define-goal", "fix-build", "zoom-out", "grill-with-docs", "integrate-research"):
             self.assertNotIn(retired, entries)
-        for retained in ("ask-pro", "answer-pro", "integrate-research", "review-change", "explain", "diagnose", "prepare-change", "archify"):
+        for retained in ("ask-pro", "answer-pro", "distill-source", "review-change", "explain", "diagnose", "prepare-change", "archify"):
             self.assertIn(retained, entries)
 
 

@@ -77,7 +77,7 @@ class ClaimDisciplineContractsTest(unittest.TestCase):
 
     def test_existing_claim_bearing_surfaces_load_one_conditional_reference(self) -> None:
         for platform in ("codex", "claude"):
-            for skill in ("design-experiment", "review-experiment", "distill-source", "integrate-research", "skill-lifecycle", "diagnose"):
+            for skill in ("design-experiment", "review-experiment", "distill-source", "skill-lifecycle", "diagnose"):
                 text = self.read_skill(platform, skill)
                 self.assertEqual(text.count("docs/claim-discipline.md"), 1, (platform, skill))
 

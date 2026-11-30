@@ -120,18 +120,21 @@
         "codex": [
           {"path": "codex/skills/distill-source", "target": "skills/distill-source"},
           {"path": "docs/distill-source-contract.md", "target": "skills/distill-source/docs/distill-source-contract.md"},
+          {"path": "docs/completed-research.md", "target": "skills/distill-source/docs/completed-research.md"},
           {"path": "docs/claude-workflow-handoff.md", "target": "skills/distill-source/docs/claude-workflow-handoff.md"},
           {"path": "docs/claim-discipline.md", "target": "skills/distill-source/docs/claim-discipline.md"}
         ],
         "claude": [
           {"path": "claude/skills/distill-source", "target": "skills/distill-source"},
           {"path": "docs/distill-source-contract.md", "target": "skills/distill-source/docs/distill-source-contract.md"},
+          {"path": "docs/completed-research.md", "target": "skills/distill-source/docs/completed-research.md"},
           {"path": "docs/claude-workflow-handoff.md", "target": "skills/distill-source/docs/claude-workflow-handoff.md"},
           {"path": "docs/claim-discipline.md", "target": "skills/distill-source/docs/claim-discipline.md"}
         ],
         "pi": [
           {"path": "codex/skills/distill-source", "target": "skills/distill-source"},
           {"path": "docs/distill-source-contract.md", "target": "skills/distill-source/docs/distill-source-contract.md"},
+          {"path": "docs/completed-research.md", "target": "skills/distill-source/docs/completed-research.md"},
           {"path": "docs/claude-workflow-handoff.md", "target": "skills/distill-source/docs/claude-workflow-handoff.md"},
           {"path": "docs/claim-discipline.md", "target": "skills/distill-source/docs/claim-discipline.md"}
         ]
@@ -171,22 +174,6 @@
       "install_target": {
         "codex": "skills/goal-prompt",
         "claude": "skills/goal-prompt"
-      }
-    },
-    {
-      "id": "integrate-research",
-      "kind": "skill",
-      "platforms": ["codex", "claude", "pi"],
-      "owner": "agents",
-      "source": {
-        "codex": [{"path": "codex/skills/integrate-research", "target": "skills/integrate-research"}, {"path": "docs/claim-discipline.md", "target": "skills/integrate-research/docs/claim-discipline.md"}],
-        "claude": [{"path": "claude/skills/integrate-research", "target": "skills/integrate-research"}, {"path": "docs/claim-discipline.md", "target": "skills/integrate-research/docs/claim-discipline.md"}],
-        "pi": [{"path": "codex/skills/integrate-research", "target": "skills/integrate-research"}, {"path": "docs/claim-discipline.md", "target": "skills/integrate-research/docs/claim-discipline.md"}]
-      },
-      "install_target": {
-        "codex": "skills/integrate-research",
-        "claude": "skills/integrate-research",
-        "pi": "skills/integrate-research"
       }
     },
     {

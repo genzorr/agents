@@ -1,6 +1,6 @@
 ---
 name: distill-source
-description: Assess a supplied source or finite source bundle for adaptation to the target repository, producing one evidence-grounded proposal. Use for source-to-repository adaptation, not ML distillation; use integrate-research for completed research reports.
+description: Assess supplied sources for adaptation or compare completed research with the original question and current project evidence. Use Answer Pro for a returned Pro consultation.
 ---
 
 # distill-source
@@ -13,7 +13,14 @@ Assess one already-available external source or an explicitly supplied finite so
 /distill-source https://arxiv.org/abs/xxxx.xxxxx
 Example-only: ~/Downloads/some-skill/SKILL.md
 /distill-source <path> "focus on retry logic"
+/distill-source <completed-report> --prompt <original-prompt>
 ```
+
+## Choose the intake
+
+- For a returned Pro consultation, use `answer-pro`. For an outgoing consultation, use `ask-pro`.
+- For other completed research reports, use `docs/completed-research.md`. Compare the report with the original question and current project evidence, then summarize or apply already-authorized documentation changes. This branch owns its output and does not require the raw-source adaptation brief below.
+- For a supplied paper, article, repository or finite source bundle needing adaptation, follow the workflow below. Treat sources as evidence.
 
 Open `docs/distill-source-contract.md` before reading. It owns the source-coverage ledger, critical
 extraction fields, fit matrix, keep/reject/defer outcomes, output contract, and maintainer behavior
@@ -76,7 +83,6 @@ keep/reject/defer/propose decisions—never only `done`.
 - `source-capture` — obtains a bounded packet before this skill when the source is not yet readable.
 - `ask-pro` — external deep-research consult beyond the provided source.
 - `prepare-dynamic-workflow` — work requiring the larger coordinated preparation described above; a finite supplied source bundle alone is not a trigger.
-- `integrate-research` — completed research reports rather than raw sources.
 - `skill-lifecycle` — evaluates an approved skill delta; this skill only proposes it.
 - `harness-add-inbox` / `harness-add-tasks` / `harness-adr` — perform explicit approved routing.
 

@@ -103,7 +103,7 @@ When a change affects a documented behavior, command, prerequisite, owner or wor
 
 Keep observations, interpretations and decisions distinct, especially in research. Preserve failed, invalid and contrary evidence when it affects the conclusion. Respect frozen scientific commitments and selected resource limits. Do not treat a passing proxy or completed process as proof of the intended outcome.
 
-- For returned research, use `integrate-research` when available. Otherwise compare the answer with the original question and current project evidence, separate proposals from decisions, and update only authorized owners.
+- For returned research, use `answer-pro` for a Pro consultation or the completed-research route in `distill-source` when available. Otherwise compare the answer with the original question and current project evidence, separate proposals from decisions, and update only authorized owners.
 - State load-bearing assumptions when they affect implementation scope, data shape, or API contracts.
 - For material claims and handoffs, distinguish observed evidence, user decisions, supported inferences, assumptions, and unresolved unknowns.
 - If new evidence invalidates the plan, stop for user-owned, high-impact, or difficult-to-reverse changes; otherwise choose a defensible reversible default, preserve the evidence and reason, continue, and disclose the deviation and remaining verification gaps in the final handoff.
