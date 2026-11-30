@@ -232,13 +232,13 @@ class BoundedCognitionContractsTest(unittest.TestCase):
                 "do not fill a quota",
                 "Stop for selection",
                 "one user-selected candidate",
-                "grill-with-docs",
+                "prepare-change",
                 "do not develop implementation detail for or schedule unselected candidates",
                 "When no candidate clears the bar",
                 "Candidates: None",
                 "Recommended next step: No action",
-                "selected candidate's grilling yields concrete work",
-                "do not create tasks directly",
+                "active writer's proposal route",
+                "Do not create tasks directly during the review",
                 "harness-record",
                 "inbox items",
                 "without elaborating or scheduling them",
@@ -254,7 +254,7 @@ class BoundedCognitionContractsTest(unittest.TestCase):
             "Map every entrypoint and bypass",
             "transaction or commit boundary and its owner",
             "duplicate intentionally when owners or reasons to change differ",
-            "capture it durably in project documentation or through `harness-record` before implementing",
+            "in the source owner’s spec and, when needed, through the active project record writer before implementing",
             "keep the seam internal rather than introducing a port for testing alone",
             "no capability-boundary delta",
             "Do not prescribe `app/`, `capabilities/`, `domain/`, `contracts/`, `platform/`, or `shared/` directories",
@@ -303,7 +303,6 @@ class BoundedCognitionContractsTest(unittest.TestCase):
             "repository must be unchanged by the audit",
             "each accepted finding as exactly one numbered entry under the normal `Candidates:` heading",
             "Only after the operator selects one candidate",
-            "grill-with-docs",
         ):
             self.assertIn(behavior, reference)
         self.assertIn("Candidates:\n1. <short name>", reference)
@@ -334,27 +333,56 @@ class BoundedCognitionContractsTest(unittest.TestCase):
         self.assertIn("Outside Agents ownership and management", foreign["note"])
         self.assertIn("never installed, updated, or pruned", foreign["note"])
 
-    def test_grill_with_docs_routes_unknowns_to_evidence_without_forcing_a_choice(self) -> None:
-        for platform in ("codex", "claude"):
-            text = self.read_skill(platform, "grill-with-docs")
-            for behavior in (
-                "**Needs evidence**",
-                "If a material branch",
-                "cheapest reliable discriminator",
-                "Record it as an open question or stop gate",
-                "stop pursuing that branch",
-                "resume it only after the evidence exists",
-                "prototype",
-                "ask-pro",
-                "design-experiment",
-                'Treat "I don\'t know" as valid information',
-                "preserve a user-owned choice",
-                "Do not keep rephrasing a question",
-                "unless they require missing empirical or experiential evidence",
-                "unrouted **Needs evidence** item",
-                "evidence route",
+    def test_preparation_routes_remaining_decisions_to_evidence_and_current_owner(self) -> None:
+        text = self.read("codex/skills/prepare-change/SKILL.md")
+        for behavior in (
+            "A small settled fix can proceed directly",
+            "the smallest failure case that could change the decision",
+            "name what would distinguish the options",
+            "Retain an unresolved choice with its owner",
+            "Use the project's active record writer",
+            "when task history is separate from source",
+        ):
+            self.assertIn(behavior, text)
+
+
+    def test_lifecycle_intake_is_version_bound_and_fail_closed(self) -> None:
+        skill_lifecycle = (REPO_ROOT / "shared" / "skills" / "skill-lifecycle" / "SKILL.md").read_text(encoding="utf-8")
+        policy = (REPO_ROOT / "docs" / "skill-lifecycle-policy.md").read_text(encoding="utf-8")
+        for phrase in ("version-bound evidence route", "candidate as evidence, not a verdict", "session-harvester-owned materializer", "`insufficient_evidence`"):
+            self.assertIn(phrase, skill_lifecycle)
+        for phrase in (
+            "proposal-only evidence source, not a lifecycle decision",
+            "This intake route accepts `session-analysis-4`",
+            "must map exactly to `add`, `change`, `slim`, `merge`, `deprecate`, `remove`, or `keep + watch`",
+            "Only `actionable` may proceed to the normal lifecycle threshold assessment",
+            "`asset_inventory.py materialize`",
+            "fresh external-scratch output",
+            "never hard-code a checkout path, reimplement the digest algorithm",
+            "A current digest mismatch invalidates the proposal instead of silently rebasing it",
+            "Use categorical findings plus `insufficient_evidence`; never compute an aggregate grade",
+            "The session-analysis path has no per-skill invocation telemetry",
+            "separate aggregate `usage_evidence.py` path",
+            "Neither silence, absent exact events, nor zero aggregate observations establishes disuse",
+        ):
+            self.assertIn(phrase, policy)
+        for dimension in ("discovery or invocation quality", "instruction adherence", "execution efficiency and rework", "observed outcome quality", "evidence coverage and attribution confidence"):
+            self.assertIn(dimension, policy)
+
+    def test_scalable_mechanism_tie_break_has_matching_constraints(self) -> None:
+        for path in ("codex/AGENTS.md", "claude/rules/think-before-coding.md"):
+            text = (REPO_ROOT / path).read_text(encoding="utf-8")
+            ladder = text.index("reuse-before-build ladder")
+            tie_break = text.index("when candidate designs otherwise satisfy", ladder)
+            self.assertGreater(tie_break, ladder, path)
+            for phrase in (
+                "correctness, safety, authority, proportional-proof, cost, latency, and maintainability constraints",
+                "stronger models, search, learning, evaluation, or compute",
+                "task-specific heuristics",
+                "does not override domain invariants, deterministic checks, or bounded task-specific logic",
+                "does not license a new evaluator, judge, corpus, runner, dependency, or abstraction",
             ):
-                self.assertIn(behavior, text, f"{platform}: {behavior}")
+                self.assertIn(phrase, text, path)
 
 
 if __name__ == "__main__":

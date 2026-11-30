@@ -1,6 +1,6 @@
 ---
 name: prepare-change
-description: Prepare a development change when intended behavior, success evidence or approach is unsettled, or consequential work needs reviewed preparation. Reuse sufficient preparation and skip this method for small settled changes; usable directly or within an existing owner assignment.
+description: Prepare a development change when intended behavior, success evidence or approach is unsettled, or consequential work needs reviewed preparation. Also use for a disposable feasibility probe or prototype when requested. Reuse sufficient preparation and skip this method for small settled changes; usable directly or within an existing owner assignment.
 ---
 
 
@@ -12,17 +12,23 @@ description: Prepare a development change when intended behavior, success eviden
 
 ## Read what the change needs to do
 
-Read how the result will be used, the affected current spec, relevant source and prior decisions. Resolve repository facts and ordinary reversible technical choices yourself. Separate existing promises, proposed behavior and implementation suggestions. A linked spec or filled template alone establishes neither correctness nor usefulness.
+Read how the result will be used, the affected current spec, relevant source and prior decisions. Resolve repository facts and ordinary reversible technical choices yourself. Separate existing promises, proposed behavior and implementation suggestions. Test a disputed design with an ordinary example and the smallest failure case that could change the decision. When evidence is missing, name what would distinguish the options and use the cheapest appropriate check, prototype or consultation. Retain an unresolved choice with its owner and evidence needed if it cannot be resolved yet.
 
 Ask the person responsible when a choice would change the intended result or require permission you do not have. Explain the known facts, your recommendation and its consequences. Continue work that does not depend on the answer. For example, adding a filter must preserve an existing promise to validate the whole input; filtering alone is no reason to reopen that promise.
 
 Use the existing spec/task and concrete ordinary, boundary and failure examples to decide how to check the result. Add a capability spec only when the behavior needs a shared written agreement. When a spec needs writing, open `docs/project-documents.md` from the installed skill's directory, or repository-root `docs/` in the source checkout. Its complete example separates requirements from design. Do not resolve supporting docs from the consumer project's cwd.
 
+## Run a disposable feasibility probe when useful
+
+State one question that the prototype must answer. When authorized to build it, use the smallest runnable scratch script, isolated UI or workflow step that lets the operator observe the uncertain behavior. For a state question, print the state after representative actions. For a UI or workflow question, expose only the alternatives or uncertain step. Follow the project's scratch convention and keep dependencies and persistence out of production unless the question requires them.
+
+Leave one command or URL to exercise it, the actual observation, the decision it informs and the limit of that observation. Retain the evidence with the existing task or decision owner. Treat the prototype as disposable and follow the project's custody and cleanup guidance. Route evidence of a durable architecture issue to architecture review when useful. If the result warrants a decision-bearing experiment, use `design-experiment` to freeze its Protocol before that execution. The probe produces no confirmatory or regression claim, Protocol, Readout or adoption decision.
+
 <a id="plan-and-challenge-proportionately"></a>
 
 ## Plan the work and check the risks
 
-Plan the results, dependencies and checks. Include resources, environment, recovery and stop limits where they affect the work. Preserve scientific freezes, privacy, permission for external/destructive actions and the project's review requirements. Use existing project records; this method requires no universal form or new task tree.
+Plan the results, dependencies and checks. Include resources, environment, recovery and stop limits where they affect the work. Preserve scientific freezes, privacy, permission for external/destructive actions and the project's review requirements. Use the project's active record writer. Follow the workspace's current entry when task history is separate from source. Leave continuing behavior in the source owner's spec and record an agreed decision or next action in the existing task. This method requires no universal form or new task tree.
 
 Creating an independent reviewer requires explicit permission to delegate that review and supported tools. When review is requested or required and authorized, use a fresh independent context for each substantive request, including correction review; clarification can retain its issued report's context. An advisor who shaped the result cannot certify it. If required review is unavailable, report what is missing. Do not claim that review is complete or take a step that requires it; continue other authorized work. Self-review is not independent review, and optional advice creates no extra approval gate.
 

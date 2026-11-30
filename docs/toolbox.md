@@ -4,12 +4,20 @@ The [project guide](project-foundations.md) works without installed skills. Use 
 
 | Your task | Start here | What it leaves to the project |
 | --- | --- | --- |
-| Settle an unsettled behavior or plan | [Prepare Change](../codex/skills/prepare-change/SKILL.md) | Actual promises, deciding actor, sufficient examples and continuation authority; settled fixes proceed directly |
+| Edit a Dockerfile or diagnose a slow rebuild | [Check a Docker image rebuild](docker-rebuilds.md) | Supported builder, context, dependency inputs and runtime smoke command |
+| Change diagnostic events or handle a stalled log sink | [Improve diagnostic logging](logging-diagnostics/README.md) | Operator queries, loss and delivery policy, durable record owner |
+| Settle an unsettled behavior or plan | [Prepare Change](../codex/skills/prepare-change/SKILL.md) in Codex or Claude | Actual promises, deciding actor, sufficient examples and continuation authority; settled fixes proceed directly |
+| Try a disposable design or feasibility probe | [Prepare Change](../codex/skills/prepare-change/SKILL.md#run-a-disposable-feasibility-probe-when-useful) where installed, or a directly authorized probe | One question, a runnable check, the observed result and its limits |
+| Find where work enters and who owns the effect | [Explain](../shared/skills/explain/SKILL.md) | One representative path and a next file or check |
+| Investigate a failure or fix an obvious build break | [Diagnose](../codex/skills/diagnose/SKILL.md) or its [Claude counterpart](../claude/skills/diagnose/SKILL.md) | Proportionate investigation and verification within the request |
 | Review a delivered change or docs topic | [Review Change](../codex/skills/review-change/SKILL.md) or its [Claude counterpart](../claude/skills/review-change/SKILL.md) | Whole target versus fix scope, actual independent-review requirement and acceptance |
 | Supervise one separate owner | [Codex Orchestrate Feature](../codex/skills/orchestrate-feature/SKILL.md) or [Pi counterpart](../pi/skills/orchestrate-feature/SKILL.md) | Real runtime topology, authority, callback and acceptance contract |
+| Prepare a coordinated Claude Code run | [Hand the task to Claude Code](claude-workflow-handoff.md) | Actual scope, evidence, delegated authority and the receiving Claude session |
 | Use authorized native assistance | [Codex Orchestrate Workers](../codex/skills/orchestrate-workers/SKILL.md) or [Pi counterpart](../pi/skills/orchestrate-workers/SKILL.md) | Existing execution/acceptance owner, scoped delegation and shared resources |
 
 The [request examples](orchestration-prompts.md) distinguish direct work, preparation-only work and a supervised owner. BB's runtime-specific skill stays at BB's maintained source; provider counterparts are complete procedures with real differences, not overlays. A task list neither activates absent tools nor authorizes agent creation.
+
+For older prompts, route Fix Build to Diagnose or ordinary repair, Zoom Out to Explain, and a design challenge from Grill With Docs to Prepare Change. Start preparation in Claude with `/prepare-change`. A settled repair can proceed directly under its existing mandate.
 
 ## Existing procedures and provider configuration
 
@@ -41,3 +49,5 @@ CODEX_HOME="$HOME/.codex" python3 scripts/install-codex-permissions.py --approve
 ```
 
 `--configure-thread-bridge` patches the existing bridge server's created-task defaults and approval mode. `--configure-app-defaults` patches only `apps._default`. `--approve-codex-app-tools` approves the bundled Codex App MCP tools that otherwise prompt. Each option preserves unrelated app, tool, and MCP settings. See the [bridge and permission configuration contract](codex-thread-bridge.md).
+
+The former `docker-optimize` and `logging-optimize` invocations now have on-demand pages in the table above. Existing owned copies are retired through an explicit prune of the shared Agents home and the Claude home. Codex, Devin and Pi discover the shared copy and their provider installers leave it to the shared installer. If you still use a customized logging invocation, preserve its complete bundle before pruning. [Keep a customized logging skill](installation.md#keep-a-customized-logging-skill) · [Update and prune](installation.md#update-prune-or-remove)

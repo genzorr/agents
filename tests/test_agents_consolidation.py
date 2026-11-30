@@ -87,8 +87,6 @@ class AgentsConsolidationTest(unittest.TestCase):
         by_id = {asset.id: asset for asset in assets if asset.kind == "skill"}
         portable = {
             "design-experiment",
-            "docker-optimize",
-            "logging-optimize",
             "review-experiment",
             "skill-lifecycle",
         }
@@ -98,7 +96,7 @@ class AgentsConsolidationTest(unittest.TestCase):
                 self.assertNotIn("codex", by_id[asset_id].platforms)
                 self.assertNotIn("devin", by_id[asset_id].platforms)
 
-        for asset_id in {"ask-pro", "answer-pro", "explain", "surface-unknowns", "systemic-diagnosis", "text-prune"}:
+        for asset_id in {"ask-pro", "answer-pro", "explain", "surface-unknowns", "systemic-diagnosis"}:
             with self.subTest(provider_specific=asset_id):
                 self.assertIn("codex", by_id[asset_id].platforms)
                 self.assertNotIn("agents", by_id[asset_id].platforms)

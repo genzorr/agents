@@ -39,7 +39,7 @@ scraper, crawler, monitor, or raw-source store.
 
 1. **Declare source, target, and scope.** Identify the canonical pointer, target repo(s), requested
    focus, and every discoverable in-scope unit. Name exclusions and access/rendering limitations.
-2. **Choose direct work or workflow preparation.** Keep one source or a bounded supplied bundle here when its coverage and joint synthesis can be handled reliably. Source count alone does not require a workflow. Hand preparation to `prepare-dynamic-workflow` when coverage, separate claim verification or multi-repository mapping requires a larger coordinated workflow. Escalation does not authorize promotion.
+2. **Choose direct work or workflow preparation.** Keep one source or a bounded supplied bundle here when its coverage and joint synthesis can be handled reliably. Source count alone does not require a workflow. Use `prepare-dynamic-workflow` for larger coordinated work when native Workflow is available and the operator has authorized delegation. Otherwise follow the bounded direct or handoff route in `docs/distill-source-contract.md`. Escalation does not authorize promotion.
 3. **Read and account for the source.** Fetch URLs with WebFetch and read local files/attachments
    directly, respecting access gates. Maintain the coverage ledger while reading. Add newly discovered
    structural units of the declared source (for example, table-of-contents pages), but do not widen

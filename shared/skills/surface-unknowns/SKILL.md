@@ -38,19 +38,19 @@ Use when the user invokes the skill or explicitly asks to identify unknowns or b
 | Unknown concerns | Route |
 |---|---|
 | Facts, existing behavior, or constraints | Inspect authoritative sources, code, tests, runtime evidence, or official current sources. |
-| A consequential plan or product decision | Recommend an answer and ask one pointed question; use `grill-with-docs` when several design decisions need a structured interview. |
-| Tacit taste or “I will know it when I see it” | Present concrete alternatives or use `prototype`. |
-| Feasibility | Use `prototype`; do not claim the probe proves adoption or correctness. |
+| A consequential plan or product decision | Recommend an answer and ask one pointed question; use `prepare-change` where available when an unsettled design needs evidence and consequential choices resolved. |
+| Tacit taste or “I will know it when I see it” | Present concrete alternatives or run an authorized disposable probe. |
+| Feasibility | Use `prepare-change` where available. Otherwise run the authorized disposable probe directly for one question, with one entry command or URL and a bounded observation. Keep adoption and confirmatory claims with their owners. |
 | A quantitative or causal claim | Use `design-experiment`. |
 | Broken or unexplained runtime behavior | Use `diagnose`. |
 | Architecture quality | Use `architecture-review`. |
 | A bounded code or reference example answering one active question | Inspect it directly and return a semantics map to the current driver. |
 | A substantive external source requiring keep/reject/defer adaptation | Use `distill-source`. |
 | Implementation correctness | Use tests and `review-change`. |
-| A code or system map | Use `zoom-out`. |
+| A code or system map | Use `explain` for a quick orientation. |
 | The user's learning outcome is the task | Use `explain`. |
 
-Use this skill when orientation serves to expose decision-changing gaps and select a next move. Let `zoom-out` drive when a code or system map is the requested outcome, and let `explain` drive when building and testing the user's mental model is the requested outcome.
+Use this skill when orientation serves to expose decision-changing gaps and select a next move. Use `explain` when the requested outcome is a map or an explanation.
 
 ## Phase Rules
 

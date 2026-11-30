@@ -98,10 +98,10 @@ A confirmatory or regression Protocol must not freeze while any applicable item 
 - Never authorize adoption or a default change. Only an ADR does that, driven by a Readout's `adoption_disposition`.
 - If a frozen Protocol needs to change, run design-experiment again to produce a new `protocol` id. Never edit a frozen Protocol's fields in place.
 
-## Composing with goal-prompt and prototype
+## Composing with goal-prompt and feasibility probes
 
 - For a decision-bearing handoff that carries this Protocol into execution, use `goal-prompt` and give it this Protocol's `protocol` id, `protocol_sha256`, and file path. `goal-prompt` restates identity and routing/stop gates only — it must not regenerate or duplicate `question`/`metrics`/`gates`/etc.
-- If the real need is feasibility exploration with no confirmatory claim, route to `prototype` instead of freezing a Protocol here. Escalate to design-experiment only once a real experiment — with a baseline and gates — is warranted.
+- If the real need is feasibility exploration with no confirmatory claim, use an authorized disposable probe directly or within `prepare-change` where available. Escalate to design-experiment only once a real experiment — with a baseline and gates — is warranted.
 
 ## Templates
 

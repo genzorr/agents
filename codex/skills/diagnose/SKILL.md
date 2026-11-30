@@ -7,6 +7,10 @@ description: Diagnose hard bugs, failing behavior, flaky tests, and performance 
 
 Find the cause before changing code. Prefer a fast, deterministic pass/fail loop over code-reading guesses.
 
+## Handle a clear build failure
+
+Use the supplied log and its original command. Check whether several messages share one cause, and inspect independent failures too. If the user requests only diagnosis, return the causes and next checks without editing. If repair is authorized and the cause is clear, fix the owning code, exercise affected callers and rerun the failing command. Use the full workflow below when reproduction, cause or recovery is uncertain.
+
 ## Workflow
 
 1. **Build the loop.** Create or identify the smallest reliable signal that reproduces the symptom: a failing test, CLI command, fixture replay, browser script, benchmark, log assertion, or trace comparison. If runtime reproduction is unavailable, use the supplied logs, traces, failing assertions, fixtures, source invariants, or history for a bounded diagnosis. Distinguish verified evidence from unverified reports and state what remains inaccessible; ask for a missing artifact or environment only when that gap blocks useful progress.

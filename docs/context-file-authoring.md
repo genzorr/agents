@@ -62,9 +62,7 @@ Keep the full architecture, volatile status and historical argument elsewhere. D
 
 ## Project Artifact Conventions
 
-The project's development/operations page should identify supported input/output locations, prerequisites, large-work resource limits and retention responsibility. Use native flags and configuration. Name actual host and output locations in the existing task for substantial runs; a path in a record does not back up its bytes.
-
-Preserve useful partial results, unpublished source and live dependencies before separately authorized cleanup. Shared caches, controller state and retained results can have different owners. A worktree or completed task does not grant deletion authority.
+Route contributors from AGENTS.md to the project's development or operations guidance before consequential runs and cleanup. Use [the setup checklist](project-documents.md#settle-storage-and-cleanup-at-setup) when writing that guidance. Put the actual host, outputs and actionable retention exceptions in the existing task for substantial runs.
 
 ## Local Bindings
 

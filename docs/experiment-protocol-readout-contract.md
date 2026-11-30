@@ -17,8 +17,7 @@ This contract follows the accepted product decision `20260720-readout-area-brief
 
 - **Agents** (this repo) owns portable prompting/skill behavior: the
   `design-experiment` and `review-experiment` skills, the versioned Protocol,
-  baseline-manifest, and experiment-ledger templates, and `goal-prompt`/
-  `prototype` composition. These artifacts must be self-contained and install
+  baseline-manifest, and experiment-ledger templates, and composition with `goal-prompt` and disposable feasibility probes. These artifacts must be self-contained and install
   with no Personal-OS-only path dependency.
 - **Harness** (`repos/harness`, slice S-33) owns the canonical, persisted
   Readout and Area Brief schemas, storage paths, retrieval, and the
@@ -152,7 +151,7 @@ or the import/freeze transition is **process success only**. On its own it:
   handoff. It restates identity and routing only — it never regenerates or
   duplicates the Protocol's scientific commitments (question, metrics,
   gates, etc.).
-- **`prototype`** is feasibility-only. It never produces a confirmatory
+- **A disposable prototype** is feasibility-only. It never produces a confirmatory
   claim, never writes a Readout, and never touches Area Brief or adoption
   authority; escalation to real experiment work routes through
   `design-experiment`.
@@ -172,7 +171,7 @@ or the import/freeze transition is **process success only**. On its own it:
 |---|---|
 | Protocol identity, content, freeze | `design-experiment` (Agents) |
 | Frozen Protocol reference + routing/stop gates in a handoff | `goal-prompt` (Agents), reference-only |
-| Feasibility exploration, no scientific claim | `prototype` (Agents) |
+| Feasibility exploration, no scientific claim | Prepare Change where installed, or a directly authorized disposable probe |
 | Execution/accounting of what ran | experiment ledger (Agents) |
 | `packet_disposition`, `process_disposition`, immutable digests, Protocol/Readout references | Harness Run review |
 | `execution`, `observations`, `interpretation`, `scope_and_caveats`, `reuse_do_not_repeat`, `area_brief_disposition`, `adoption_disposition` | canonical Readout (Harness; authored via `review-experiment` when Harness is present) |

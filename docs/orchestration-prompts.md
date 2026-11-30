@@ -10,7 +10,7 @@
 | Existing criteria/examples express the complete behavioral agreement | Keep them; do not create a capability-spec file just to fill a template. |
 | Separate owner requested | Invoke `$orchestrate-feature`. Use optional preparation before launch or inside that owner's mandate when a real gap warrants it. |
 
-A necessary shared capability spec belongs at the project's established owner; tasks/roadmaps hold delivery planning. Preparation-only returns the preparation deliverable. An end-to-end request can continue when sufficiently prepared within existing authority; the method grants no additional permissions. `grill-with-docs` remains available for a deliberate plan/design interview and retains its existing callers; it is no prerequisite here. `answer-pro` assesses a returned consultation rather than wrapping generic preparation.
+A necessary shared capability spec belongs at the project's established owner; tasks/roadmaps hold delivery planning. Preparation-only returns the preparation deliverable. An end-to-end request can continue when sufficiently prepared within existing authority; the method grants no additional permissions. For a disputed design, use the same preparation method to test practical examples and resolve consequential choices. `answer-pro` assesses a returned consultation rather than wrapping generic preparation.
 
 ## Follow a concrete change
 
