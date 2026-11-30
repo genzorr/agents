@@ -101,9 +101,9 @@
       "platforms": ["codex", "claude", "pi"],
       "owner": "agents",
       "source": {
-        "codex": "codex/skills/diagnose",
-        "claude": "claude/skills/diagnose",
-        "pi": "codex/skills/diagnose"
+        "codex": [{"path":"codex/skills/diagnose","target":"skills/diagnose"},{"path":"docs/systemic-diagnosis-selector.md","target":"skills/diagnose/docs/systemic-diagnosis-selector.md"},{"path":"docs/claim-discipline.md","target":"skills/diagnose/docs/claim-discipline.md"},{"path":"docs/whole-system-review.md","target":"skills/diagnose/docs/whole-system-review.md"}],
+        "claude": [{"path":"claude/skills/diagnose","target":"skills/diagnose"},{"path":"docs/systemic-diagnosis-selector.md","target":"skills/diagnose/docs/systemic-diagnosis-selector.md"},{"path":"docs/claim-discipline.md","target":"skills/diagnose/docs/claim-discipline.md"},{"path":"docs/whole-system-review.md","target":"skills/diagnose/docs/whole-system-review.md"}],
+        "pi": [{"path":"codex/skills/diagnose","target":"skills/diagnose"},{"path":"docs/systemic-diagnosis-selector.md","target":"skills/diagnose/docs/systemic-diagnosis-selector.md"},{"path":"docs/claim-discipline.md","target":"skills/diagnose/docs/claim-discipline.md"},{"path":"docs/whole-system-review.md","target":"skills/diagnose/docs/whole-system-review.md"}]
       },
       "install_target": {
         "codex": "skills/diagnose",
@@ -347,20 +347,6 @@
       "tags": ["domain:system-maintenance", "role:driver"]
     },
     {
-      "id": "systemic-diagnosis",
-      "kind": "skill",
-      "platforms": ["codex", "claude"],
-      "owner": "agents",
-      "source": {
-        "codex": [{"path": "shared/skills/systemic-diagnosis", "target": "skills/systemic-diagnosis"}, {"path": "codex/skills/systemic-diagnosis/agents", "target": "skills/systemic-diagnosis/agents"}, {"path": "docs/claim-discipline.md", "target": "skills/systemic-diagnosis/docs/claim-discipline.md"}, {"path": "docs/systemic-diagnosis-selector.md", "target": "skills/systemic-diagnosis/docs/systemic-diagnosis-selector.md"}, {"path": "docs/whole-system-review.md", "target": "skills/systemic-diagnosis/docs/whole-system-review.md"}],
-        "claude": [{"path": "shared/skills/systemic-diagnosis", "target": "skills/systemic-diagnosis"}, {"path": "docs/claim-discipline.md", "target": "skills/systemic-diagnosis/docs/claim-discipline.md"}, {"path": "docs/systemic-diagnosis-selector.md", "target": "skills/systemic-diagnosis/docs/systemic-diagnosis-selector.md"}, {"path": "docs/whole-system-review.md", "target": "skills/systemic-diagnosis/docs/whole-system-review.md"}]
-      },
-      "install_target": {
-        "codex": "skills/systemic-diagnosis",
-        "claude": "skills/systemic-diagnosis"
-      }
-    },
-    {
       "id": "surface-unknowns",
       "kind": "skill",
       "platforms": ["codex", "claude", "pi"],
@@ -376,21 +362,6 @@
         "pi": "skills/surface-unknowns"
       },
       "tags": ["domain:uncertainty-management"]
-    },
-    {
-      "id": "thermo-nuclear-code-quality-review",
-      "kind": "skill",
-      "platforms": ["codex", "claude"],
-      "owner": "agents",
-      "source": {
-        "codex": "shared/skills/thermo-nuclear-code-quality-review",
-        "claude": "shared/skills/thermo-nuclear-code-quality-review"
-      },
-      "install_target": {
-        "codex": "skills/thermo-nuclear-code-quality-review",
-        "claude": "skills/thermo-nuclear-code-quality-review"
-      },
-      "tags": ["origin:cursor/plugins/cursor-team-kit"]
     }
   ],
   "commands": [

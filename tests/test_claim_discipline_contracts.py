@@ -16,7 +16,7 @@ class ClaimDisciplineContractsTest(unittest.TestCase):
         self.packet = json.loads(CASES.read_text(encoding="utf-8"))
 
     def read_skill(self, platform: str, skill: str) -> str:
-        source = "shared" if skill in {"design-experiment", "review-experiment", "skill-lifecycle", "systemic-diagnosis"} else platform
+        source = "shared" if skill in {"design-experiment", "review-experiment", "skill-lifecycle"} else platform
         return (REPO_ROOT / source / "skills" / skill / "SKILL.md").read_text(encoding="utf-8")
 
     def test_reference_defines_evidence_first_claim_selection(self) -> None:
@@ -77,7 +77,7 @@ class ClaimDisciplineContractsTest(unittest.TestCase):
 
     def test_existing_claim_bearing_surfaces_load_one_conditional_reference(self) -> None:
         for platform in ("codex", "claude"):
-            for skill in ("design-experiment", "review-experiment", "distill-source", "integrate-research", "skill-lifecycle", "systemic-diagnosis"):
+            for skill in ("design-experiment", "review-experiment", "distill-source", "integrate-research", "skill-lifecycle", "diagnose"):
                 text = self.read_skill(platform, skill)
                 self.assertEqual(text.count("docs/claim-discipline.md"), 1, (platform, skill))
 

@@ -12,7 +12,7 @@ class BoundedCognitionContractsTest(unittest.TestCase):
         return (REPO_ROOT / path).read_text(encoding="utf-8")
 
     def read_skill(self, platform: str, skill: str) -> str:
-        source = "shared" if skill in {"surface-unknowns", "systemic-diagnosis"} else platform
+        source = "shared" if skill in {"surface-unknowns"} else platform
         text = self.read(f"{source}/skills/{skill}/SKILL.md")
         if skill == "review-change":
             self.assertIn("references/review-checks.md", text)
@@ -130,7 +130,7 @@ class BoundedCognitionContractsTest(unittest.TestCase):
         self.assertIn("Anti-Overengineering Guardrails", reference)
 
         for platform in ("codex", "claude"):
-            for skill in ("architecture-review", "systemic-diagnosis", "review-change"):
+            for skill in ("architecture-review", "diagnose", "review-change"):
                 text = self.read_skill(platform, skill)
                 reference_paragraphs = [
                     paragraph
@@ -180,22 +180,18 @@ class BoundedCognitionContractsTest(unittest.TestCase):
         self.assertIn('default_prompt: "Use $surface-unknowns', metadata)
         self.assertIn("allow_implicit_invocation: false", metadata)
 
-        catalog = self.read("catalog.json")
-        surface_entry = catalog.split('"id": "surface-unknowns"', 1)[1].split('"id": "thermo-nuclear-code-quality-review"', 1)[0]
-        self.assertNotIn('"role:router"', surface_entry)
+        catalog = json.loads(self.read("catalog.json"))
+        surface_entry = next(asset for asset in catalog["skills"] if asset["id"] == "surface-unknowns")
+        self.assertNotIn("role:router", surface_entry.get("tags", []))
 
-    def test_systemic_diagnosis_is_an_explicit_optional_lens(self) -> None:
-        text = self.read("shared/skills/systemic-diagnosis/SKILL.md")
+    def test_systemic_diagnosis_stays_conditional_in_both_providers(self) -> None:
         selector = self.read("docs/systemic-diagnosis-selector.md")
-        metadata = self.read("codex/skills/systemic-diagnosis/agents/openai.yaml")
-        self.assertIn("Use only when the user explicitly requests systemic diagnosis", text)
-        self.assertIn("Do not infer activation from the shape of an ordinary task", text)
-        self.assertIn("Normal uncertainty handling, source checking, and bounded software diagnosis remain with the active workflow", text)
-        self.assertIn("adds questions and evidence discipline", text)
         self.assertIn("only after the user explicitly requests", selector)
         self.assertIn("An ordinary recurring or cross-boundary symptom does not activate it", selector)
-        self.assertIn('default_prompt: "Use $systemic-diagnosis', metadata)
-        self.assertIn("allow_implicit_invocation: false", metadata)
+        for platform in ("codex", "claude"):
+            text = self.read_skill(platform, "diagnose")
+            self.assertIn("An explicit request for systemic diagnosis", text)
+            self.assertIn("docs/systemic-diagnosis-selector.md", text)
 
     def test_no_source_branded_umbrella_skill_was_added(self) -> None:
         for platform in ("codex", "claude"):

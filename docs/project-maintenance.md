@@ -23,6 +23,12 @@ If a page remains accurate, leave it alone. When an affected claim cannot be est
 
 Published source and installed instructions can differ. When the requested change includes installed readers, update through the source owner's supported installer under the applicable authority and check the actual reference locations. Publishing a guide or editing a project entry does not itself update another runtime home.
 
+## Improve a specific instruction
+
+Start with the place a reader actually opens and what they should be able to do next. Reproduce the missed action with the selected checkout, provider, or installed bundle. Check whether the cause is wording, placement, duplicated or missing context, or a command, configuration or installer that behaves differently from the instructions. Fix the owning mechanism when prose cannot enforce the requirement. For example, if a portable page links to a file absent from the installed bundle, check its distribution before adding another instruction to look for it.
+
+Return the smallest correction that reaches the intended behavior, or explain why the instruction should stay as it is. Apply a change only within the request's existing authority. Follow one representative reader path through the result. Open a full skill lifecycle audit only when the request concerns lifecycle decisions about named assets or an inventory.
+
 ## Keep current knowledge distinct from work history
 
 Current docs answer what a contributor should use now. Tasks and plans describe work in progress. Results and source reports retain what happened or what an author argued under a named basis. A recent report does not automatically become the current rule.

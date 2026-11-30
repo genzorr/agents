@@ -64,6 +64,10 @@ Recommended independent lenses:
 
 The main agent must adjudicate reviewer output. Do not blindly relay or apply every finding. Keep only concrete, reproducible, task-relevant issues.
 
+### Named structural lens
+
+When the user explicitly requests a thermo-nuclear structural review or deep maintainability audit, trace affected callers, state ownership and failure paths. Look for a simpler invariant, an existing owner or interface, or a branch, adapter or mode that can disappear while preserving behavior. Flag file growth when it mixes responsibilities or makes a real change harder to reason about. File length alone does not establish that consequence. Describe the smallest behavior-preserving remedy and what would verify it. Keep these findings in the current review and follow its existing authority, correctness and evidence rules.
+
 ## Review Checklist
 
 For code/change review, read [review checks](references/review-checks.md) and check the requirements that apply to the change. Inspect intended behavior, actual outcomes, error/recovery paths, independent expectations and affected current guidance, including pages outside the diff. For documentation, follow a representative reader task; working links alone cannot establish usability or complete portable references.

@@ -14,6 +14,7 @@ The [project guide](project-foundations.md) works without installed skills. Use 
 | Supervise one separate owner | [Codex Orchestrate Feature](../codex/skills/orchestrate-feature/SKILL.md) or [Pi counterpart](../pi/skills/orchestrate-feature/SKILL.md) | Real runtime topology, authority, callback and acceptance contract |
 | Prepare a coordinated Claude Code run | [Hand the task to Claude Code](claude-workflow-handoff.md) | Actual scope, evidence, delegated authority and the receiving Claude session |
 | Write a failing behavior test first or audit an existing suite | [Change tests without losing detection](test-suite/README.md) | Public behavior, independent expectations, actual baseline and authorized cleanup |
+| Repair a specific instruction or discoverability problem | [Improve a specific instruction](project-maintenance.md#improve-a-specific-instruction) | Actual reader path, owning mechanism and focused verification |
 | Leave pickup notes for a fresh session | [Descriptive handoff](project-work.md#leave-a-descriptive-handoff) | Current work, check evidence and unresolved choices |
 | Look up a specific API, such as GTSAM | [Versioned dependency pointers](project-documents.md#leave-versioned-dependency-pointers) | Actual package lock or source revision, matching API and examples |
 | Use authorized native assistance | [Codex Orchestrate Workers](../codex/skills/orchestrate-workers/SKILL.md) or [Pi counterpart](../pi/skills/orchestrate-workers/SKILL.md) | Existing execution/acceptance owner, scoped delegation and shared resources |
@@ -23,6 +24,10 @@ The [request examples](orchestration-prompts.md) distinguish direct work, prepar
 For older prompts, route Fix Build to Diagnose or ordinary repair, Zoom Out to Explain, and a design challenge from Grill With Docs to Prepare Change. Start preparation in Claude with `/prepare-change`. A settled repair can proceed directly under its existing mandate.
 
 The former `tdd` and `test-audit` entries use the testing guide above. For `session-handoff`, use the descriptive handoff route. For `gtsam-doc`, start from the selected project's versioned dependency pointers. [Update and prune](installation.md#update-prune-or-remove)
+
+For the former `systemic-diagnosis` entry, request the systemic lens in Diagnose. For the former `thermo-nuclear-code-quality-review` entry, request the named structural lens in Review Change. Both apply only to the corresponding task.
+
+Use [Skill Lifecycle](../shared/skills/skill-lifecycle/SKILL.md) where installed for a requested overlap, retirement or inventory assessment. It keeps version-bound evidence and owner decisions separate from ordinary guidance repair.
 
 ## Existing procedures and provider configuration
 

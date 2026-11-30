@@ -8,7 +8,7 @@ Skip it for a contained local refactor, pure transformation, documentation chang
 whose state, effects, and failures stay behind one existing interface.
 
 This is a **lens**, not a workflow driver. The active architecture, diagnosis, or review skill keeps
-lifecycle ownership. When `systemic-diagnosis` is active, it owns claim labeling and causal-loop
+lifecycle ownership. When the systemic lens in Diagnose is active, Diagnose owns claim labeling and causal-loop
 mapping; this reference still owns the remaining questions and guardrails, including the section 4
 controller and actuator-interaction checks.
 
