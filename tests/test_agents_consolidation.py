@@ -87,8 +87,6 @@ class AgentsConsolidationTest(unittest.TestCase):
         by_id = {asset.id: asset for asset in assets if asset.kind == "skill"}
         portable = {
             "design-experiment",
-            "docker-optimize",
-            "logging-optimize",
             "review-experiment",
             "skill-lifecycle",
         }
@@ -98,12 +96,12 @@ class AgentsConsolidationTest(unittest.TestCase):
                 self.assertNotIn("codex", by_id[asset_id].platforms)
                 self.assertNotIn("devin", by_id[asset_id].platforms)
 
-        for asset_id in {"ask-pro", "answer-pro", "explain", "surface-unknowns", "systemic-diagnosis", "text-prune"}:
+        for asset_id in {"ask-pro", "answer-pro", "explain", "surface-unknowns", "diagnose"}:
             with self.subTest(provider_specific=asset_id):
                 self.assertIn("codex", by_id[asset_id].platforms)
                 self.assertNotIn("agents", by_id[asset_id].platforms)
 
-        for asset_id in {"babysit-pr", "thermo-nuclear-code-quality-review"}:
+        for asset_id in {"babysit-pr"}:
             with self.subTest(dependent_skill=asset_id):
                 self.assertEqual(set(by_id[asset_id].platforms), {"codex", "claude"})
 
@@ -164,7 +162,7 @@ class AgentsConsolidationTest(unittest.TestCase):
                 self.assertFalse((agents_home / "skills/babysit-pr").exists())
                 self.assertFalse((agents_home / "skills/thermo-nuclear-code-quality-review").exists())
                 self.assertTrue((root / "codex/skills/babysit-pr/SKILL.md").is_file())
-                self.assertTrue((root / "codex/skills/thermo-nuclear-code-quality-review/SKILL.md").is_file())
+                self.assertFalse((root / "codex/skills/thermo-nuclear-code-quality-review").exists())
                 self.assertFalse((root / "devin/skills/babysit-pr").exists())
                 self.assertTrue((root / "codex/skills/ask-pro/SKILL.md").is_file())
 

@@ -81,20 +81,6 @@
       }
     },
     {
-      "id": "test-audit",
-      "kind": "skill",
-      "platforms": ["codex", "claude"],
-      "owner": "agents",
-      "source": {
-        "codex": "shared/skills/test-audit",
-        "claude": "shared/skills/test-audit"
-      },
-      "install_target": {
-        "codex": "skills/test-audit",
-        "claude": "skills/test-audit"
-      }
-    },
-    {
       "id": "design-experiment",
       "kind": "skill",
       "platforms": ["agents", "claude"],
@@ -115,9 +101,9 @@
       "platforms": ["codex", "claude", "pi"],
       "owner": "agents",
       "source": {
-        "codex": "codex/skills/diagnose",
-        "claude": "claude/skills/diagnose",
-        "pi": "codex/skills/diagnose"
+        "codex": [{"path":"codex/skills/diagnose","target":"skills/diagnose"},{"path":"docs/systemic-diagnosis-selector.md","target":"skills/diagnose/docs/systemic-diagnosis-selector.md"},{"path":"docs/claim-discipline.md","target":"skills/diagnose/docs/claim-discipline.md"},{"path":"docs/whole-system-review.md","target":"skills/diagnose/docs/whole-system-review.md"}],
+        "claude": [{"path":"claude/skills/diagnose","target":"skills/diagnose"},{"path":"docs/systemic-diagnosis-selector.md","target":"skills/diagnose/docs/systemic-diagnosis-selector.md"},{"path":"docs/claim-discipline.md","target":"skills/diagnose/docs/claim-discipline.md"},{"path":"docs/whole-system-review.md","target":"skills/diagnose/docs/whole-system-review.md"}],
+        "pi": [{"path":"codex/skills/diagnose","target":"skills/diagnose"},{"path":"docs/systemic-diagnosis-selector.md","target":"skills/diagnose/docs/systemic-diagnosis-selector.md"},{"path":"docs/claim-discipline.md","target":"skills/diagnose/docs/claim-discipline.md"},{"path":"docs/whole-system-review.md","target":"skills/diagnose/docs/whole-system-review.md"}]
       },
       "install_target": {
         "codex": "skills/diagnose",
@@ -134,16 +120,22 @@
         "codex": [
           {"path": "codex/skills/distill-source", "target": "skills/distill-source"},
           {"path": "docs/distill-source-contract.md", "target": "skills/distill-source/docs/distill-source-contract.md"},
+          {"path": "docs/completed-research.md", "target": "skills/distill-source/docs/completed-research.md"},
+          {"path": "docs/claude-workflow-handoff.md", "target": "skills/distill-source/docs/claude-workflow-handoff.md"},
           {"path": "docs/claim-discipline.md", "target": "skills/distill-source/docs/claim-discipline.md"}
         ],
         "claude": [
           {"path": "claude/skills/distill-source", "target": "skills/distill-source"},
           {"path": "docs/distill-source-contract.md", "target": "skills/distill-source/docs/distill-source-contract.md"},
+          {"path": "docs/completed-research.md", "target": "skills/distill-source/docs/completed-research.md"},
+          {"path": "docs/claude-workflow-handoff.md", "target": "skills/distill-source/docs/claude-workflow-handoff.md"},
           {"path": "docs/claim-discipline.md", "target": "skills/distill-source/docs/claim-discipline.md"}
         ],
         "pi": [
           {"path": "codex/skills/distill-source", "target": "skills/distill-source"},
           {"path": "docs/distill-source-contract.md", "target": "skills/distill-source/docs/distill-source-contract.md"},
+          {"path": "docs/completed-research.md", "target": "skills/distill-source/docs/completed-research.md"},
+          {"path": "docs/claude-workflow-handoff.md", "target": "skills/distill-source/docs/claude-workflow-handoff.md"},
           {"path": "docs/claim-discipline.md", "target": "skills/distill-source/docs/claim-discipline.md"}
         ]
       },
@@ -151,20 +143,6 @@
         "codex": "skills/distill-source",
         "claude": "skills/distill-source",
         "pi": "skills/distill-source"
-      }
-    },
-    {
-      "id": "docker-optimize",
-      "kind": "skill",
-      "platforms": ["agents", "claude"],
-      "owner": "agents",
-      "source": {
-        "agents": "shared/skills/docker-optimize",
-        "claude": "shared/skills/docker-optimize"
-      },
-      "install_target": {
-        "agents": "skills/docker-optimize",
-        "claude": "skills/docker-optimize"
       }
     },
     {
@@ -185,20 +163,6 @@
       "tags": ["domain:technical-learning", "role:driver"]
     },
     {
-      "id": "fix-build",
-      "kind": "skill",
-      "platforms": ["codex", "claude"],
-      "owner": "agents",
-      "source": {
-        "codex": "codex/skills/fix-build",
-        "claude": "claude/skills/fix-build"
-      },
-      "install_target": {
-        "codex": "skills/fix-build",
-        "claude": "skills/fix-build"
-      }
-    },
-    {
       "id": "goal-prompt",
       "kind": "skill",
       "platforms": ["codex", "claude"],
@@ -210,65 +174,6 @@
       "install_target": {
         "codex": "skills/goal-prompt",
         "claude": "skills/goal-prompt"
-      }
-    },
-    {
-      "id": "grill-with-docs",
-      "kind": "skill",
-      "platforms": ["codex", "claude"],
-      "owner": "agents",
-      "source": {
-        "codex": "codex/skills/grill-with-docs",
-        "claude": "claude/skills/grill-with-docs"
-      },
-      "install_target": {
-        "codex": "skills/grill-with-docs",
-        "claude": "skills/grill-with-docs"
-      }
-    },
-    {
-      "id": "gtsam-doc",
-      "kind": "skill",
-      "platforms": ["codex", "claude"],
-      "owner": "agents",
-      "source": {
-        "codex": "codex/skills/gtsam-doc",
-        "claude": "claude/skills/gtsam-doc"
-      },
-      "install_target": {
-        "codex": "skills/gtsam-doc",
-        "claude": "skills/gtsam-doc"
-      },
-      "tags": ["domain:robotics"]
-    },
-    {
-      "id": "integrate-research",
-      "kind": "skill",
-      "platforms": ["codex", "claude", "pi"],
-      "owner": "agents",
-      "source": {
-        "codex": [{"path": "codex/skills/integrate-research", "target": "skills/integrate-research"}, {"path": "docs/claim-discipline.md", "target": "skills/integrate-research/docs/claim-discipline.md"}],
-        "claude": [{"path": "claude/skills/integrate-research", "target": "skills/integrate-research"}, {"path": "docs/claim-discipline.md", "target": "skills/integrate-research/docs/claim-discipline.md"}],
-        "pi": [{"path": "codex/skills/integrate-research", "target": "skills/integrate-research"}, {"path": "docs/claim-discipline.md", "target": "skills/integrate-research/docs/claim-discipline.md"}]
-      },
-      "install_target": {
-        "codex": "skills/integrate-research",
-        "claude": "skills/integrate-research",
-        "pi": "skills/integrate-research"
-      }
-    },
-    {
-      "id": "logging-optimize",
-      "kind": "skill",
-      "platforms": ["agents", "claude"],
-      "owner": "agents",
-      "source": {
-        "agents": "shared/skills/logging-optimize",
-        "claude": "shared/skills/logging-optimize"
-      },
-      "install_target": {
-        "agents": "skills/logging-optimize",
-        "claude": "skills/logging-optimize"
       }
     },
     {
@@ -316,31 +221,30 @@
       }
     },
     {
-      "id": "prepare-dynamic-workflow",
+      "id": "prepare-change",
       "kind": "skill",
       "platforms": ["codex", "claude"],
       "owner": "agents",
       "source": {
-        "codex": "codex/skills/prepare-dynamic-workflow",
+        "codex": [{"path": "codex/skills/prepare-change", "target": "skills/prepare-change"}, {"path": "docs/project-foundations.md", "target": "skills/prepare-change/docs/project-foundations.md"}, {"path": "docs/project-documents.md", "target": "skills/prepare-change/docs/project-documents.md"}, {"path": "docs/docker-rebuilds.md", "target": "skills/prepare-change/docs/docker-rebuilds.md"}, {"path": "docs/logging-diagnostics", "target": "skills/prepare-change/docs/logging-diagnostics"}, {"path": "docs/test-suite", "target": "skills/prepare-change/docs/test-suite"}, {"path": "docs/project-work.md", "target": "skills/prepare-change/docs/project-work.md"}, {"path": "docs/project-maintenance.md", "target": "skills/prepare-change/docs/project-maintenance.md"}, {"path": "docs/project-foundations-examples.md", "target": "skills/prepare-change/docs/project-foundations-examples.md"}, {"path": "docs/project-gardening.md", "target": "skills/prepare-change/docs/project-gardening.md"}, {"path": "docs/project-guide-distribution.md", "target": "skills/prepare-change/docs/project-guide-distribution.md"}, {"path": "docs/context-file-authoring.md", "target": "skills/prepare-change/docs/context-file-authoring.md"}, {"path": "docs/claim-discipline.md", "target": "skills/prepare-change/docs/claim-discipline.md"}, {"path": "docs/skill-authoring-principles.md", "target": "skills/prepare-change/docs/skill-authoring-principles.md"}, {"path": "docs/experiment-protocol-readout-contract.md", "target": "skills/prepare-change/docs/experiment-protocol-readout-contract.md"}, {"path": "docs/examples/shelf-report/AGENTS.md", "target": "skills/prepare-change/docs/examples/shelf-report/AGENTS.md"}, {"path": "docs/examples/shelf-report/README.md", "target": "skills/prepare-change/docs/examples/shelf-report/README.md"}, {"path": "docs/examples/shelf-report/docs/architecture.md", "target": "skills/prepare-change/docs/examples/shelf-report/docs/architecture.md"}, {"path": "docs/examples/shelf-report/docs/development.md", "target": "skills/prepare-change/docs/examples/shelf-report/docs/development.md"}, {"path": "docs/examples/shelf-report/docs/export-stock-report.md", "target": "skills/prepare-change/docs/examples/shelf-report/docs/export-stock-report.md"}, {"path": "docs/examples/shelf-report/history/bug-07/input.csv", "target": "skills/prepare-change/docs/examples/shelf-report/history/bug-07/input.csv"}, {"path": "docs/examples/shelf-report/history/bug-07/record.md", "target": "skills/prepare-change/docs/examples/shelf-report/history/bug-07/record.md"}, {"path": "docs/examples/shelf-report/history/bug-07/report-after.md", "target": "skills/prepare-change/docs/examples/shelf-report/history/bug-07/report-after.md"}, {"path": "docs/examples/shelf-report/history/bug-07/report-before.md", "target": "skills/prepare-change/docs/examples/shelf-report/history/bug-07/report-before.md"}, {"path": "docs/examples/shelf-report/history/change-12-low-stock.md", "target": "skills/prepare-change/docs/examples/shelf-report/history/change-12-low-stock.md"}, {"path": "docs/examples/shelf-report/history/export-v1.md", "target": "skills/prepare-change/docs/examples/shelf-report/history/export-v1.md"}, {"path": "docs/examples/shelf-report/samples/stock.csv", "target": "skills/prepare-change/docs/examples/shelf-report/samples/stock.csv"}],
+        "claude": [{"path": "codex/skills/prepare-change/SKILL.md", "target": "skills/prepare-change/SKILL.md"}, {"path": "codex/skills/prepare-change/references", "target": "skills/prepare-change/references"}, {"path": "docs/project-foundations.md", "target": "skills/prepare-change/docs/project-foundations.md"}, {"path": "docs/project-documents.md", "target": "skills/prepare-change/docs/project-documents.md"}, {"path": "docs/docker-rebuilds.md", "target": "skills/prepare-change/docs/docker-rebuilds.md"}, {"path": "docs/logging-diagnostics", "target": "skills/prepare-change/docs/logging-diagnostics"}, {"path": "docs/test-suite", "target": "skills/prepare-change/docs/test-suite"}, {"path": "docs/project-work.md", "target": "skills/prepare-change/docs/project-work.md"}, {"path": "docs/project-maintenance.md", "target": "skills/prepare-change/docs/project-maintenance.md"}, {"path": "docs/project-foundations-examples.md", "target": "skills/prepare-change/docs/project-foundations-examples.md"}, {"path": "docs/project-gardening.md", "target": "skills/prepare-change/docs/project-gardening.md"}, {"path": "docs/project-guide-distribution.md", "target": "skills/prepare-change/docs/project-guide-distribution.md"}, {"path": "docs/context-file-authoring.md", "target": "skills/prepare-change/docs/context-file-authoring.md"}, {"path": "docs/claim-discipline.md", "target": "skills/prepare-change/docs/claim-discipline.md"}, {"path": "docs/skill-authoring-principles.md", "target": "skills/prepare-change/docs/skill-authoring-principles.md"}, {"path": "docs/experiment-protocol-readout-contract.md", "target": "skills/prepare-change/docs/experiment-protocol-readout-contract.md"}, {"path": "docs/examples/shelf-report/AGENTS.md", "target": "skills/prepare-change/docs/examples/shelf-report/AGENTS.md"}, {"path": "docs/examples/shelf-report/README.md", "target": "skills/prepare-change/docs/examples/shelf-report/README.md"}, {"path": "docs/examples/shelf-report/docs/architecture.md", "target": "skills/prepare-change/docs/examples/shelf-report/docs/architecture.md"}, {"path": "docs/examples/shelf-report/docs/development.md", "target": "skills/prepare-change/docs/examples/shelf-report/docs/development.md"}, {"path": "docs/examples/shelf-report/docs/export-stock-report.md", "target": "skills/prepare-change/docs/examples/shelf-report/docs/export-stock-report.md"}, {"path": "docs/examples/shelf-report/history/bug-07/input.csv", "target": "skills/prepare-change/docs/examples/shelf-report/history/bug-07/input.csv"}, {"path": "docs/examples/shelf-report/history/bug-07/record.md", "target": "skills/prepare-change/docs/examples/shelf-report/history/bug-07/record.md"}, {"path": "docs/examples/shelf-report/history/bug-07/report-after.md", "target": "skills/prepare-change/docs/examples/shelf-report/history/bug-07/report-after.md"}, {"path": "docs/examples/shelf-report/history/bug-07/report-before.md", "target": "skills/prepare-change/docs/examples/shelf-report/history/bug-07/report-before.md"}, {"path": "docs/examples/shelf-report/history/change-12-low-stock.md", "target": "skills/prepare-change/docs/examples/shelf-report/history/change-12-low-stock.md"}, {"path": "docs/examples/shelf-report/history/export-v1.md", "target": "skills/prepare-change/docs/examples/shelf-report/history/export-v1.md"}, {"path": "docs/examples/shelf-report/samples/stock.csv", "target": "skills/prepare-change/docs/examples/shelf-report/samples/stock.csv"}]
+      },
+      "install_target": {
+        "codex": "skills/prepare-change",
+        "claude": "skills/prepare-change"
+      },
+      "tags": ["role:helper", "domain:planning"]
+    },
+    {
+      "id": "prepare-dynamic-workflow",
+      "kind": "skill",
+      "platforms": ["claude"],
+      "owner": "agents",
+      "source": {
         "claude": [{"path": "claude/skills/prepare-dynamic-workflow", "target": "skills/prepare-dynamic-workflow"}, {"path": "docs/model-and-effort.md", "target": "skills/prepare-dynamic-workflow/docs/model-and-effort.md"}]
       },
       "install_target": {
-        "codex": "skills/prepare-dynamic-workflow",
         "claude": "skills/prepare-dynamic-workflow"
-      }
-    },
-    {
-      "id": "prototype",
-      "kind": "skill",
-      "platforms": ["codex", "claude"],
-      "owner": "agents",
-      "source": {
-        "codex": "codex/skills/prototype",
-        "claude": "claude/skills/prototype"
-      },
-      "install_target": {
-        "codex": "skills/prototype",
-        "claude": "skills/prototype"
       }
     },
     {
@@ -349,9 +253,9 @@
       "platforms": ["codex", "claude", "pi"],
       "owner": "agents",
       "source": {
-        "codex": [{"path": "codex/skills/review-change", "target": "skills/review-change"}, {"path": "docs/context-file-authoring.md", "target": "skills/review-change/docs/context-file-authoring.md"}, {"path": "docs/skill-authoring-principles.md", "target": "skills/review-change/docs/skill-authoring-principles.md"}, {"path": "docs/claim-discipline.md", "target": "skills/review-change/docs/claim-discipline.md"}, {"path": "docs/experiment-protocol-readout-contract.md", "target": "skills/review-change/docs/experiment-protocol-readout-contract.md"}, {"path": "docs/whole-system-review.md", "target": "skills/review-change/docs/whole-system-review.md"}],
-        "claude": [{"path": "claude/skills/review-change", "target": "skills/review-change"}, {"path": "docs/context-file-authoring.md", "target": "skills/review-change/docs/context-file-authoring.md"}, {"path": "docs/skill-authoring-principles.md", "target": "skills/review-change/docs/skill-authoring-principles.md"}, {"path": "docs/claim-discipline.md", "target": "skills/review-change/docs/claim-discipline.md"}, {"path": "docs/experiment-protocol-readout-contract.md", "target": "skills/review-change/docs/experiment-protocol-readout-contract.md"}, {"path": "docs/whole-system-review.md", "target": "skills/review-change/docs/whole-system-review.md"}],
-        "pi": [{"path": "codex/skills/review-change", "target": "skills/review-change"}, {"path": "docs/context-file-authoring.md", "target": "skills/review-change/docs/context-file-authoring.md"}, {"path": "docs/skill-authoring-principles.md", "target": "skills/review-change/docs/skill-authoring-principles.md"}, {"path": "docs/claim-discipline.md", "target": "skills/review-change/docs/claim-discipline.md"}, {"path": "docs/experiment-protocol-readout-contract.md", "target": "skills/review-change/docs/experiment-protocol-readout-contract.md"}, {"path": "docs/whole-system-review.md", "target": "skills/review-change/docs/whole-system-review.md"}]
+        "codex": [{"path": "codex/skills/review-change", "target": "skills/review-change"}, {"path": "docs/context-file-authoring.md", "target": "skills/review-change/docs/context-file-authoring.md"}, {"path": "docs/skill-authoring-principles.md", "target": "skills/review-change/docs/skill-authoring-principles.md"}, {"path": "docs/claim-discipline.md", "target": "skills/review-change/docs/claim-discipline.md"}, {"path": "docs/experiment-protocol-readout-contract.md", "target": "skills/review-change/docs/experiment-protocol-readout-contract.md"}, {"path": "docs/whole-system-review.md", "target": "skills/review-change/docs/whole-system-review.md"}, {"path": "docs/project-foundations.md", "target": "skills/review-change/docs/project-foundations.md"}, {"path": "docs/project-documents.md", "target": "skills/review-change/docs/project-documents.md"}, {"path": "docs/docker-rebuilds.md", "target": "skills/review-change/docs/docker-rebuilds.md"}, {"path": "docs/logging-diagnostics", "target": "skills/review-change/docs/logging-diagnostics"}, {"path": "docs/test-suite", "target": "skills/review-change/docs/test-suite"}, {"path": "docs/project-work.md", "target": "skills/review-change/docs/project-work.md"}, {"path": "docs/project-maintenance.md", "target": "skills/review-change/docs/project-maintenance.md"}, {"path": "docs/project-foundations-examples.md", "target": "skills/review-change/docs/project-foundations-examples.md"}, {"path": "docs/project-gardening.md", "target": "skills/review-change/docs/project-gardening.md"}, {"path": "docs/project-guide-distribution.md", "target": "skills/review-change/docs/project-guide-distribution.md"}, {"path": "docs/examples/shelf-report/AGENTS.md", "target": "skills/review-change/docs/examples/shelf-report/AGENTS.md"}, {"path": "docs/examples/shelf-report/README.md", "target": "skills/review-change/docs/examples/shelf-report/README.md"}, {"path": "docs/examples/shelf-report/docs/architecture.md", "target": "skills/review-change/docs/examples/shelf-report/docs/architecture.md"}, {"path": "docs/examples/shelf-report/docs/development.md", "target": "skills/review-change/docs/examples/shelf-report/docs/development.md"}, {"path": "docs/examples/shelf-report/docs/export-stock-report.md", "target": "skills/review-change/docs/examples/shelf-report/docs/export-stock-report.md"}, {"path": "docs/examples/shelf-report/history/bug-07/input.csv", "target": "skills/review-change/docs/examples/shelf-report/history/bug-07/input.csv"}, {"path": "docs/examples/shelf-report/history/bug-07/record.md", "target": "skills/review-change/docs/examples/shelf-report/history/bug-07/record.md"}, {"path": "docs/examples/shelf-report/history/bug-07/report-after.md", "target": "skills/review-change/docs/examples/shelf-report/history/bug-07/report-after.md"}, {"path": "docs/examples/shelf-report/history/bug-07/report-before.md", "target": "skills/review-change/docs/examples/shelf-report/history/bug-07/report-before.md"}, {"path": "docs/examples/shelf-report/history/change-12-low-stock.md", "target": "skills/review-change/docs/examples/shelf-report/history/change-12-low-stock.md"}, {"path": "docs/examples/shelf-report/history/export-v1.md", "target": "skills/review-change/docs/examples/shelf-report/history/export-v1.md"}, {"path": "docs/examples/shelf-report/samples/stock.csv", "target": "skills/review-change/docs/examples/shelf-report/samples/stock.csv"}],
+        "claude": [{"path": "claude/skills/review-change", "target": "skills/review-change"}, {"path": "docs/context-file-authoring.md", "target": "skills/review-change/docs/context-file-authoring.md"}, {"path": "docs/skill-authoring-principles.md", "target": "skills/review-change/docs/skill-authoring-principles.md"}, {"path": "docs/claim-discipline.md", "target": "skills/review-change/docs/claim-discipline.md"}, {"path": "docs/experiment-protocol-readout-contract.md", "target": "skills/review-change/docs/experiment-protocol-readout-contract.md"}, {"path": "docs/whole-system-review.md", "target": "skills/review-change/docs/whole-system-review.md"}, {"path": "docs/project-foundations.md", "target": "skills/review-change/docs/project-foundations.md"}, {"path": "docs/project-documents.md", "target": "skills/review-change/docs/project-documents.md"}, {"path": "docs/docker-rebuilds.md", "target": "skills/review-change/docs/docker-rebuilds.md"}, {"path": "docs/logging-diagnostics", "target": "skills/review-change/docs/logging-diagnostics"}, {"path": "docs/test-suite", "target": "skills/review-change/docs/test-suite"}, {"path": "docs/project-work.md", "target": "skills/review-change/docs/project-work.md"}, {"path": "docs/project-maintenance.md", "target": "skills/review-change/docs/project-maintenance.md"}, {"path": "docs/project-foundations-examples.md", "target": "skills/review-change/docs/project-foundations-examples.md"}, {"path": "docs/project-gardening.md", "target": "skills/review-change/docs/project-gardening.md"}, {"path": "docs/project-guide-distribution.md", "target": "skills/review-change/docs/project-guide-distribution.md"}, {"path": "docs/examples/shelf-report/AGENTS.md", "target": "skills/review-change/docs/examples/shelf-report/AGENTS.md"}, {"path": "docs/examples/shelf-report/README.md", "target": "skills/review-change/docs/examples/shelf-report/README.md"}, {"path": "docs/examples/shelf-report/docs/architecture.md", "target": "skills/review-change/docs/examples/shelf-report/docs/architecture.md"}, {"path": "docs/examples/shelf-report/docs/development.md", "target": "skills/review-change/docs/examples/shelf-report/docs/development.md"}, {"path": "docs/examples/shelf-report/docs/export-stock-report.md", "target": "skills/review-change/docs/examples/shelf-report/docs/export-stock-report.md"}, {"path": "docs/examples/shelf-report/history/bug-07/input.csv", "target": "skills/review-change/docs/examples/shelf-report/history/bug-07/input.csv"}, {"path": "docs/examples/shelf-report/history/bug-07/record.md", "target": "skills/review-change/docs/examples/shelf-report/history/bug-07/record.md"}, {"path": "docs/examples/shelf-report/history/bug-07/report-after.md", "target": "skills/review-change/docs/examples/shelf-report/history/bug-07/report-after.md"}, {"path": "docs/examples/shelf-report/history/bug-07/report-before.md", "target": "skills/review-change/docs/examples/shelf-report/history/bug-07/report-before.md"}, {"path": "docs/examples/shelf-report/history/change-12-low-stock.md", "target": "skills/review-change/docs/examples/shelf-report/history/change-12-low-stock.md"}, {"path": "docs/examples/shelf-report/history/export-v1.md", "target": "skills/review-change/docs/examples/shelf-report/history/export-v1.md"}, {"path": "docs/examples/shelf-report/samples/stock.csv", "target": "skills/review-change/docs/examples/shelf-report/samples/stock.csv"}],
+        "pi": [{"path": "codex/skills/review-change", "target": "skills/review-change"}, {"path": "docs/context-file-authoring.md", "target": "skills/review-change/docs/context-file-authoring.md"}, {"path": "docs/skill-authoring-principles.md", "target": "skills/review-change/docs/skill-authoring-principles.md"}, {"path": "docs/claim-discipline.md", "target": "skills/review-change/docs/claim-discipline.md"}, {"path": "docs/experiment-protocol-readout-contract.md", "target": "skills/review-change/docs/experiment-protocol-readout-contract.md"}, {"path": "docs/whole-system-review.md", "target": "skills/review-change/docs/whole-system-review.md"}, {"path": "docs/project-foundations.md", "target": "skills/review-change/docs/project-foundations.md"}, {"path": "docs/project-documents.md", "target": "skills/review-change/docs/project-documents.md"}, {"path": "docs/docker-rebuilds.md", "target": "skills/review-change/docs/docker-rebuilds.md"}, {"path": "docs/logging-diagnostics", "target": "skills/review-change/docs/logging-diagnostics"}, {"path": "docs/test-suite", "target": "skills/review-change/docs/test-suite"}, {"path": "docs/project-work.md", "target": "skills/review-change/docs/project-work.md"}, {"path": "docs/project-maintenance.md", "target": "skills/review-change/docs/project-maintenance.md"}, {"path": "docs/project-foundations-examples.md", "target": "skills/review-change/docs/project-foundations-examples.md"}, {"path": "docs/project-gardening.md", "target": "skills/review-change/docs/project-gardening.md"}, {"path": "docs/project-guide-distribution.md", "target": "skills/review-change/docs/project-guide-distribution.md"}, {"path": "docs/examples/shelf-report/AGENTS.md", "target": "skills/review-change/docs/examples/shelf-report/AGENTS.md"}, {"path": "docs/examples/shelf-report/README.md", "target": "skills/review-change/docs/examples/shelf-report/README.md"}, {"path": "docs/examples/shelf-report/docs/architecture.md", "target": "skills/review-change/docs/examples/shelf-report/docs/architecture.md"}, {"path": "docs/examples/shelf-report/docs/development.md", "target": "skills/review-change/docs/examples/shelf-report/docs/development.md"}, {"path": "docs/examples/shelf-report/docs/export-stock-report.md", "target": "skills/review-change/docs/examples/shelf-report/docs/export-stock-report.md"}, {"path": "docs/examples/shelf-report/history/bug-07/input.csv", "target": "skills/review-change/docs/examples/shelf-report/history/bug-07/input.csv"}, {"path": "docs/examples/shelf-report/history/bug-07/record.md", "target": "skills/review-change/docs/examples/shelf-report/history/bug-07/record.md"}, {"path": "docs/examples/shelf-report/history/bug-07/report-after.md", "target": "skills/review-change/docs/examples/shelf-report/history/bug-07/report-after.md"}, {"path": "docs/examples/shelf-report/history/bug-07/report-before.md", "target": "skills/review-change/docs/examples/shelf-report/history/bug-07/report-before.md"}, {"path": "docs/examples/shelf-report/history/change-12-low-stock.md", "target": "skills/review-change/docs/examples/shelf-report/history/change-12-low-stock.md"}, {"path": "docs/examples/shelf-report/history/export-v1.md", "target": "skills/review-change/docs/examples/shelf-report/history/export-v1.md"}, {"path": "docs/examples/shelf-report/samples/stock.csv", "target": "skills/review-change/docs/examples/shelf-report/samples/stock.csv"}]
       },
       "install_target": {
         "codex": "skills/review-change",
@@ -385,20 +289,6 @@
         "claude": "skills/review-experiment"
       },
       "tags": ["domain:experiment-workflow"]
-    },
-    {
-      "id": "session-handoff",
-      "kind": "skill",
-      "platforms": ["codex", "claude"],
-      "owner": "agents",
-      "source": {
-        "codex": "codex/skills/session-handoff",
-        "claude": "claude/skills/session-handoff"
-      },
-      "install_target": {
-        "codex": "skills/session-handoff",
-        "claude": "skills/session-handoff"
-      }
     },
     {
       "id": "skill-lifecycle",
@@ -444,20 +334,6 @@
       "tags": ["domain:system-maintenance", "role:driver"]
     },
     {
-      "id": "systemic-diagnosis",
-      "kind": "skill",
-      "platforms": ["codex", "claude"],
-      "owner": "agents",
-      "source": {
-        "codex": [{"path": "shared/skills/systemic-diagnosis", "target": "skills/systemic-diagnosis"}, {"path": "codex/skills/systemic-diagnosis/agents", "target": "skills/systemic-diagnosis/agents"}, {"path": "docs/claim-discipline.md", "target": "skills/systemic-diagnosis/docs/claim-discipline.md"}, {"path": "docs/systemic-diagnosis-selector.md", "target": "skills/systemic-diagnosis/docs/systemic-diagnosis-selector.md"}, {"path": "docs/whole-system-review.md", "target": "skills/systemic-diagnosis/docs/whole-system-review.md"}],
-        "claude": [{"path": "shared/skills/systemic-diagnosis", "target": "skills/systemic-diagnosis"}, {"path": "docs/claim-discipline.md", "target": "skills/systemic-diagnosis/docs/claim-discipline.md"}, {"path": "docs/systemic-diagnosis-selector.md", "target": "skills/systemic-diagnosis/docs/systemic-diagnosis-selector.md"}, {"path": "docs/whole-system-review.md", "target": "skills/systemic-diagnosis/docs/whole-system-review.md"}]
-      },
-      "install_target": {
-        "codex": "skills/systemic-diagnosis",
-        "claude": "skills/systemic-diagnosis"
-      }
-    },
-    {
       "id": "surface-unknowns",
       "kind": "skill",
       "platforms": ["codex", "claude", "pi"],
@@ -473,85 +349,6 @@
         "pi": "skills/surface-unknowns"
       },
       "tags": ["domain:uncertainty-management"]
-    },
-    {
-      "id": "text-prune",
-      "kind": "skill",
-      "platforms": ["codex", "claude", "pi"],
-      "owner": "agents",
-      "source": {
-        "codex": [
-          {"path": "shared/skills/text-prune", "target": "skills/text-prune"},
-          {"path": "codex/skills/text-prune/agents", "target": "skills/text-prune/agents"},
-          {"path": "docs/skill-authoring-principles.md", "target": "skills/text-prune/docs/skill-authoring-principles.md"},
-          {"path": "docs/context-file-authoring.md", "target": "skills/text-prune/docs/context-file-authoring.md"},
-          {"path": "docs/claim-discipline.md", "target": "skills/text-prune/docs/claim-discipline.md"},
-          {"path": "docs/experiment-protocol-readout-contract.md", "target": "skills/text-prune/docs/experiment-protocol-readout-contract.md"}
-        ],
-        "claude": [
-          {"path": "shared/skills/text-prune", "target": "skills/text-prune"},
-          {"path": "docs/skill-authoring-principles.md", "target": "skills/text-prune/docs/skill-authoring-principles.md"},
-          {"path": "docs/context-file-authoring.md", "target": "skills/text-prune/docs/context-file-authoring.md"},
-          {"path": "docs/claim-discipline.md", "target": "skills/text-prune/docs/claim-discipline.md"},
-          {"path": "docs/experiment-protocol-readout-contract.md", "target": "skills/text-prune/docs/experiment-protocol-readout-contract.md"}
-        ],
-        "pi": [
-          {"path": "shared/skills/text-prune", "target": "skills/text-prune"},
-          {"path": "docs/skill-authoring-principles.md", "target": "skills/text-prune/docs/skill-authoring-principles.md"},
-          {"path": "docs/context-file-authoring.md", "target": "skills/text-prune/docs/context-file-authoring.md"},
-          {"path": "docs/claim-discipline.md", "target": "skills/text-prune/docs/claim-discipline.md"},
-          {"path": "docs/experiment-protocol-readout-contract.md", "target": "skills/text-prune/docs/experiment-protocol-readout-contract.md"}
-        ]
-      },
-      "install_target": {
-        "codex": "skills/text-prune",
-        "claude": "skills/text-prune",
-        "pi": "skills/text-prune"
-      },
-      "tags": ["domain:text-maintenance"]
-    },
-    {
-      "id": "thermo-nuclear-code-quality-review",
-      "kind": "skill",
-      "platforms": ["codex", "claude"],
-      "owner": "agents",
-      "source": {
-        "codex": "shared/skills/thermo-nuclear-code-quality-review",
-        "claude": "shared/skills/thermo-nuclear-code-quality-review"
-      },
-      "install_target": {
-        "codex": "skills/thermo-nuclear-code-quality-review",
-        "claude": "skills/thermo-nuclear-code-quality-review"
-      },
-      "tags": ["origin:cursor/plugins/cursor-team-kit"]
-    },
-    {
-      "id": "tdd",
-      "kind": "skill",
-      "platforms": ["codex", "claude"],
-      "owner": "agents",
-      "source": {
-        "codex": "codex/skills/tdd",
-        "claude": "claude/skills/tdd"
-      },
-      "install_target": {
-        "codex": "skills/tdd",
-        "claude": "skills/tdd"
-      }
-    },
-    {
-      "id": "zoom-out",
-      "kind": "skill",
-      "platforms": ["codex", "claude"],
-      "owner": "agents",
-      "source": {
-        "codex": "codex/skills/zoom-out",
-        "claude": "claude/skills/zoom-out"
-      },
-      "install_target": {
-        "codex": "skills/zoom-out",
-        "claude": "skills/zoom-out"
-      }
     }
   ],
   "commands": [
@@ -781,6 +578,28 @@
     }
   ],
   "traveling_documents": [
+    {"id": "project-guide-project-foundations-md", "kind": "traveling_document", "platforms": ["codex", "claude", "devin", "pi"], "owner": "agents", "source": {"codex": "docs/project-foundations.md", "claude": "docs/project-foundations.md", "devin": "docs/project-foundations.md", "pi": "docs/project-foundations.md"}, "install_target": {"codex": "docs/project-foundations.md", "claude": "docs/project-foundations.md", "devin": "docs/project-foundations.md", "pi": "docs/project-foundations.md"}},
+    {"id": "project-guide-project-documents-md", "kind": "traveling_document", "platforms": ["codex", "claude", "devin", "pi"], "owner": "agents", "source": {"codex": "docs/project-documents.md", "claude": "docs/project-documents.md", "devin": "docs/project-documents.md", "pi": "docs/project-documents.md"}, "install_target": {"codex": "docs/project-documents.md", "claude": "docs/project-documents.md", "devin": "docs/project-documents.md", "pi": "docs/project-documents.md"}},
+    {"id": "project-guide-docker-rebuilds-md", "kind": "traveling_document", "platforms": ["codex", "claude", "devin", "pi"], "owner": "agents", "source": {"codex": "docs/docker-rebuilds.md", "claude": "docs/docker-rebuilds.md", "devin": "docs/docker-rebuilds.md", "pi": "docs/docker-rebuilds.md"}, "install_target": {"codex": "docs/docker-rebuilds.md", "claude": "docs/docker-rebuilds.md", "devin": "docs/docker-rebuilds.md", "pi": "docs/docker-rebuilds.md"}},
+    {"id": "project-guide-logging-diagnostics", "kind": "traveling_document", "platforms": ["codex", "claude", "devin", "pi"], "owner": "agents", "source": {"codex": "docs/logging-diagnostics", "claude": "docs/logging-diagnostics", "devin": "docs/logging-diagnostics", "pi": "docs/logging-diagnostics"}, "install_target": {"codex": "docs/logging-diagnostics", "claude": "docs/logging-diagnostics", "devin": "docs/logging-diagnostics", "pi": "docs/logging-diagnostics"}},
+    {"id": "project-guide-test-suite", "kind": "traveling_document", "platforms": ["codex", "claude", "devin", "pi"], "owner": "agents", "source": {"codex": "docs/test-suite", "claude": "docs/test-suite", "devin": "docs/test-suite", "pi": "docs/test-suite"}, "install_target": {"codex": "docs/test-suite", "claude": "docs/test-suite", "devin": "docs/test-suite", "pi": "docs/test-suite"}},
+    {"id": "project-guide-project-work-md", "kind": "traveling_document", "platforms": ["codex", "claude", "devin", "pi"], "owner": "agents", "source": {"codex": "docs/project-work.md", "claude": "docs/project-work.md", "devin": "docs/project-work.md", "pi": "docs/project-work.md"}, "install_target": {"codex": "docs/project-work.md", "claude": "docs/project-work.md", "devin": "docs/project-work.md", "pi": "docs/project-work.md"}},
+    {"id": "project-guide-project-maintenance-md", "kind": "traveling_document", "platforms": ["codex", "claude", "devin", "pi"], "owner": "agents", "source": {"codex": "docs/project-maintenance.md", "claude": "docs/project-maintenance.md", "devin": "docs/project-maintenance.md", "pi": "docs/project-maintenance.md"}, "install_target": {"codex": "docs/project-maintenance.md", "claude": "docs/project-maintenance.md", "devin": "docs/project-maintenance.md", "pi": "docs/project-maintenance.md"}},
+    {"id": "project-guide-project-foundations-examples-md", "kind": "traveling_document", "platforms": ["codex", "claude", "devin", "pi"], "owner": "agents", "source": {"codex": "docs/project-foundations-examples.md", "claude": "docs/project-foundations-examples.md", "devin": "docs/project-foundations-examples.md", "pi": "docs/project-foundations-examples.md"}, "install_target": {"codex": "docs/project-foundations-examples.md", "claude": "docs/project-foundations-examples.md", "devin": "docs/project-foundations-examples.md", "pi": "docs/project-foundations-examples.md"}},
+    {"id": "project-guide-project-gardening-md", "kind": "traveling_document", "platforms": ["codex", "claude", "devin", "pi"], "owner": "agents", "source": {"codex": "docs/project-gardening.md", "claude": "docs/project-gardening.md", "devin": "docs/project-gardening.md", "pi": "docs/project-gardening.md"}, "install_target": {"codex": "docs/project-gardening.md", "claude": "docs/project-gardening.md", "devin": "docs/project-gardening.md", "pi": "docs/project-gardening.md"}},
+    {"id": "project-guide-project-guide-distribution-md", "kind": "traveling_document", "platforms": ["codex", "claude", "devin", "pi"], "owner": "agents", "source": {"codex": "docs/project-guide-distribution.md", "claude": "docs/project-guide-distribution.md", "devin": "docs/project-guide-distribution.md", "pi": "docs/project-guide-distribution.md"}, "install_target": {"codex": "docs/project-guide-distribution.md", "claude": "docs/project-guide-distribution.md", "devin": "docs/project-guide-distribution.md", "pi": "docs/project-guide-distribution.md"}},
+    {"id": "project-guide-examples-shelf-report-AGENTS-md", "kind": "traveling_document", "platforms": ["codex", "claude", "devin", "pi"], "owner": "agents", "source": {"codex": "docs/examples/shelf-report/AGENTS.md", "claude": "docs/examples/shelf-report/AGENTS.md", "devin": "docs/examples/shelf-report/AGENTS.md", "pi": "docs/examples/shelf-report/AGENTS.md"}, "install_target": {"codex": "docs/examples/shelf-report/AGENTS.md", "claude": "docs/examples/shelf-report/AGENTS.md", "devin": "docs/examples/shelf-report/AGENTS.md", "pi": "docs/examples/shelf-report/AGENTS.md"}},
+    {"id": "project-guide-examples-shelf-report-README-md", "kind": "traveling_document", "platforms": ["codex", "claude", "devin", "pi"], "owner": "agents", "source": {"codex": "docs/examples/shelf-report/README.md", "claude": "docs/examples/shelf-report/README.md", "devin": "docs/examples/shelf-report/README.md", "pi": "docs/examples/shelf-report/README.md"}, "install_target": {"codex": "docs/examples/shelf-report/README.md", "claude": "docs/examples/shelf-report/README.md", "devin": "docs/examples/shelf-report/README.md", "pi": "docs/examples/shelf-report/README.md"}},
+    {"id": "project-guide-examples-shelf-report-docs-architecture-md", "kind": "traveling_document", "platforms": ["codex", "claude", "devin", "pi"], "owner": "agents", "source": {"codex": "docs/examples/shelf-report/docs/architecture.md", "claude": "docs/examples/shelf-report/docs/architecture.md", "devin": "docs/examples/shelf-report/docs/architecture.md", "pi": "docs/examples/shelf-report/docs/architecture.md"}, "install_target": {"codex": "docs/examples/shelf-report/docs/architecture.md", "claude": "docs/examples/shelf-report/docs/architecture.md", "devin": "docs/examples/shelf-report/docs/architecture.md", "pi": "docs/examples/shelf-report/docs/architecture.md"}},
+    {"id": "project-guide-examples-shelf-report-docs-development-md", "kind": "traveling_document", "platforms": ["codex", "claude", "devin", "pi"], "owner": "agents", "source": {"codex": "docs/examples/shelf-report/docs/development.md", "claude": "docs/examples/shelf-report/docs/development.md", "devin": "docs/examples/shelf-report/docs/development.md", "pi": "docs/examples/shelf-report/docs/development.md"}, "install_target": {"codex": "docs/examples/shelf-report/docs/development.md", "claude": "docs/examples/shelf-report/docs/development.md", "devin": "docs/examples/shelf-report/docs/development.md", "pi": "docs/examples/shelf-report/docs/development.md"}},
+    {"id": "project-guide-examples-shelf-report-docs-export-stock-report-md", "kind": "traveling_document", "platforms": ["codex", "claude", "devin", "pi"], "owner": "agents", "source": {"codex": "docs/examples/shelf-report/docs/export-stock-report.md", "claude": "docs/examples/shelf-report/docs/export-stock-report.md", "devin": "docs/examples/shelf-report/docs/export-stock-report.md", "pi": "docs/examples/shelf-report/docs/export-stock-report.md"}, "install_target": {"codex": "docs/examples/shelf-report/docs/export-stock-report.md", "claude": "docs/examples/shelf-report/docs/export-stock-report.md", "devin": "docs/examples/shelf-report/docs/export-stock-report.md", "pi": "docs/examples/shelf-report/docs/export-stock-report.md"}},
+    {"id": "project-guide-examples-shelf-report-history-bug-07-input-csv", "kind": "traveling_document", "platforms": ["codex", "claude", "devin", "pi"], "owner": "agents", "source": {"codex": "docs/examples/shelf-report/history/bug-07/input.csv", "claude": "docs/examples/shelf-report/history/bug-07/input.csv", "devin": "docs/examples/shelf-report/history/bug-07/input.csv", "pi": "docs/examples/shelf-report/history/bug-07/input.csv"}, "install_target": {"codex": "docs/examples/shelf-report/history/bug-07/input.csv", "claude": "docs/examples/shelf-report/history/bug-07/input.csv", "devin": "docs/examples/shelf-report/history/bug-07/input.csv", "pi": "docs/examples/shelf-report/history/bug-07/input.csv"}},
+    {"id": "project-guide-examples-shelf-report-history-bug-07-record-md", "kind": "traveling_document", "platforms": ["codex", "claude", "devin", "pi"], "owner": "agents", "source": {"codex": "docs/examples/shelf-report/history/bug-07/record.md", "claude": "docs/examples/shelf-report/history/bug-07/record.md", "devin": "docs/examples/shelf-report/history/bug-07/record.md", "pi": "docs/examples/shelf-report/history/bug-07/record.md"}, "install_target": {"codex": "docs/examples/shelf-report/history/bug-07/record.md", "claude": "docs/examples/shelf-report/history/bug-07/record.md", "devin": "docs/examples/shelf-report/history/bug-07/record.md", "pi": "docs/examples/shelf-report/history/bug-07/record.md"}},
+    {"id": "project-guide-examples-shelf-report-history-bug-07-report-after-md", "kind": "traveling_document", "platforms": ["codex", "claude", "devin", "pi"], "owner": "agents", "source": {"codex": "docs/examples/shelf-report/history/bug-07/report-after.md", "claude": "docs/examples/shelf-report/history/bug-07/report-after.md", "devin": "docs/examples/shelf-report/history/bug-07/report-after.md", "pi": "docs/examples/shelf-report/history/bug-07/report-after.md"}, "install_target": {"codex": "docs/examples/shelf-report/history/bug-07/report-after.md", "claude": "docs/examples/shelf-report/history/bug-07/report-after.md", "devin": "docs/examples/shelf-report/history/bug-07/report-after.md", "pi": "docs/examples/shelf-report/history/bug-07/report-after.md"}},
+    {"id": "project-guide-examples-shelf-report-history-bug-07-report-before-md", "kind": "traveling_document", "platforms": ["codex", "claude", "devin", "pi"], "owner": "agents", "source": {"codex": "docs/examples/shelf-report/history/bug-07/report-before.md", "claude": "docs/examples/shelf-report/history/bug-07/report-before.md", "devin": "docs/examples/shelf-report/history/bug-07/report-before.md", "pi": "docs/examples/shelf-report/history/bug-07/report-before.md"}, "install_target": {"codex": "docs/examples/shelf-report/history/bug-07/report-before.md", "claude": "docs/examples/shelf-report/history/bug-07/report-before.md", "devin": "docs/examples/shelf-report/history/bug-07/report-before.md", "pi": "docs/examples/shelf-report/history/bug-07/report-before.md"}},
+    {"id": "project-guide-examples-shelf-report-history-change-12-low-stock-md", "kind": "traveling_document", "platforms": ["codex", "claude", "devin", "pi"], "owner": "agents", "source": {"codex": "docs/examples/shelf-report/history/change-12-low-stock.md", "claude": "docs/examples/shelf-report/history/change-12-low-stock.md", "devin": "docs/examples/shelf-report/history/change-12-low-stock.md", "pi": "docs/examples/shelf-report/history/change-12-low-stock.md"}, "install_target": {"codex": "docs/examples/shelf-report/history/change-12-low-stock.md", "claude": "docs/examples/shelf-report/history/change-12-low-stock.md", "devin": "docs/examples/shelf-report/history/change-12-low-stock.md", "pi": "docs/examples/shelf-report/history/change-12-low-stock.md"}},
+    {"id": "project-guide-examples-shelf-report-history-export-v1-md", "kind": "traveling_document", "platforms": ["codex", "claude", "devin", "pi"], "owner": "agents", "source": {"codex": "docs/examples/shelf-report/history/export-v1.md", "claude": "docs/examples/shelf-report/history/export-v1.md", "devin": "docs/examples/shelf-report/history/export-v1.md", "pi": "docs/examples/shelf-report/history/export-v1.md"}, "install_target": {"codex": "docs/examples/shelf-report/history/export-v1.md", "claude": "docs/examples/shelf-report/history/export-v1.md", "devin": "docs/examples/shelf-report/history/export-v1.md", "pi": "docs/examples/shelf-report/history/export-v1.md"}},
+    {"id": "project-guide-examples-shelf-report-samples-stock-csv", "kind": "traveling_document", "platforms": ["codex", "claude", "devin", "pi"], "owner": "agents", "source": {"codex": "docs/examples/shelf-report/samples/stock.csv", "claude": "docs/examples/shelf-report/samples/stock.csv", "devin": "docs/examples/shelf-report/samples/stock.csv", "pi": "docs/examples/shelf-report/samples/stock.csv"}, "install_target": {"codex": "docs/examples/shelf-report/samples/stock.csv", "claude": "docs/examples/shelf-report/samples/stock.csv", "devin": "docs/examples/shelf-report/samples/stock.csv", "pi": "docs/examples/shelf-report/samples/stock.csv"}},
     {"id": "context-file-authoring-doc", "kind": "traveling_document", "platforms": ["codex", "claude", "devin", "pi"], "owner": "agents", "source": {"codex": "docs/context-file-authoring.md", "claude": "docs/context-file-authoring.md", "devin": "docs/context-file-authoring.md", "pi": "docs/context-file-authoring.md"}, "install_target": {"codex": "docs/context-file-authoring.md", "claude": "docs/context-file-authoring.md", "devin": "docs/context-file-authoring.md", "pi": "docs/context-file-authoring.md"}},
     {"id": "skill-authoring-principles-doc", "kind": "traveling_document", "platforms": ["codex", "claude", "devin", "pi"], "owner": "agents", "source": {"codex": "docs/skill-authoring-principles.md", "claude": "docs/skill-authoring-principles.md", "devin": "docs/skill-authoring-principles.md", "pi": "docs/skill-authoring-principles.md"}, "install_target": {"codex": "docs/skill-authoring-principles.md", "claude": "docs/skill-authoring-principles.md", "devin": "docs/skill-authoring-principles.md", "pi": "docs/skill-authoring-principles.md"}},
     {"id": "claim-discipline-doc", "kind": "traveling_document", "platforms": ["codex", "claude", "devin", "pi"], "owner": "agents", "source": {"codex": "docs/claim-discipline.md", "claude": "docs/claim-discipline.md", "devin": "docs/claim-discipline.md", "pi": "docs/claim-discipline.md"}, "install_target": {"codex": "docs/claim-discipline.md", "claude": "docs/claim-discipline.md", "devin": "docs/claim-discipline.md", "pi": "docs/claim-discipline.md"}},

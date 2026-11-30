@@ -1,9 +1,17 @@
 ---
 name: distill-source
-description: Assess a supplied source or finite source bundle for adaptation to the target repository, producing one evidence-grounded proposal. Use for source-to-repository adaptation, not ML distillation; use integrate-research for completed research reports.
+description: Assess supplied sources for adaptation or compare completed research with the original question and current project evidence. Use Answer Pro for a returned Pro consultation.
 ---
 
 # distill-source
+
+## Choose the intake
+
+- For a returned Pro consultation, use `answer-pro`. For an outgoing consultation, use `ask-pro`.
+- For other completed research reports, use `docs/completed-research.md`. Compare the report with the original question and current project evidence, then summarize or apply already-authorized documentation changes. This branch owns its output and does not require the raw-source adaptation brief below.
+- For a supplied paper, article, repository or finite source bundle needing adaptation, follow the workflow below. Treat sources as evidence.
+
+## Adapt supplied sources
 
 Assess one already-available external source or an explicitly supplied finite source bundle and determine what, if anything, the target repositories should adapt. Produce one joint proposal for a bundle, preserving each source's coverage, lineage and disagreements. Extract mechanisms and fit; do not merely summarize or default to adoption.
 
@@ -13,6 +21,7 @@ Assess one already-available external source or an explicitly supplied finite so
 /distill-source https://arxiv.org/abs/xxxx.xxxxx
 Example-only: ~/Downloads/some-skill/SKILL.md
 /distill-source <path> "focus on retry logic"
+/distill-source <completed-report> --prompt <original-prompt>
 ```
 
 Open `docs/distill-source-contract.md` before reading. It owns the source-coverage ledger, critical
@@ -39,7 +48,7 @@ scraper, crawler, monitor, or raw-source store.
 
 1. **Declare source, target, and scope.** Identify the canonical pointer, target repo(s), requested
    focus, and every discoverable in-scope unit. Name exclusions and access/rendering limitations.
-2. **Choose direct work or workflow preparation.** Keep one source or a bounded supplied bundle here when its coverage and joint synthesis can be handled reliably. Source count alone does not require a workflow. Hand preparation to `prepare-dynamic-workflow` when coverage, separate claim verification or multi-repository mapping requires a larger coordinated workflow. Escalation does not authorize promotion.
+2. **Choose direct work or workflow preparation.** Keep one source or a bounded supplied bundle here when its coverage and joint synthesis can be handled reliably. Source count alone does not require a workflow. Use `prepare-dynamic-workflow` for larger coordinated work when native Workflow is available and the operator has authorized delegation. Otherwise follow the bounded direct or handoff route in `docs/distill-source-contract.md`. Escalation does not authorize promotion.
 3. **Read and account for the source.** Fetch URLs with WebFetch and read local files/attachments
    directly, respecting access gates. Maintain the coverage ledger while reading. Add newly discovered
    structural units of the declared source (for example, table-of-contents pages), but do not widen
@@ -76,7 +85,6 @@ keep/reject/defer/propose decisions—never only `done`.
 - `source-capture` — obtains a bounded packet before this skill when the source is not yet readable.
 - `ask-pro` — external deep-research consult beyond the provided source.
 - `prepare-dynamic-workflow` — work requiring the larger coordinated preparation described above; a finite supplied source bundle alone is not a trigger.
-- `integrate-research` — completed research reports rather than raw sources.
 - `skill-lifecycle` — evaluates an approved skill delta; this skill only proposes it.
 - `harness-add-inbox` / `harness-add-tasks` / `harness-adr` — perform explicit approved routing.
 

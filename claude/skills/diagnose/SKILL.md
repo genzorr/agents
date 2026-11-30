@@ -7,6 +7,10 @@ description: Diagnose hard bugs, failing behavior, flaky tests, and performance 
 
 Find the cause before changing code. Prefer a fast, deterministic pass/fail loop over code-reading guesses.
 
+## Handle a clear build failure
+
+Use the supplied log and its original command. Check whether several messages share one cause, and inspect independent failures too. If the user requests only diagnosis, return the causes and next checks without editing. If repair is authorized and the cause is clear, fix the owning code, exercise affected callers and rerun the failing command. Use the full workflow below when reproduction, cause or recovery is uncertain.
+
 ## Workflow
 
 1. **Build the loop.** Create or identify the smallest reliable signal that reproduces the symptom: a failing test, CLI command, fixture replay, browser script, benchmark, log assertion, or trace comparison. If runtime reproduction is unavailable, use the supplied logs, traces, failing assertions, fixtures, source invariants, or history for a bounded diagnosis. Distinguish verified evidence from unverified reports and state what remains inaccessible; ask for a missing artifact or environment only when that gap blocks useful progress.
@@ -15,6 +19,12 @@ Find the cause before changing code. Prefer a fast, deterministic pass/fail loop
 4. **Instrument.** Probe one hypothesis at a time. Use debugger/REPL inspection first when practical, then targeted logs or metrics. Tag temporary logs with a unique prefix so cleanup is reliable.
 5. **Fix only when authorized.** If the user asked for a fix (for example, "debug and fix") or an active implementation contract authorizes it, turn the minimized repro or other meaningful observable evidence into a regression test before the fix when that test protects a plausible production defect. For a tiny textual or configuration repair where source and existing checks provide the relevant evidence, use proportional verification instead of adding a generic test. Otherwise report the root cause and regression-test direction without editing source or tests. If no seam exists, note that as an architecture/testing gap.
 6. **Verify and clean up.** Re-run the original loop when available and run meaningful regression checks for the changed behavior. State which evidence is verified and which remains unverified, remove temporary instrumentation/prototypes, and state the confirmed or bounded root cause.
+
+## Systemic diagnosis when requested
+
+An explicit request for systemic diagnosis can use `docs/systemic-diagnosis-selector.md` to map a recurring or cross-boundary failure. Distinguish observations, inferences and hypotheses, preserve refuted branches and choose the cheapest test that separates competing explanations. Keep ordinary local diagnosis on its existing path. If the diagnosis informs reusable guidance or a default, use `docs/claim-discipline.md` to bound the inference.
+
+When interactions or recovery across components are material, use `docs/whole-system-review.md` for the relevant questions. Skip it for a contained local fault.
 
 ## Rules
 

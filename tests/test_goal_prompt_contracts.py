@@ -10,7 +10,14 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 
 class GoalSolLunaResearchContractsTest(unittest.TestCase):
     def read(self, relative: str) -> str:
-        return (REPO_ROOT / relative).read_text(encoding="utf-8")
+        path = REPO_ROOT / relative
+        text = path.read_text(encoding="utf-8")
+        if relative in {"codex/skills/orchestrate-feature/SKILL.md", "codex/skills/orchestrate-workers/SKILL.md"}:
+            contract = "feature-contract.md" if path.parent.name == "orchestrate-feature" else "worker-contract.md"
+            support = f"references/{contract}"
+            self.assertIn(f"({support}#", text)
+            text += "\n" + (path.parent / support).read_text(encoding="utf-8")
+        return text
 
     def test_goal_prompt_twins_share_one_goal_quality_contract(self) -> None:
         codex = self.read("codex/skills/goal-prompt/SKILL.md")
@@ -261,7 +268,7 @@ class GoalSolLunaResearchContractsTest(unittest.TestCase):
         self.assertIn("If absent/unavailable, preserve the required review as pending", workers)
         self.assertIn("only when review is active", workers)
         self.assertIn("references/independent-reviewer-protocol.md", workers)
-        self.assertIn("an implementer/advisor who shaped the candidate cannot fill it", workers)
+        self.assertIn("An independent reviewer must have had no part in shaping the candidate", workers)
         protocol = self.read("codex/skills/orchestrate-workers/references/independent-reviewer-protocol.md")
         self.assertIn("only an authorized task-scoped waiver removes it", protocol)
         self.assertIn("read-only/no-delegation instructions", protocol)
@@ -475,43 +482,42 @@ class GoalSolLunaResearchContractsTest(unittest.TestCase):
             "Every workflow must retain implementation and Git phases only when migration facts require them.",
             "Every workflow must include independent review only when evidence risk makes it decision-bearing.",
         )
-        for platform in ("codex", "claude"):
-            text = self.read(f"{platform}/skills/prepare-dynamic-workflow/SKILL.md")
-            prompt_only = text.split("## Prompt-only handoff (+ durable WORKFLOW.md)\n", 1)[1].split("### Handoff prompt output", 1)[0]
-            handoff = text.split("### Handoff prompt output\n", 1)[1].split("```text\n", 1)[1].split("\n```", 1)[0]
-            for anchor in (
-                "Add a P0/P1/P2 board only when",
-                "phases for audit, design/invariants, implementation, verification, and independent review only when task facts require them",
-                "Read-only research, verification, and planning keep their needed",
-                "without acquiring implementation or Git ceremony",
-                "Implementation or migration workflows may retain",
-                "completion-audit section only when",
-                "independent/adversarial review of objective *completeness* when task facts",
-                "second-pass self-audit only when",
-                "unselected, reversible approach detail",
-                "outcome, scope, authority, compatibility, acceptance, and frozen-Protocol envelope",
-                "record a material deviation in the existing handoff",
-                "Stop and route to the owner before changing",
-            ):
-                self.assertIn(anchor, prompt_only, f"{platform}: {anchor}")
-            self.assertNotIn("a P0/P1/P2 board where P0/P1 are\nclose-blocking", prompt_only)
-            self.assertIn("phases match task facts", handoff)
-            self.assertIn("always retain a final handoff", handoff)
-            self.assertIn("Read-only research, verification, and planning must not acquire implementation or Git phases", handoff)
-            self.assertIn("When WORKFLOW.md requires a completion audit", handoff)
-            bounded_workflow_sections = prompt_only + "\n" + handoff
-            for pattern in universal_dynamic_ceremony:
-                self.assertIsNone(pattern.search(bounded_workflow_sections), f"{platform}: {pattern.pattern}")
-            for mutation in contradictory_dynamic_requirements:
-                self.assertTrue(
-                    any(pattern.search(bounded_workflow_sections + "\n" + mutation) for pattern in universal_dynamic_ceremony),
-                    f"{platform}: detector missed {mutation}",
-                )
-            for valid_alternative in accepted_dynamic_alternatives:
-                self.assertFalse(
-                    any(pattern.search(bounded_workflow_sections + "\n" + valid_alternative) for pattern in universal_dynamic_ceremony),
-                    f"{platform}: detector rejected {valid_alternative}",
-                )
+        text = self.read("claude/skills/prepare-dynamic-workflow/SKILL.md")
+        prompt_only = text.split("## Prompt-only handoff (+ durable WORKFLOW.md)\n", 1)[1].split("### Handoff prompt output", 1)[0]
+        handoff = text.split("### Handoff prompt output\n", 1)[1].split("```text\n", 1)[1].split("\n```", 1)[0]
+        for anchor in (
+            "Add a P0/P1/P2 board only when",
+            "phases for audit, design/invariants, implementation, verification, and independent review only when task facts require them",
+            "Read-only research, verification, and planning keep their needed",
+            "without acquiring implementation or Git ceremony",
+            "Implementation or migration workflows may retain",
+            "completion-audit section only when",
+            "independent/adversarial review of objective *completeness* when task facts",
+            "second-pass self-audit only when",
+            "unselected, reversible approach detail",
+            "outcome, scope, authority, compatibility, acceptance, and frozen-Protocol envelope",
+            "record a material deviation in the existing handoff",
+            "Stop and route to the owner before changing",
+        ):
+            self.assertIn(anchor, prompt_only, anchor)
+        self.assertNotIn("a P0/P1/P2 board where P0/P1 are\nclose-blocking", prompt_only)
+        self.assertIn("phases match task facts", handoff)
+        self.assertIn("always retain a final handoff", handoff)
+        self.assertIn("Read-only research, verification, and planning must not acquire implementation or Git phases", handoff)
+        self.assertIn("When WORKFLOW.md requires a completion audit", handoff)
+        bounded_workflow_sections = prompt_only + "\n" + handoff
+        for pattern in universal_dynamic_ceremony:
+            self.assertIsNone(pattern.search(bounded_workflow_sections), pattern.pattern)
+        for mutation in contradictory_dynamic_requirements:
+            self.assertTrue(
+                any(pattern.search(bounded_workflow_sections + "\n" + mutation) for pattern in universal_dynamic_ceremony),
+                f"The detector missed {mutation}",
+            )
+        for valid_alternative in accepted_dynamic_alternatives:
+            self.assertFalse(
+                any(pattern.search(bounded_workflow_sections + "\n" + valid_alternative) for pattern in universal_dynamic_ceremony),
+                f"The detector rejected {valid_alternative}",
+            )
 
     def test_skill_authoring_requires_a_consumer_or_consequence_without_runtime_surface(self) -> None:
         text = self.read("docs/skill-authoring-principles.md")
@@ -522,9 +528,9 @@ class GoalSolLunaResearchContractsTest(unittest.TestCase):
     def test_retired_research_and_audit_entries_have_retained_owners(self) -> None:
         catalog = json.loads(self.read("catalog.json"))
         entries = {entry["id"]: entry for entry in catalog["skills"]}
-        for retired in ("bro", "research-prompt", "doc-audit", "define-goal"):
+        for retired in ("bro", "research-prompt", "doc-audit", "define-goal", "fix-build", "zoom-out", "grill-with-docs", "integrate-research"):
             self.assertNotIn(retired, entries)
-        for retained in ("ask-pro", "answer-pro", "integrate-research", "review-change", "explain", "zoom-out", "archify"):
+        for retained in ("ask-pro", "answer-pro", "distill-source", "review-change", "explain", "diagnose", "prepare-change", "archify"):
             self.assertIn(retained, entries)
 
 

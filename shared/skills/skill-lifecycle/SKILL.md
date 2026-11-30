@@ -1,11 +1,11 @@
 ---
 name: skill-lifecycle
-description: "Audit repo-managed skills and instruction assets for overlap, staleness, portability, or bloat and propose lifecycle decisions. Use when asked to prune skills, check for skill overlap, review process sediment, or decide whether a new skill should exist. Proposal-only: it never edits, merges, deprecates, or removes an asset."
+description: "Audit repo-managed skills and instruction assets for overlap, staleness, portability, or bloat and propose lifecycle decisions. Use when the user requests a lifecycle assessment of named skills or a toolbox inventory. Proposal-only: it never edits, merges, deprecates, or removes an asset."
 ---
 
 # Skill Lifecycle
 
-This is the driver for a bounded lifecycle audit. It produces evidence-backed proposals; it never mutates assets, creates tasks, installs skills, or treats a worker's audit as an implementation verdict.
+Use this method for a requested lifecycle audit. For a specific instruction correction without a lifecycle decision, inspect its actual reader and owning mechanism through the project's ordinary authoring route. It produces evidence-backed proposals; it never mutates assets, creates tasks, installs skills, or treats a worker's audit as an implementation verdict.
 
 1. Identify the repository that physically owns each asset before assessing it. Apply the generic policy and audit method in `docs/skill-lifecycle-policy.md`; open `docs/skill-authoring-principles.md` when judging authoring shape or composition roles. When a finding turns finite observations into reusable behavior, also open `docs/claim-discipline.md` and keep the proposed scope bounded by tested conditions, alternatives, counterevidence, and explicit non-claims. Done when every finding has the correct ownership and authority.
 2. For Harness-owned `harness-*` assets, treat the Harness lifecycle policy as the project-specific overlay. Do not extend that overlay to generic assets or move physical ownership across repositories.

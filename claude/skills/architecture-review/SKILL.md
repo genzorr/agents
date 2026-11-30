@@ -51,7 +51,7 @@ Use these terms consistently in findings.
 8. Keep only candidates with concrete friction and a change that earns its abstraction under the principles above. It is valid to return no candidates; do not fill a quota.
 9. Present ranked opportunities. For each, include files, current friction, proposed shape, why it improves locality/leverage/testability, dependency shape, risk, and suggested verification.
    When a candidate consolidates rules or calculations, including internal duplication behind one entrypoint, compare material guards, defaults, units, rounding, clamps, failure behavior, and intentional variants before claiming equivalence. Distinguish structural preservation from an authorized correction with a named domain authority; leave unsupported semantic choices unresolved. Carry discriminating inputs and evidence into the candidate's existing Risk/Verification fields and the selected handoff's acceptance criteria; baseline equivalence alone does not establish scientific correctness.
-10. Stop for selection. Route one user-selected candidate at a time to `/grill-with-docs` to resolve its seam and acceptance contract before implementation; do not develop implementation detail for or schedule unselected candidates.
+10. Stop for selection. For one user-selected candidate at a time, resolve an unsettled seam or acceptance contract with `/prepare-change` where available, or use the existing project requirements and evidence directly; do not develop implementation detail for or schedule unselected candidates.
 
 ## Output
 
@@ -68,7 +68,7 @@ Candidates:
    Risk: <main risk or migration concern>
    Verification: <focused checks>
 
-Recommended next step: <select one candidate for /grill-with-docs | No action>
+Recommended next step: <select one candidate for proportional preparation | No action>
 ```
 
 When no candidate clears the bar, keep the `Verdict:` line, replace the candidate list with `Candidates: None — <why no candidate cleared the bar>`, and set `Recommended next step: No action`; omit candidate subfields.
@@ -80,4 +80,4 @@ For large architecture reviews, offer to turn the candidates into a temp-file re
 - Do not propose a new abstraction unless it hides real complexity or matches an existing pattern.
 - Do not suggest horizontal "split by layer" work when a vertical task would be safer.
 - Do not edit code unless the user explicitly asks for implementation.
-- If the selected candidate's grilling yields concrete work, let `/grill-with-docs` recommend its durable capture path; do not create tasks directly. If the user wants unselected candidates retained, use `/harness-record` to capture them as inbox items without elaborating or scheduling them.
+- Route concrete selected work to the project's current specification and record owners. Do not create tasks directly during the review. If asked to retain unselected candidates, use the active writer's proposal route without elaborating or scheduling them. Where Harness owns the records, use `/harness-record` for inbox items.

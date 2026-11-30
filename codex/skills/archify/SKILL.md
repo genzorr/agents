@@ -11,7 +11,7 @@ Based on `tt-a1i/archify` 2.8, MIT licensed, which is based on `Cocoon-AI/archit
 
 The default `editorial` presentation is light, static, dependency-free, and minimally framed: warm paper, dark ink, one restrained green accent, serif page title, sans-serif names, monospace technical labels, low-radius geometry, no pulse, no toolbar, and no visible product branding. Use `--presentation interactive` only when the user wants a dark/light toggle or built-in PNG/JPEG/WebP/SVG export controls. Use `--presentation classic` only for compatibility with the prior dark neon viewer, including its legacy footer. The presentation selector affects HTML and leaves the typed input and D2 semantics unchanged.
 
-When understanding is the goal, use `explain` even when a diagram makes the mental model clearer; pair the visual with a textual trace and evidence anchors. When the user asks for an architecture critique or system map rather than a diagram artifact, use `architecture-review` or `zoom-out` first. Use Archify when the requested deliverable is an exportable technical diagram artifact itself or when another skill's output should become one.
+When understanding is the goal, use `explain` even when a diagram makes the mental model clearer; pair the visual with a textual trace and evidence anchors. When the user asks for an architecture critique or system map rather than a diagram artifact, use `architecture-review` or `explain` first. Use Archify when the requested deliverable is an exportable technical diagram artifact itself or when another skill's output should become one.
 
 ## Setup (one-time, renderer modes only)
 

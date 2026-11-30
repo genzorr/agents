@@ -1,6 +1,6 @@
 ---
 name: replace-orchestrator
-description: Replace a long-running ordinary Codex orchestrator chat with a fresh successor for the same ongoing project role, preserving context, active ownership, and callback continuity. Use when the user requests that replacement; use session-handoff for a descriptive brief alone.
+description: Replace a long-running ordinary Codex orchestrator chat with a fresh successor for the same ongoing project role, preserving context, active ownership, and callback continuity. Use when the user requests that replacement; for pickup notes alone, write a descriptive brief that leaves the current role in place.
 ---
 
 # Replace Orchestrator

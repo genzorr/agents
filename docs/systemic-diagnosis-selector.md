@@ -1,6 +1,6 @@
 # Systemic Diagnosis Selector
 
-Open this reference only after the user explicitly requests the experimental `systemic-diagnosis` lens. An ordinary recurring or cross-boundary symptom does not activate it. Select the smallest useful lens; do not run every branch or force a diagram.
+Open this reference only after the user explicitly requests systemic diagnosis. The active Diagnose workflow owns the diagnosis. An ordinary recurring or cross-boundary symptom does not activate it. Select the smallest useful lens; do not run every branch or force a diagram.
 
 | Situation | Start with |
 | --- | --- |
@@ -16,7 +16,7 @@ Progressive disclosure:
 2. Map only material actors/components, rules, ownership, incentives, capacity, delays, and causal links.
 3. Mark load-bearing claims as observed/measured, inferred, or hypothesized.
 4. Test the branch most likely to change the conclusion; keep refuted branches visible.
-5. Separate symptom relief from mechanism change, then update the map and confidence as evidence arrives.
+5. Separate symptom relief from mechanism change. Trace plausible delayed side effects of an intervention, then update the map and confidence as evidence arrives.
 
 The selector is a helper for an active driver, not a router or workflow. `diagnose`, `review-change`,
-`design-experiment`, and `prepare-dynamic-workflow` retain their existing ownership.
+and `design-experiment` retain their existing ownership. Coordinate separate investigations only through the selected host's authorized route.
