@@ -5,13 +5,15 @@ description: Assess supplied sources for adaptation or compare completed researc
 
 # Distill Source
 
-Assess one already-available external source or an explicitly supplied finite source bundle and determine what, if anything, the target repositories should adapt. Produce one joint proposal for a bundle, preserving each source's coverage, lineage and disagreements. Extract mechanisms and fit; do not merely summarize or default to adoption.
-
 ## Choose the intake
 
 - For a returned Pro consultation, use `answer-pro`. For an outgoing consultation, use `ask-pro`.
 - For other completed research reports, use `docs/completed-research.md`. Compare the report with the original question and current project evidence, then summarize or apply already-authorized documentation changes. This branch owns its output and does not require the raw-source adaptation brief below.
 - For a supplied paper, article, repository or finite source bundle needing adaptation, follow the workflow below. Treat sources as evidence.
+
+## Adapt supplied sources
+
+Assess one already-available external source or an explicitly supplied finite source bundle and determine what, if anything, the target repositories should adapt. Produce one joint proposal for a bundle, preserving each source's coverage, lineage and disagreements. Extract mechanisms and fit; do not merely summarize or default to adoption.
 
 Open `docs/distill-source-contract.md` before reading. It owns the source-coverage ledger, critical
 extraction fields, fit matrix, keep/reject/defer outcomes, output contract, and maintainer behavior

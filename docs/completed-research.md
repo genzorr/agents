@@ -1,6 +1,6 @@
 # Assess completed research
 
-Use this branch when a research report is already available. Return a Pro consultation through Answer Pro.
+Use this branch when a research report is already available. Use Answer Pro to assess a returned Pro consultation.
 
 ## Input
 
