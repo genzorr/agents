@@ -52,7 +52,9 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\install-codex.ps
 
 Set `$env:AGENTS_HOME`, `$env:CODEX_HOME`, `$env:CLAUDE_HOME`, or `$env:DEVIN_HOME` to override the corresponding Windows destination.
 
-When migrating an existing Codex installation, install the shared surface first, verify it, then preview and run `install-codex.sh --prune`. The explicit prune removes only unchanged skills that moved to the shared surface; `babysit-pr` and `thermo-nuclear-code-quality-review` remain desired Codex assets and are retained. Modified or foreign copies remain conflicts and are preserved. If an earlier consolidation preview removed either dependent skill from the Codex home, re-run the Codex installer before pruning the shared home so the provider copy is restored before its stale shared copy is removed.
+When migrating an existing Codex installation, install and verify the shared surface first. The Codex installer still supplies `babysit-pr`. If it is missing from the Codex home, restore it with the Codex installer before pruning the old shared copy.
+
+Preview `install-codex.sh --prune` before applying it. Prune removes unchanged owned files from retired skills, including the former `thermo-nuclear-code-quality-review` invocation. Request the named thermo-nuclear lens in Review Change. Before pruning a customized retired invocation, follow [Keep a customized retired skill](#keep-a-customized-retired-skill) to preserve the complete bundle and its references.
 
 ## Update, prune or remove
 

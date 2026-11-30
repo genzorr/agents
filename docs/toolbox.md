@@ -10,7 +10,7 @@ The [project guide](project-foundations.md) works without installed skills. Use 
 
 - Use [Prepare Change](../codex/skills/prepare-change/SKILL.md) in Codex or Claude when the intended behavior, approach or evidence is unsettled. For a disposable probe, state one question and test it in isolation. Pi can do that directly under the same authorization.
 - Use [Architecture Review](../codex/skills/architecture-review/SKILL.md) where installed when considering seams or competing designs. Start from the actual behavior and constraints.
-- Use [Design Experiment](../shared/skills/design-experiment/SKILL.md) to freeze a baseline, question, and gates before a decision-bearing experiment.
+- Use [Design Experiment](../shared/skills/design-experiment/SKILL.md) to freeze a baseline, question, and gates before a decision-bearing experiment. Use the [Protocol digest recipe](experiment-protocol-readout-contract.md#compute-the-protocol-digest) when freezing it.
 
 ## Execute and investigate
 
@@ -20,7 +20,7 @@ The [project guide](project-foundations.md) works without installed skills. Use 
 ## Assess the result
 
 - Start with the project's checks. Use [Review Change](../codex/skills/review-change/SKILL.md) or its [Claude counterpart](../claude/skills/review-change/SKILL.md) for a delivered change. Request the named thermo-nuclear lens if structural maintainability is the subject. For adding a test first or auditing test coverage, see [Change tests without losing detection](test-suite/README.md).
-- Use [Review Experiment](../shared/skills/review-experiment/SKILL.md) after the run. Compare actual evidence with the frozen Protocol and baseline, then record the conclusion separately from adoption.
+- Use [Review Experiment](../shared/skills/review-experiment/SKILL.md) after the run. Compare actual evidence with the frozen Protocol and baseline, then record the conclusion separately from adoption. In a Harness-tracked project, follow the [canonical Readout commands](experiment-protocol-readout-contract.md#use-the-canonical-harness-writer).
 
 ## Coordinate sustained work
 
