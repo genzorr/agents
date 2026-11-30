@@ -289,20 +289,6 @@
       }
     },
     {
-      "id": "prototype",
-      "kind": "skill",
-      "platforms": ["codex", "claude"],
-      "owner": "agents",
-      "source": {
-        "codex": "codex/skills/prototype",
-        "claude": "claude/skills/prototype"
-      },
-      "install_target": {
-        "codex": "skills/prototype",
-        "claude": "skills/prototype"
-      }
-    },
-    {
       "id": "review-change",
       "kind": "skill",
       "platforms": ["codex", "claude", "pi"],

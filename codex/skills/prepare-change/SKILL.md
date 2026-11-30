@@ -1,6 +1,6 @@
 ---
 name: prepare-change
-description: Prepare a development change when intended behavior, success evidence or approach is unsettled, or consequential work needs reviewed preparation. Reuse sufficient preparation and skip this method for small settled changes; usable directly or within an existing owner assignment.
+description: Prepare a development change when intended behavior, success evidence or approach is unsettled, or consequential work needs reviewed preparation. Also use for a disposable feasibility probe or prototype when requested. Reuse sufficient preparation and skip this method for small settled changes; usable directly or within an existing owner assignment.
 ---
 
 
@@ -17,6 +17,12 @@ Read how the result will be used, the affected current spec, relevant source and
 Ask the person responsible when a choice would change the intended result or require permission you do not have. Explain the known facts, your recommendation and its consequences. Continue work that does not depend on the answer. For example, adding a filter must preserve an existing promise to validate the whole input; filtering alone is no reason to reopen that promise.
 
 Use the existing spec/task and concrete ordinary, boundary and failure examples to decide how to check the result. Add a capability spec only when the behavior needs a shared written agreement. When a spec needs writing, open `docs/project-documents.md` from the installed skill's directory, or repository-root `docs/` in the source checkout. Its complete example separates requirements from design. Do not resolve supporting docs from the consumer project's cwd.
+
+## Run a disposable feasibility probe when useful
+
+State one question that the prototype must answer. When authorized to build it, use the smallest runnable scratch script, isolated UI or workflow step that lets the operator observe the uncertain behavior. For a state question, print the state after representative actions. For a UI or workflow question, expose only the alternatives or uncertain step. Follow the project's scratch convention and keep dependencies and persistence out of production unless the question requires them.
+
+Leave one command or URL to exercise it, the actual observation, the decision it informs and the limit of that observation. Retain the evidence with the existing task or decision owner. Treat the prototype as disposable and follow the project's custody and cleanup guidance. Route evidence of a durable architecture issue to architecture review when useful. If the result warrants a decision-bearing experiment, use `design-experiment` to freeze its Protocol before that execution. The probe produces no confirmatory or regression claim, Protocol, Readout or adoption decision.
 
 <a id="plan-and-challenge-proportionately"></a>
 

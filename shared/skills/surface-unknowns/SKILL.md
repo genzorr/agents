@@ -39,8 +39,8 @@ Use when the user invokes the skill or explicitly asks to identify unknowns or b
 |---|---|
 | Facts, existing behavior, or constraints | Inspect authoritative sources, code, tests, runtime evidence, or official current sources. |
 | A consequential plan or product decision | Recommend an answer and ask one pointed question; use `prepare-change` where available when an unsettled design needs evidence and consequential choices resolved. |
-| Tacit taste or “I will know it when I see it” | Present concrete alternatives or use `prototype`. |
-| Feasibility | Use `prototype`; do not claim the probe proves adoption or correctness. |
+| Tacit taste or “I will know it when I see it” | Present concrete alternatives or run an authorized disposable probe. |
+| Feasibility | Use `prepare-change` where available. Otherwise run the authorized disposable probe directly for one question, with one entry command or URL and a bounded observation. Keep adoption and confirmatory claims with their owners. |
 | A quantitative or causal claim | Use `design-experiment`. |
 | Broken or unexplained runtime behavior | Use `diagnose`. |
 | Architecture quality | Use `architecture-review`. |

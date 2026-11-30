@@ -10,7 +10,8 @@ Make the target usable in the reader's head: they should be able to describe the
 ## Scope and routing
 
 - Explain owns the narrative and the evidence trail. It is read-only unless the user separately asks for a change; an explanation request does not authorize source edits, untrusted execution, publication, or external writes.
-- Use `review-change` for a correctness or security verdict, `architecture-review` for architecture critique or refactoring opportunities, and `prototype` for a throwaway design question. Use `archify` when the requested deliverable is an exportable technical diagram artifact.
+- Use `review-change` for a correctness or security verdict, `architecture-review` for architecture critique or refactoring opportunities. Use `archify` when the requested deliverable is an exportable technical diagram artifact.
+- An explicitly requested prototype can use `prepare-change` where installed. Otherwise, build the authorized disposable probe directly for one question. Return a command or URL, the observation and its limit.
 - Route destination-specific Figma or image-generation work only when the user requests that destination and the host exposes the capability. Explain still owns the evidence-backed narrative around the result.
 - Ask a clarification only when competing interpretations would materially change the answer. Otherwise state the bounded assumption and continue; do not require a fixed opening contract, mode, or reference-loading sequence.
 
