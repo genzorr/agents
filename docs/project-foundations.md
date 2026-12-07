@@ -13,7 +13,7 @@ Start with the row that matches what you are writing or improving. These are cho
 
 | Your task | Open next | What you should leave behind |
 | --- | --- | --- |
-| <a id="start-a-new-project"></a>Start or adopt a project | [Write the first useful documents](project-documents.md#start-with-one-useful-path) and [settle storage and cleanup](project-documents.md#settle-storage-and-cleanup-at-setup) | A clear purpose, a supported first run, and usable defaults for where data goes and how it is retired |
+| <a id="start-a-new-project"></a>Start or adopt a project | [Write the first useful documents](project-documents.md#start-with-one-useful-path) and [settle storage and cleanup](project-documents.md#settle-storage-and-cleanup-at-setup) | A clear purpose, a supported first run and repeat use, and defaults for where data goes and how it is retired |
 | <a id="improve-an-existing-project"></a>Improve an existing project | [Repair the reader's path](project-documents.md#improve-an-existing-project) | A usable route through the affected docs, with useful names, contracts and history preserved |
 | Write global, project, nested or local instructions | [Context File Authoring](context-file-authoring.md#layers) | Essential working instructions at the right scope, with task-specific routes and supported loading |
 | Write or update a reusable skill | [Skill Authoring Principles](skill-authoring-principles.md) | A clear trigger, useful procedure and result, with conditional supporting detail |

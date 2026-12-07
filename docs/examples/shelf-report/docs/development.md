@@ -4,7 +4,7 @@ All commands on this page are illustrative. This folder contains a document exam
 
 ## Setup and run
 
-The hypothetical project uses Python 3.12 and uv. From its source root:
+The hypothetical project uses Python 3.12 and uv. Work from your usual source checkout. uv keeps the prepared environment in `.venv/`; use `uv cache dir` to locate its cache. From the source root:
 
 ```sh
 uv sync
@@ -13,7 +13,13 @@ uv run shelf-report export samples/stock.csv --output report.md
 
 `uv sync` prepares the project environment; `uv run` selects it. Callers need no separate activation instruction. The export reads the sample and creates or replaces `report.md`. Use an output path you own, especially during development. [The README](../README.md#try-the-ordinary-path) shows the filtered result; [the spec](export-stock-report.md) owns exact behavior and exit codes.
 
-For the workshop's actual stock, use the workshop's private persistent data directory outside the source checkout. The operator puts the host's absolute directory in optional `AGENTS.local.md`. Set `SHELF_DATA` to that directory, keep the required CSV in `inputs/stock.csv` and create the `reports/` directory before the first real export. A successful export writes `reports/last-good.md`.
+To check repeat use, open a fresh shell at the same checkout with the previous preview unavailable. Write to a fresh path and compare the result with the [filtered report in the README](../README.md#try-the-ordinary-path).
+
+```sh
+uv run shelf-report export samples/stock.csv --output preview.md --below 5
+```
+
+For the workshop's actual stock, use the same command with the workshop's private persistent data directory. The operator can record its absolute path in optional `AGENTS.local.md`. Set `SHELF_DATA` to that directory, keep the required CSV in `inputs/stock.csv` and create the `reports/` directory before the first real export. A successful export writes `reports/last-good.md`. Add `--below 5` when you only need items below five units.
 
 Choose a local filesystem that supports same-directory replacement and use one writer per report destination. A scheduled export and a manual export to `reports/last-good.md` must run separately. See [EXP-3](export-stock-report.md#EXP-3).
 

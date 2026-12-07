@@ -49,6 +49,8 @@ For pending uncommitted work, retain the starting bytes or a recoverable patch b
 
 Start from the entry with a representative question and follow only the task's route. Can a reader find the right spec or command, explain a relevant failure, make a small behavior change and update the connected pages without private discussion? Fix the route or explanation where the reader has to guess.
 
+For setup changes, follow the ordinary command again with the previous scratch unavailable. Where an update affects an installed feature, check which executable and settings the normal launcher selects and what the feature actually does. Follow [the command guidance](project-documents.md#write-commands-people-can-use).
+
 Also check relative links, anchors, command names/prerequisites and retained promises. Use the project's existing check commands where they answer a real question. Static checks establish syntax or reachability; they do not establish that the writing teaches the task, that a provider loaded it, or that a command works on an untested machine.
 
 Reuse adequate check evidence. A documentation-only change does not call for a hardware run, a broad benchmark or a new verification service. A changed command or loader may need its own focused source or runtime check under the corresponding authority.

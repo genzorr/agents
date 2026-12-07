@@ -13,19 +13,14 @@ templates or a second scientific authority.
 
 This contract follows the accepted product decision `20260720-readout-area-brief-rd-prd`: the durable chain is `Protocol → execution/artifacts → Readout → Area Brief impact decision → optional ADR`, and it is not renegotiated here. The original handoff is historical provenance, not an installed read dependency; implementation provenance remains in the task and slice references below.
 
-## 1. Ownership: Agents versus Harness
+<a id="1-ownership-agents-versus-harness"></a>
 
-- **Agents** (this repo) owns portable prompting/skill behavior: the
-  `design-experiment` and `review-experiment` skills, the versioned Protocol,
-  baseline-manifest, and experiment-ledger templates, and composition with `goal-prompt` and disposable feasibility probes. These artifacts must be self-contained and install
-  with no Personal-OS-only path dependency.
-- **Harness** (`repos/harness`, slice S-33) owns the canonical, persisted
-  Readout and Area Brief schemas, storage paths, retrieval, and the
-  experiment-aware Run-review fields that reference them. Harness is the sole
-  place a Readout becomes canonical and mutable.
-- Neither side re-implements the other's authority: Agents never persists a
-  second canonical scientific record, and Harness never redefines the
-  portable Protocol/Readout template shape.
+## 1. Choose the scientific record owner
+
+- **Agents** owns the portable format, templates and skills. They work without a task tool.
+- **The project** names the owner and retained location for its Protocol, baseline manifest, ledger, Readout and corrections. In a Workbench-only project, keep those artifacts at the project's designated source or evidence location. If the project has no established Readout format, use the fields in §3 or the [optional Readout template](https://github.com/genzorr/agents/blob/main/shared/skills/review-experiment/templates/readout.md), also shipped with Review Experiment. Preserve the issued Readout and link a material correction to its predecessor.
+- **Task tracking** can reference the scientific records. For example, append a Workbench task result with the outcome, basis, limits and links to the Protocol and Readout at their actual owner. Point readers to a later correction from the existing task or scientific index, preserving the original result. Workbench supplies the task and result operations. The project still owns scientific review and adoption.
+- **Harness**, when selected as the scientific record owner, supplies the canonical Readout and Area Brief schemas, storage, retrieval and optional Runs review adapter. Changing task trackers leaves existing Harness-owned scientific records at their selected owner until a deliberate migration.
 
 ## 2. Frozen Protocol identity
 
@@ -37,10 +32,7 @@ This contract follows the accepted product decision `20260720-readout-area-brief
   (`exploratory` | `confirmatory` | `regression`).
 - A frozen Protocol has **exactly one identity**. Any content change requires
   a new `protocol`; there is no in-place mutation of a frozen Protocol.
-- A **coherent series** is the closed, Protocol-declared run set: the finite
-  list of run/commit references the Protocol names as belonging to it. The
-  set is closed at Protocol-freeze time (or explicitly amended only by a
-  Protocol successor, never by appending to a frozen Protocol).
+- A **coherent series** is the closed, Protocol-declared run set. Give each planned execution a stable reference before freeze, such as `baseline-1` or `candidate-1`. Record what actually ran against those references in the ledger. A reference can identify an execution without a Harness Run or a dedicated run directory. The finite list freezes with the Protocol. Adding a run requires a successor Protocol.
 
 ### Compute the Protocol digest
 
@@ -80,31 +72,33 @@ Protocol (frozen): `protocol`, `protocol_sha256`, `mode`, `question`,
 `baseline_ref`, `units`, `metrics`, `gates`, `commands`, `artifacts`,
 `abort_conditions`, `deviation_policy`, `run_set` (closed list), `created_at`.
 
-Traveling Readout (portable, pre-canonicalization): `protocol`,
-`protocol_sha256`, `runs` (the closed run set), `execution`, `observations`,
+Portable Readout (also the traveling form for possible Harness import): `protocol`,
+`protocol_sha256`, `runs` (the declared executions reviewed), `execution`, `observations`,
 `interpretation`, `scope_and_caveats`, `reuse_do_not_repeat`,
 `area_brief_disposition` (`no-change` | `update-area-brief` |
 `retract-area-brief`), `adoption_disposition` (`no-adoption` |
-`consider-adr` | `update-adr`), `source_artifact`, `source_sha256`,
+`consider-adr` | `update-adr`), `adr`, `source_artifact`, `source_sha256`,
 `status`, `replaces` (optional predecessor id), and `date`. These names map
 directly to the canonical Harness Readout fields; no second field vocabulary
 is invented for the traveling form.
 
+`update-adr` requires `adr` to identify the existing decision it would update. `consider-adr` may name an `adr` and `no-adoption` leaves it blank.
+
+Verify run membership separately from the digest. A Readout covering only part of the declared set reports its coverage and missing or invalid runs under the Protocol's deviation policy. A Harness Runs packet must use the complete set in declared order.
+
 ## 4. Direct write versus one-way import/freeze
 
-- **When Harness is present**, `review-experiment` writes or validates the
+This section and §§5–7 describe the Harness adapter. For other projects, use the retained Readout route in §1.
+
+- **When Harness owns the Readout**, `review-experiment` writes or validates the
   canonical project Readout **directly** at Harness's deterministic path.
   There is no intermediate traveling file to import in this path.
 - **If an external traveling Readout artifact is used** (e.g. authored
   outside a Harness-tracked checkout), its only permitted transition into
   Harness is a **one-way validated import/freeze**:
-  1. validate `protocol`/`protocol_sha256` against the Harness-known
-     Protocol, validate the Readout schema, and compute the artifact's
-     `source_sha256`;
-  2. freeze the external source (it becomes read-only/historical the moment
-     it is imported);
-  3. create **one** canonical mutable Readout in Harness, recording
-     `source_artifact`/`source_sha256` as a paired provenance reference.
+  1. Verify the Readout against the frozen Protocol identity, its declared runs and the Readout schema. Compute the digest of the unchanged external source bytes.
+  2. Pass the external path and digest as paired `source_artifact`/`source_sha256` for the canonical Harness Readout. The external source does not carry its own digest.
+  3. After successful import, keep the external source read-only as historical evidence.
 - After import, the canonical Readout is the only mutable scientific record.
   The frozen external source is never re-imported, and Harness never
   maintains two independently-editable Readouts for the same Protocol
@@ -112,7 +106,11 @@ is invented for the traveling form.
 
 ### Use the canonical Harness writer
 
-Use the owning checkout's supported Harness command when it is available and the write is authorized. If a project is Harness-tracked but the command or authority is missing, report what is needed for the canonical write. Working notes remain provisional.
+Use the owning checkout's supported Harness command when it is available and the write is authorized. If Harness owns the Readout and the command or authority is missing, report what is needed for the canonical write. Working notes remain provisional.
+
+Verify the frozen Protocol's digest and covered runs before calling the writer. For a traveling import, verify the external bytes and supply the paired path and digest. The standalone writer processes supplied values and checks them against existing Readouts. The Runs controller separately checks its packet against the frozen Protocol.
+
+The first standalone canonical write for a Protocol ID fixes its Readout's run membership, including when it covers a subset. A later write or replacement for that ID must use the same membership. If pending executions may change the intended coverage, keep the partial review provisional until the coverage is settled.
 
 - First Readout for this Protocol identity: `harness add-readout <area> <title> --date <date> --protocol <protocol> --protocol-sha256 <protocol_sha256> --run <run> [--run <run> ...] --execution <execution> --area-brief-disposition <area_brief_disposition> --adoption-disposition <adoption_disposition> [--adr <adr>] [--source-artifact <path> --source-sha256 <hash>] --observations <file-or-> --interpretation <file-or-> --scope-and-caveats <file-or-> --reuse <file-or->`. `harness` itself resolves zero/one/multiple current leaves and exact-repeat no-op/mismatch rejection — do not reimplement that logic here, and do not hand-edit a Harness Readout file directly.
 - Material correction to an existing canonical Readout: `harness replace-readout <old_readout_id> <title> --date <date> --protocol <protocol> --protocol-sha256 <protocol_sha256> --run <run> [...] --execution <execution> --area-brief-disposition <area_brief_disposition> --adoption-disposition <adoption_disposition> [--adr <adr>] --observations ... --interpretation ... --scope-and-caveats ... --reuse ...`. This is a successor, never a re-import — never pass `--source-artifact`/`--source-sha256` here even if the predecessor had them.
@@ -130,9 +128,7 @@ run set, resolving "the current Readout" must be deterministic:
 - **Zero current leaves** — no canonical Readout exists yet for this
   Protocol identity: direct-write or import/freeze proceeds to create the
   first one.
-- **One current leaf** — exactly one canonical Readout with no successor
-  exists: it is the current Readout; direct-write/import targets it for
-  clerical edits, or a correction creates its successor (§7).
+- **One current leaf** — exactly one canonical Readout with no successor exists. An exact repeat reuses it. A material correction uses the successor command (§7).
 - **Multiple current leaves** — more than one Readout claims to be the
   current (un-superseded) node for the same Protocol identity: this is a
   contract violation, not an ambiguity to silently resolve. The operation
@@ -149,11 +145,7 @@ no successor, and no duplicate import record.
 
 ## 7. Mismatch rejection and corrections
 
-- **Mismatch rejection**: if `protocol_sha256` does not match the Protocol
-  Harness has on record for `protocol`, or an imported artifact's
-  `source_sha256` does not match the hash recorded at freeze time, the
-  operation is **rejected** outright — never merged, coerced, or silently
-  overwritten.
+- **Mismatch rejection**: stop if the digest differs from the frozen Protocol, a run is outside the frozen set, or the supplied runs differ from the intended coverage. For an import, stop if the external bytes differ from the supplied source digest. The Harness writer rejects an existing Protocol ID with a different digest or run membership and rejects mismatched reimports.
 - **Corrections create a successor, never a re-import**: a material
   reinterpretation of a canonical Readout creates a new Readout with a
   `replaces` reference to the predecessor's id (a dated correction).
@@ -180,8 +172,7 @@ or the import/freeze transition is **process success only**. On its own it:
   only through its own explicit update, driven by a Readout's
   `area_brief_disposition`, never as a side effect of process completion;
   and
-- cannot authorize adoption or a default change — only an ADR does that,
-  driven by a Readout's `adoption_disposition`, never automatically.
+- cannot authorize adoption or a default change. The project's decision owner does that through its existing decision process (an ADR in Harness).
 
 ## 9. Boundaries this contract preserves
 
@@ -200,7 +191,7 @@ or the import/freeze transition is **process success only**. On its own it:
 - **Legacy `E-*` Evidence lookup** remains historical/searchable only. This
   contract does not restore it to current authority, and nothing here
   triggers new Evidence promotion.
-- **ADR adoption/default authority** is exclusive: only an ADR record
+- **In Harness, ADR adoption/default authority** is exclusive: only an ADR record
   authorizes adoption or a default change; no other artifact in this
   contract (Protocol, Readout, ledger, task Outcome) may do so.
 
@@ -213,11 +204,11 @@ or the import/freeze transition is **process success only**. On its own it:
 | Feasibility exploration, no scientific claim | Prepare Change where installed, or a directly authorized disposable probe |
 | Execution/accounting of what ran | experiment ledger (Agents) |
 | `packet_disposition`, `process_disposition`, immutable digests, Protocol/Readout references | Harness Run review |
-| `execution`, `observations`, `interpretation`, `scope_and_caveats`, `reuse_do_not_repeat`, `area_brief_disposition`, `adoption_disposition` | canonical Readout (Harness; authored via `review-experiment` when Harness is present) |
-| Current interpretation for an area | Area Brief (Harness), updated only via a Readout's `area_brief_disposition` |
+| `execution`, `observations`, `interpretation`, `scope_and_caveats`, `reuse_do_not_repeat`, `area_brief_disposition`, `adoption_disposition` | Readout at the project's selected scientific owner |
+| Current interpretation for an area | Project's maintained interpretation (Area Brief in Harness, updated only via a Readout's `area_brief_disposition`) |
 | Historical-only lookup | legacy `E-*` Evidence (Harness) |
-| Delivery/accounting link to the Readout, no scientific content | task Outcome (Harness) |
-| Adoption / default decision | ADR (Harness), exclusive authority |
+| Delivery/accounting link to the Readout | Existing task result or Harness task Outcome |
+| Adoption / default decision | Project's existing decision owner and decision record (ADR in Harness) |
 
 ## References
 

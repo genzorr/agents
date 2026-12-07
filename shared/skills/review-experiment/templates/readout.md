@@ -2,22 +2,15 @@
 
 <!-- readout_template_version: 1 -->
 <!-- protocol_readout_contract_version: 1 -->
-<!-- Traveling, pre-canonicalization form. When a Harness-tracked project is present,
-     review-experiment writes or validates the one canonical project Readout directly via
-     `harness add-readout` / `harness replace-readout` / `harness retract-readout` — this file
-     is not that canonical record. Fill it in only for a standalone or not-yet-Harness-tracked
-     review; its only permitted transition into Harness is the one-way validated import/freeze
-     in docs/experiment-protocol-readout-contract.md §4. Never edit a filled/frozen instance of
-     this file in place after it has been imported — corrections happen in Harness via
-     `harness replace-readout`, never by re-importing this source. -->
+<!-- Use at the project's retained scientific record location when it uses this portable format. If Harness owns the canonical Readout, use its writer. For a later one-way import/freeze, follow docs/experiment-protocol-readout-contract.md §4. Preserve the imported source as history and make corrections through the Harness writer. -->
 
 - protocol: <!-- the frozen Protocol's `protocol` id, copied verbatim -->
 - protocol_sha256: <!-- the frozen Protocol's `protocol_sha256`, copied verbatim, never re-derived -->
 - status: <!-- active | retracted -->
 - replaces: <!-- optional: id of the predecessor Readout this corrects. Successor-only — never set this on a predecessor. -->
 - date: <!-- ISO 8601 -->
-- source_artifact: <!-- this file's own repo-relative path, once frozen for import. Empty until frozen. -->
-- source_sha256: <!-- sha256 of this file's frozen content, computed at import time. Empty until frozen. Both source_artifact and source_sha256 must be present together or both absent. -->
+- source_artifact: <!-- Leave blank in this source file. On import, Harness records the supplied source path in the canonical Readout. -->
+- source_sha256: <!-- Leave blank in this source file. On import, hash these unchanged bytes and supply the digest with the source path for the canonical Readout. -->
 
 ## runs
 
@@ -54,9 +47,7 @@
 
 ## area_brief_disposition
 
-<!-- no-change | update-area-brief | retract-area-brief.
-     Never mutates the Area Brief itself — only records which disposition a human/agent must
-     later apply via Harness's own explicit Area Brief update (`harness add-area-brief`). -->
+<!-- no-change | update-area-brief | retract-area-brief. Use no-change when no Area Brief applies. Any actual change follows the owner's explicit update path. -->
 
 ## adoption_disposition
 
@@ -64,7 +55,7 @@
      - update-adr requires naming the `adr` id it updates (below).
      - no-adoption forbids naming an adr.
      - consider-adr may optionally name a candidate adr without committing to it.
-     Never itself authorizes adoption or a default change — only an ADR does that. -->
+     Actual adoption requires the project's decision owner (an ADR in Harness). -->
 
 - adr: <!-- ADR id; required iff adoption_disposition is update-adr, forbidden iff no-adoption -->
 
