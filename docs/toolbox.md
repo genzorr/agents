@@ -20,7 +20,7 @@ The [project guide](project-foundations.md) works without installed skills. Use 
 ## Assess the result
 
 - Start with the project's checks. Use [Review Change](../codex/skills/review-change/SKILL.md) or its [Claude counterpart](../claude/skills/review-change/SKILL.md) for a delivered change. Request the named thermo-nuclear lens if structural maintainability is the subject. For adding a test first or auditing test coverage, see [Change tests without losing detection](test-suite/README.md).
-- Use [Review Experiment](../shared/skills/review-experiment/SKILL.md) after the run. Compare actual evidence with the frozen Protocol and baseline, then record the conclusion separately from adoption. In a Harness-tracked project, follow the [canonical Readout commands](experiment-protocol-readout-contract.md#use-the-canonical-harness-writer).
+- Use [Review Experiment](../shared/skills/review-experiment/SKILL.md) after the run. Compare actual evidence with the frozen Protocol and baseline, then record the conclusion separately from adoption at the [project's scientific record owner](experiment-protocol-readout-contract.md#1-choose-the-scientific-record-owner).
 
 ## Coordinate sustained work
 

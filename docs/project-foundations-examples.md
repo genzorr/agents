@@ -12,7 +12,7 @@
 | What should an agent read before changing it? | [AGENTS.md](examples/shelf-report/AGENTS.md) | Local constraints and specific routes, without repeating the whole spec |
 | What exactly does export promise? | [Export behavior](examples/shelf-report/docs/export-stock-report.md) | Stable requirements, failure/non-events and concrete scenarios |
 | Why does validation come before filtering? | [Architecture](examples/shelf-report/docs/architecture.md) | Responsibilities and ordering derived from the behavior |
-| How do I run and check it? | [Development and operation](examples/shelf-report/docs/development.md) | Commands, outputs, diagnosis and focused checks |
+| How do I run it again and check it? | [Development and operation](examples/shelf-report/docs/development.md#setup-and-run) | Repeat use from a fresh shell, input and output selection, and focused checks |
 | What changed, and what remains historical? | [Low-stock change](examples/shelf-report/history/change-12-low-stock.md) | Connected page/check updates and links to original evidence |
 
 For a new project, read the README and the behavior spec, then use [the writing guide](project-documents.md) to write the equivalent for your own project. For a bug fix, start at the affected spec and follow its checks and architecture. You do not need to begin with history.
