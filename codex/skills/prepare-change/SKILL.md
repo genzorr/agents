@@ -28,6 +28,10 @@ Leave one command or URL to exercise it, the actual observation, the decision it
 
 ## Plan the work and check the risks
 
+Before splitting substantial work, start from the complete outcome the user authorized. Which steps truly depend on earlier results? Which follow habit? Where would a missing check make failure hard to detect? Prefer the largest coherent change you can independently verify. Reuse existing checks or add a focused one when it removes a bottleneck.
+
+For example, a migration can compare every source ID, state and relationship against the destination in one pass. If two records have conflicting owners, isolate those records and any dependent work. Proceed with the rest when it can be verified and recovered independently.
+
 Plan the results, dependencies and checks. Include resources, environment, recovery and stop limits where they affect the work. Preserve scientific freezes, privacy, permission for external/destructive actions and the project's review requirements. Use the project's active record writer. Follow the workspace's current entry when task history is separate from source. Leave continuing behavior in the source owner's spec and record an agreed decision or next action in the existing task. This method requires no universal form or new task tree.
 
 Creating an independent reviewer requires explicit permission to delegate that review and supported tools. When review is requested or required and authorized, use a fresh independent context for each substantive request, including correction review; clarification can retain its issued report's context. An advisor who shaped the result cannot certify it. If required review is unavailable, report what is missing. Do not claim that review is complete or take a step that requires it; continue other authorized work. Self-review is not independent review, and optional advice creates no extra approval gate.
