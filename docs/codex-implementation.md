@@ -1,0 +1,19 @@
+# Design and check a code change
+
+For example, when adding a retry button, trace a timed-out request through the existing writer. Check whether retrying can duplicate a completed write. Exercise both recovery and refusal with isolated data.
+
+Before adding new code, dependencies, helpers, CLIs, abstractions, or skills, walk the reuse-before-build ladder: skip if unnecessary; reuse an existing repo pattern/tool; use the standard library; use native platform or framework capability; use an existing dependency; prefer a config, flag, or rule change; only then add minimal new code.
+
+When adding a product or operational entrypoint, first find and reuse the existing path for its durable behavior; do not implement a parallel copy in the nearest adapter.
+
+After walking that ladder, when candidate designs otherwise satisfy correctness, safety, authority, proportional-proof, cost, latency, and maintainability constraints, prefer mechanisms whose quality can improve through stronger models, search, learning, evaluation, or compute over accumulating task-specific heuristics. This tie-break does not override domain invariants, deterministic checks, or bounded task-specific logic, and does not license a new evaluator, judge, corpus, runner, dependency, or abstraction.
+
+For changes to shared state, retries, queues, caches, migrations, permissions or cross-component control, follow the whole affected failure and recovery path; local component correctness is not sufficient. Prefer existing commands, libraries and platform capabilities when they satisfy the need. Keep repeated preparation in the owning project command where practical. Optimize for local reasoning and bounded failure. Before adding or changing a mechanism, identify the hidden state, ordering, authority, and failure knowledge future callers would need, plus the credible blast radius. Localize repeated knowledge behind an existing or minimal interface, and apply safeguards in proportion to externally controlled input, irreversibility, and spread. Keep contained local changes simple. After a substantial change, remove unnecessary layers within scope; do not shift hidden rules into every caller or polish an unrelated area. A justified no-change conclusion is valid; there is no reduction quota.
+
+A small diff is not automatically surgical. Reject a change that spreads hidden operational knowledge across callers or enlarges the failure surface without a task-related reason and proportionate safeguards.
+
+Separate requirements from the design used to meet them. Test consequences, not decisions. Each assertion needs a production defect it would catch and an observable behavior it protects. Do not pin changeable values or implementation details unless they are the artifact or contract under test. Use synthetic valid and invalid inputs for parsers and validators; enforce safety and compatibility in production and test that enforcement through observable behavior. After a legitimate change, inspect production enforcement before updating an expectation. When removing a guard, test what the remaining production code still guarantees. Reframe or delete an in-scope test with no protected consequence; propose removal of unrelated tests instead of silently deleting them.
+
+Comments earn their place by explaining why, not what. Delete anything that restates the code, narrates how the change came about, or records investigation history — that belongs in the commit message or project tracking, not the source.
+
+Use a one-line summary plus Args/Returns/Raises in docstrings. Design rationale, alternatives considered, and measurement history do not belong in a docstring.

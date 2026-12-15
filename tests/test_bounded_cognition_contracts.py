@@ -19,8 +19,17 @@ class BoundedCognitionContractsTest(unittest.TestCase):
             text += "\n" + self.read(f"{source}/skills/{skill}/references/review-checks.md")
         return text
 
+    def implementation_guidance(self, path: str) -> str:
+        if path == "codex/AGENTS.md":
+            entry = self.read(path)
+            self.assertIn("Before consequential changes to state, retries, permissions, contracts or architecture, read `docs/codex-implementation.md`", entry)
+            self.assertIn("For routine code changes and test runs use project specs and commands directly", entry)
+            self.assertIn("Test observable consequences", entry)
+            return self.read("docs/codex-implementation.md")
+        return self.read(path)
+
     def test_global_surfaces_encode_local_reasoning_and_bounded_failure(self) -> None:
-        codex = self.read("codex/AGENTS.md")
+        codex = self.implementation_guidance("codex/AGENTS.md")
         think = self.read("claude/rules/think-before-coding.md")
         surgical = self.read("claude/rules/surgical-changes.md")
 
@@ -39,7 +48,7 @@ class BoundedCognitionContractsTest(unittest.TestCase):
 
     def test_global_surfaces_require_consequence_level_test_design(self) -> None:
         for path in ("codex/AGENTS.md", "claude/rules/think-before-coding.md"):
-            text = self.read(path)
+            text = self.implementation_guidance(path)
             for phrase in (
                 "Test consequences, not decisions.",
                 "production defect it would catch",
@@ -349,7 +358,7 @@ class BoundedCognitionContractsTest(unittest.TestCase):
 
     def test_scalable_mechanism_tie_break_has_matching_constraints(self) -> None:
         for path in ("codex/AGENTS.md", "claude/rules/think-before-coding.md"):
-            text = (REPO_ROOT / path).read_text(encoding="utf-8")
+            text = self.implementation_guidance(path)
             ladder = text.index("reuse-before-build ladder")
             tie_break = text.index("when candidate designs otherwise satisfy", ladder)
             self.assertGreater(tie_break, ladder, path)
