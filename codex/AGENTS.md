@@ -32,7 +32,9 @@ Start at the selected project's entry and applicable instructions. Open known do
 Resolve these `docs/` paths from the installed Codex home or the Agents repository root in source. Report missing dependencies and continue available work.
 
 - For new or reorganized project docs read `docs/project-foundations.md`. For instruction files also read `docs/context-file-authoring.md`.
-- Before designing, changing or testing code, read `docs/codex-implementation.md`. Follow project specs and commands. Reuse settled requirements and existing mechanisms. Flag a materially simpler approach before implementing.
+- Before consequential changes to state, retries, permissions, contracts or architecture, read `docs/codex-implementation.md` for design, recovery and test guidance.
+
+For routine code changes and test runs use project specs and commands directly. Reuse settled requirements, existing behavior and native tools. Flag a materially simpler approach before implementing. Keep failure contained and trace recovery across components. Test observable consequences against real defects. Verify production enforcement before changing expectations. Explain surprising constraints in comments.
 
 ## Deliver and preserve
 

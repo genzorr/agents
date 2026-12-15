@@ -21,7 +21,10 @@ class BoundedCognitionContractsTest(unittest.TestCase):
 
     def implementation_guidance(self, path: str) -> str:
         if path == "codex/AGENTS.md":
-            self.assertIn("Before designing, changing or testing code, read `docs/codex-implementation.md`", self.read(path))
+            entry = self.read(path)
+            self.assertIn("Before consequential changes to state, retries, permissions, contracts or architecture, read `docs/codex-implementation.md`", entry)
+            self.assertIn("For routine code changes and test runs use project specs and commands directly", entry)
+            self.assertIn("Test observable consequences", entry)
             return self.read("docs/codex-implementation.md")
         return self.read(path)
 
