@@ -21,12 +21,23 @@ class BoundedCognitionContractsTest(unittest.TestCase):
 
     def implementation_guidance(self, path: str) -> str:
         if path == "codex/AGENTS.md":
-            entry = self.read(path)
-            self.assertIn("Before consequential changes to state, retries, permissions, contracts or architecture, read `docs/codex-implementation.md`", entry)
-            self.assertIn("For routine code changes and test runs use project specs and commands directly", entry)
-            self.assertIn("Test observable consequences", entry)
             return self.read("docs/codex-implementation.md")
         return self.read(path)
+
+    def test_conditional_guides_are_reachable(self) -> None:
+        text = self.read("codex/AGENTS.md")
+        # Exercise selection separately with the reader cases in docs/development.md.
+        conditional = text.split("## Conditional reading", 1)[1].split("\n## ", 1)[0]
+        for name in ("codex-implementation", "project-foundations", "context-file-authoring"):
+            target = f"docs/{name}.md"
+            self.assertIn(target, conditional)
+            self.assertTrue(self.read(target).strip(), target)
+
+    def test_routine_repair_preserves_caller_checks(self) -> None:
+        text = self.read("codex/AGENTS.md")
+        self.assertRegex(text.lower(), r"observable.*caller|caller.*observable")
+        self.assertRegex(text.lower(), r"production enforcement.*before.*expectations")
+        self.assertRegex(text.lower(), r"retest.*review findings|review findings.*retest")
 
     def test_global_surfaces_encode_local_reasoning_and_bounded_failure(self) -> None:
         codex = self.implementation_guidance("codex/AGENTS.md")
@@ -60,10 +71,15 @@ class BoundedCognitionContractsTest(unittest.TestCase):
                 self.assertIn(phrase, text, path)
 
     def test_global_authorization_preserves_mixed_requests_and_existing_consent(self) -> None:
-        for path in ("codex/AGENTS.md", "claude/rules/think-before-coding.md"):
-            text = self.read(path)
-            self.assertIn("unless the current session already authorizes that action and scope", text)
+        codex = self.read("codex/AGENTS.md")
+        self.assertIn("without edits unless authorized", codex)
+        self.assertIn("explicit user authorization for that action and scope", codex)
+        self.assertIn("confirmation only if authorization is missing", codex)
+        self.assertIn("gardening pass propose newly discovered repairs", codex)
+        self.assertIn("Documented operator grants count within scope", codex)
+        self.assertIn("Current restrictions and runtime limits win", codex)
         claude = self.read("claude/rules/think-before-coding.md")
+        self.assertIn("unless the current session already authorizes that action and scope", claude)
         self.assertIn("Do not implement unless the request also authorizes changes", claude)
         self.assertIn("Ask only for user-owned or difficult-to-reverse choices", claude)
         self.assertNotIn("If you are not confident in it, ask instead of guessing", claude)
@@ -175,14 +191,24 @@ class BoundedCognitionContractsTest(unittest.TestCase):
         codex = self.read("codex/AGENTS.md")
         think = self.read("claude/rules/think-before-coding.md")
 
-        for text in (codex, think):
-            self.assertNotIn("surface-unknowns", text)
-            self.assertIn("multiple plausible", text)
-            self.assertIn("materially different actions", text)
-            self.assertIn("one interpretation dominates", text)
-            self.assertIn("resolution costs more than it can change", text)
-            self.assertIn("observed evidence, user decisions, supported inferences, assumptions, and unresolved unknowns", text)
-            self.assertIn("remaining verification gaps in the final handoff", text)
+        self.assertNotIn("surface-unknowns", codex)
+        self.assertIn("Ask about ambiguity only when plausible alternatives change a consequential user decision", codex)
+        self.assertIn("one interpretation dominates", codex)
+        self.assertIn("resolution costs more than it can change", codex)
+        self.assertIn("state a reversible assumption and proceed", codex)
+        self.assertIn("deviations and verification gaps", codex)
+        conflicts = next(line for line in codex.splitlines() if "conflict" in line.lower())
+        for distinction in ("observations", "inferences", "user decisions"):
+            self.assertIn(distinction, conflicts.lower())
+        self.assertIn("separate proposals from decisions", codex)
+        self.assertIn("originals and adverse evidence", codex)
+        self.assertNotIn("surface-unknowns", think)
+        self.assertIn("multiple plausible", think)
+        self.assertIn("materially different actions", think)
+        self.assertIn("one interpretation dominates", think)
+        self.assertIn("resolution costs more than it can change", think)
+        self.assertIn("observed evidence, user decisions, supported inferences, assumptions, and unresolved unknowns", think)
+        self.assertIn("remaining verification gaps in the final handoff", think)
 
     def test_surface_unknowns_codex_metadata_requires_explicit_invocation(self) -> None:
         metadata = self.read("codex/skills/surface-unknowns/agents/openai.yaml")

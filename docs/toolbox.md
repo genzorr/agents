@@ -24,6 +24,8 @@ The [project guide](project-foundations.md) works without installed skills. Use 
 
 ## Coordinate sustained work
 
+In BB use its own `bb-orchestrate` for authorized assignments. The Codex skills below cover separate native routes. For an explicit-only skill missing from discovery, check the selected provider catalog, installed bundle and invocation controls before assuming retirement. Keep the assigned route or report the gap. A skill name, UI suggestion or installation grants no delegation authority.
+
 - For an authorized separate owner, use [Codex Orchestrate Feature](../codex/skills/orchestrate-feature/SKILL.md) or the [Pi counterpart](../pi/skills/orchestrate-feature/SKILL.md). For settled work, copy the [short Codex request](orchestration-prompts.md#start-a-bounded-codex-feature). For bounded assistance under the current assignment use [Codex Orchestrate Workers](../codex/skills/orchestrate-workers/SKILL.md) or the [Pi counterpart](../pi/skills/orchestrate-workers/SKILL.md). To hand off work to an authorized Claude Code session, see [the workflow handoff](claude-workflow-handoff.md).
 
 ## Assess sources and improve guidance
@@ -33,7 +35,7 @@ The [project guide](project-foundations.md) works without installed skills. Use 
 
 ## Deliver, continue and retain
 
-- [Babysit PR](../shared/skills/babysit-pr/SKILL.md) supports requested CI follow-up. [Goal Prompt](../codex/skills/goal-prompt/SKILL.md) prepares a resumable execution assignment. Leave [descriptive pickup notes](project-work.md#leave-a-descriptive-handoff) when the next actor still needs to choose what to do. [Replace Orchestrator](../codex/skills/replace-orchestrator/SKILL.md) transfers an active Codex role when explicitly authorized.
+- [Babysit PR](../shared/skills/babysit-pr/SKILL.md) separates watching CI from authorized repair. [Goal Prompt](../codex/skills/goal-prompt/SKILL.md) prepares a resumable execution assignment. Leave [descriptive pickup notes](project-work.md#leave-a-descriptive-handoff) when the next actor still needs to choose what to do. [Replace Orchestrator](../codex/skills/replace-orchestrator/SKILL.md) transfers an active Codex role when explicitly authorized.
 - Start storage work with the [project's storage and cleanup guidance](project-documents.md#settle-storage-and-cleanup-at-setup). For bounded inventory, retention and cleanup, use Storage Cleanup in [Codex](../codex/skills/storage-cleanup/SKILL.md) or [Claude](../claude/skills/storage-cleanup/SKILL.md). Actual removal depends on authority, active readers and writers, and what the project must retain.
 
 The [request examples](orchestration-prompts.md) distinguish direct work, preparation-only work and a supervised owner. BB's runtime-specific skill stays at BB's maintained source; provider counterparts are complete procedures with real differences, not overlays. A task list neither activates absent tools nor authorizes agent creation.

@@ -8,7 +8,7 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
 
-class GoalSolLunaResearchContractsTest(unittest.TestCase):
+class GoalAndResearchContractsTest(unittest.TestCase):
     def read(self, relative: str) -> str:
         path = REPO_ROOT / relative
         text = path.read_text(encoding="utf-8")
@@ -17,6 +17,11 @@ class GoalSolLunaResearchContractsTest(unittest.TestCase):
             support = f"references/{contract}"
             self.assertIn(f"({support}#", text)
             text += "\n" + (path.parent / support).read_text(encoding="utf-8")
+        if relative == "codex/skills/goal-prompt/SKILL.md":
+            route = next(line for line in text.splitlines() if "(references/task-clauses.md)" in line)
+            for trigger in ("benchmarks", "refactor", "data transformations", "required non-events"):
+                self.assertIn(trigger, route)
+            text += "\n" + (path.parent / "references/task-clauses.md").read_text(encoding="utf-8")
         return text
 
     def test_goal_prompt_twins_share_one_goal_quality_contract(self) -> None:
@@ -150,10 +155,14 @@ class GoalSolLunaResearchContractsTest(unittest.TestCase):
         for anchor in (
             "omit both `model` and `thinking` fields entirely",
             "explicit user authorization naming the exact target and requested values",
-            "explicit user authorization naming the sender, recipient, and purpose",
-            "Knowing task IDs or inheriting a callback does not grant route authority",
-            "If parent delivery fails, return natively and never fall back to a cross-task route",
-            "do not restore settings without authorization",
+            "explicit user authorization naming sender, recipient and purpose",
+            "IDs and callbacks grant nothing",
+            "On failure return natively without rerouting",
+            "Changing or restoring settings requires separate explicit user authorization",
+            "Native children use native tools with their immediate parent only",
+            "fields entirely, even nulls",
+            "Create or invoke other agents only on explicit user request",
+            "Never auto-upgrade",
         ):
             self.assertIn(anchor, thread_policy)
 

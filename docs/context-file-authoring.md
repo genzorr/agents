@@ -1,14 +1,10 @@
 # Context File Authoring
 
-Use this reference when writing or revising agent instructions. The [project-document guide](project-documents.md) explains how to write the README, specs and architecture. This page owns instruction placement, local files, provider wrappers and loading mechanics. It works as an ordinary document; no initializer skill or private context repository is needed.
+For a batch importer, a useful entry might say “Before changing import, read the batch spec and run the focused checks in development guidance. Use an isolated store for demonstrations.” Replace those descriptions with links to the actual spec and commands. The [project document guide](project-documents.md) covers writing those pages.
 
 ## Create Or Update Project Instructions
 
-Read the actual project entry, relevant docs, command/configuration sources and applicable instructions before writing. Preserve useful names and local commitments. Verify commands where authorized; mark an unverified command or environment rather than inventing one.
-
-Write the project purpose, consequential local boundaries and routes for the reader's tasks. A limited current-docs listing can help discovery; a complete source inventory usually cannot. Link the command owner for setup, checks and diagnosis. Add a narrower instruction only when the subsystem genuinely needs a different rule.
-
-For example: “Before changing batch import, read `docs/import-batches.md` (example-only). Run the focused checks in `docs/development.md` (example-only). Use an isolated store for demonstrations.” This names the action, relevant owner and boundary before a write. “Follow best practices” does none of those jobs.
+Follow one task from the current entry through its instructions, configuration, commands and recovery. Keep useful names and local commitments. Put missing information at the [layer](#layers) that reaches its reader in time. Check commands where authorized and disclose verification gaps. Test the next contributor's path without relying on your private setup.
 
 ## Current Guidance And Historical Records
 
@@ -45,14 +41,7 @@ A short absolute is not necessarily simpler than a precise conditional rule. “
 
 ## Patterns To Reconsider
 
-| Pattern | Better fit when applicable |
-| --- | --- |
-| Everything loaded at startup | Essential boundaries at entry, with task-specific links for details |
-| A second full procedure in every project | One maintained procedure plus the project's concrete commands and limits |
-| Root instructions as an investigation diary | Current routes here, original evidence in the existing record owner |
-| Identical provider files maintained separately | Common project baseline plus supported wrappers or a real provider delta |
-| A template with empty required sections | The information this project's readers actually need |
-| A rule for every observed failure | Fix the recurring mechanism; preserve a scoped explanation only where needed |
+If every task requires a guide, look for a missing local rule or direct route. If every incident adds a permanent rule, check whether a command or test can prevent the failure instead.
 
 ## What Belongs In Root Project Instructions
 

@@ -1,6 +1,6 @@
 ---
 name: babysit-pr
-description: Watch a pull request, branch, or current change for CI/check failures; inspect failing logs; fix failures attributable to the branch; rerun relevant checks; and optionally use review-change after non-trivial fixes. Use when the user asks to babysit, monitor, watch, or clean up CI for a PR or branch.
+description: Watch a pull request, branch, or current change for CI/check failures; inspect failing logs; when authorized, fix failures attributable to the branch; rerun relevant checks; and optionally use review-change after non-trivial fixes. Use when the user asks to babysit, monitor, watch, or clean up CI for a PR or branch.
 ---
 
 # Babysit PR
@@ -16,6 +16,10 @@ babysit-pr <PR URL/number, branch, current PR, or failure focus>
 ```
 
 If no PR is provided, infer the current branch and use the repository's normal PR/CI tooling. Ask one concise question only if there is no branch, PR, or failing check to inspect.
+
+## Watch or repair
+
+For a watch or status request, inspect the target and failures, report evidence and follow the requested watch period. Stop there. Do not edit, retrigger jobs, publish or delegate. For authorized repair follow the full workflow. A local fix does not authorize a remote action.
 
 ## Workflow
 
@@ -57,7 +61,7 @@ Use provider-specific equivalents when the repository uses GitLab, Buildkite, Ci
 - Do not mask failures by deleting tests, weakening assertions, skipping checks, raising timeouts blindly, or suppressing lint without cause.
 - Do not push commits, force-push, merge, close, or approve PRs unless the user explicitly requested that action and repo policy permits it.
 - Never expose secrets from logs. Summarize secret-related failures without copying sensitive values.
-- If a failure is flaky or infrastructure-related, document the evidence and rerun/watch; do not invent a code fix.
+- If a failure is flaky or infrastructure-related, document the evidence and watch or rerun within existing authority; do not invent a code fix.
 - If credentials, permissions, production services, or third-party outages block progress, stop and report the blocker.
 
 ## Review-Change Integration
