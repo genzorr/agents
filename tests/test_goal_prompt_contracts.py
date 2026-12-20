@@ -188,7 +188,7 @@ class GoalAndResearchContractsTest(unittest.TestCase):
             ui = self.read(f"codex/skills/{name}/agents/openai.yaml")
             prompt = ui.split('default_prompt: "', 1)[1].split('"', 1)[0]
             self.assertIn(f"${name}", prompt)
-            self.assertIn("I authorize as many bounded Luna helpers as useful and advisor consultation as needed", prompt)
+            self.assertIn("I authorize as many bounded helpers as useful and advisor consultation as needed", prompt)
             self.assertIn("independent review", prompt)
             self.assertIn("allow_implicit_invocation: false", ui)
         workers = self.read("codex/skills/orchestrate-workers/SKILL.md")
@@ -214,10 +214,10 @@ class GoalAndResearchContractsTest(unittest.TestCase):
         workers = self.read("codex/skills/orchestrate-workers/SKILL.md")
         profiles = self.section(workers, "Authorized roles")
         # These identifiers are the selected public creation contract, not runtime availability claims.
-        self.assertIn("Bounded helper | `gpt-6-luna` / `xhigh`", profiles)
-        self.assertIn("independent reviewer | `gpt-6.2-sol` / `high`", profiles)
-        self.assertIn("unresolved question | `gpt-6.2-sol` / `xhigh`", profiles)
-        self.assertIn("main execution worker | `gpt-6.2-sol` / `medium`", profiles)
+        self.assertIn("Bounded helper | `gpt-6.3-astra` / `xhigh`", profiles)
+        self.assertIn("independent reviewer | `gpt-6.3-astra` / `high`", profiles)
+        self.assertIn("unresolved question | `gpt-6.3-astra` / `xhigh`", profiles)
+        self.assertIn("main execution worker | `gpt-6.3-astra` / `medium`", profiles)
         precedence = ("role default", "explicit general worker override", "matching named-assignment override")
         positions = [profiles.index(term) for term in precedence]
         self.assertEqual(positions, sorted(positions))
@@ -227,7 +227,7 @@ class GoalAndResearchContractsTest(unittest.TestCase):
         self.assertIn("never silently upgrade or substitute", profiles)
         self.assertIn("not independent readback", profiles)
         feature = self.section(self.read("codex/skills/orchestrate-feature/SKILL.md"), "Prepare and launch")
-        self.assertIn("`gpt-6.2-sol` / `medium`", feature)
+        self.assertIn("`gpt-6.3-astra` / `medium`", feature)
         self.assertIn("Preserve the orchestrator's exact settings", feature)
         self.assertIn("stop on mismatch or an unobservable explicit requirement", feature)
 

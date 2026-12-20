@@ -17,22 +17,22 @@ Keep the coupled investigation/implementation/build/test/repair/integration/docu
 | Substantial coordination across several efforts; coherent execution loop can be delegated | Main worker may be explicitly selected |
 | Task merely long or repository large | Insufficient reason alone for another worker |
 
-Use as many bounded Luna helpers as useful, created/reused on demand without a fixed helper-count cap or per-dispatch permission. Run independent assignments in parallel when resource ownership permits; serialize coupled/shared-resource work. Never manufacture assignments merely to occupy cheap workers. A separate main execution worker or planning agent requires explicit instruction, compatible resource ownership and a named benefit. No automatic main/planning layer or justification for ordinary direct implementation follows.
+Use as many bounded helpers as useful, created/reused on demand without a fixed helper-count cap or per-dispatch permission. Run independent assignments in parallel when resource ownership permits; serialize coupled/shared-resource work. Never manufacture assignments merely to occupy cheap workers. A separate main execution worker or planning agent requires explicit instruction, compatible resource ownership and a named benefit. No automatic main/planning layer or justification for ordinary direct implementation follows.
 
 | Actual role | Creation default |
 | --- | --- |
-| Bounded helper | `gpt-6-luna` / `xhigh` |
-| Advisor for a consequential unresolved question | `gpt-6.2-sol` / `xhigh` |
-| Required/requested independent reviewer | `gpt-6.2-sol` / `high` |
-| Explicit exceptional main execution worker | `gpt-6.2-sol` / `medium` |
+| Bounded helper | `gpt-6.3-astra` / `xhigh` |
+| Advisor for a consequential unresolved question | `gpt-6.3-astra` / `xhigh` |
+| Required/requested independent reviewer | `gpt-6.3-astra` / `high` |
+| Explicit exceptional main execution worker | `gpt-6.3-astra` / `medium` |
 
-Resolve only used roles. Worker model/effort independently follow role default, explicit general worker override, then matching named-assignment override; advisor/reviewer overrides stay separate. An omitted named field retains the resolved general field; an omitted general field retains its role default; one override never changes another role or the coordinator. Named assignments alone require no launch. Validate exact required route/profile/context controls before creation. Disclose consequential overrides/readback limits once; never silently upgrade or substitute. Accepted creation establishes requested settings, not independent readback.
+Resolve only used roles. Unversioned Astra means the model in this table. Keep explicit versions. Worker model/effort independently follow role default, explicit general worker override, then matching named-assignment override; advisor/reviewer overrides stay separate. An omitted named field retains the resolved general field; an omitted general field retains its role default; one override never changes another role or the coordinator. Named assignments alone require no launch. Validate exact required route/profile/context controls before creation. Disclose consequential overrides/readback limits once; never silently upgrade or substitute. Accepted creation establishes requested settings, not independent readback.
 
 Existing-task corrections, resets, follow-ups and callbacks omit settings overrides, including `model` and `thinking`, even when null. Profiles grant no settings-change authority. Report accidental target/fields/values/outcome without unauthorized restoration.
 
 ## Advisor on demand
 
-The standard feature launch request authorizes as many bounded Luna helpers as useful and advisor consultation as needed, plus required independent review. Create the advisor on first use and reuse it within one unresolved discussion; a substantially new question gets a fresh context; neither launch nor a phase requires consultation. Consult before committing to a consequential technical direction when focused investigation leaves the owner unable to justify a defensible next step: for example an architecture/interface choice, conflicting evidence, verification validity or a difficult failure explanation. Do not wait for repeated failed implementations or consult on routine settled choices.
+The standard feature launch request authorizes as many bounded helpers as useful and advisor consultation as needed, plus required independent review. Create the advisor on first use and reuse it within one unresolved discussion; a substantially new question gets a fresh context; neither launch nor a phase requires consultation. Consult before committing to a consequential technical direction when focused investigation leaves the owner unable to justify a defensible next step: for example an architecture/interface choice, conflicting evidence, verification validity or a difficult failure explanation. Do not wait for repeated failed implementations or consult on routine settled choices.
 
 Send a compact question, decisive facts/references, constraints and credible alternatives. Advice grants no approval, external authority or acceptance and cannot replace a user-owned product/scope decision. An advisor that shaped the result cannot be its independent reviewer.
 
