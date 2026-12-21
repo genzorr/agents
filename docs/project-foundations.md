@@ -35,6 +35,8 @@ Keep essential rules on the route before the action they govern. For example, sa
 
 The project owns its requirements, architecture, commands and current guidance. Its existing issue, task or work-record system keeps progress and evidence. The [boundary examples](project-documents.md#projects-repositories-checkouts-and-workspaces) explain how to navigate when those owners span repositories.
 
+Keep tentative work in a slice or a short plan. Create a task when someone can own and verify a concrete outcome. A filter, its refusal case and the tests can travel together. Split work when it needs a separate owner or acceptance decision.
+
 Keep each explanation at its maintained owner. A cross-project working default belongs in the applicable global source; a project's constraints and reading routes belong in its entry; detailed behavior and design belong in its docs. [Instruction layers](context-file-authoring.md#layers) explains those choices. A project-documentation task does not automatically include changing shared globals or skills owned elsewhere.
 
 [Gardening](project-gardening.md) is optional maintenance inspection. Its initial mode proposes discovered repairs for discussion before implementation. That rule does not interrupt a repair the user has already asked you to make.
