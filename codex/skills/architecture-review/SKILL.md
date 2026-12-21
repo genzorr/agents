@@ -29,9 +29,12 @@ Use these terms consistently in findings.
 
 ## Workflow
 
-1. Read the user's concern, planned change, or upcoming work. If this is a harness task, also read `harness snapshot`, the active task, and the parent slice. Use those sources to scope the review. When none supplies a scope, inspect recent Git history to prioritize repeatedly changed paths; treat churn as a priority signal, not evidence of an architecture defect.
+Resolve supporting `docs/` paths inside the installed skill or from the Agents root in source.
+
+1. Read the user's concern, planned change or upcoming work. For ordinary Harness work also read `harness snapshot`, the task and parent slice at the canonical record owner. When none supplies a scope for an ordinary audit, use recent Git path history to prioritize repeatedly changed paths. Treat churn as a priority signal, not evidence of an architecture defect.
+   For independent review use selected requirements, constraints, original evidence and the exact target. Skip unfiltered records including status, snapshot and resume notes. If the target cannot be isolated or builder reasoning or prior verdicts leak before independent assessment, preserve evidence and report independent review pending for a clean context.
    If the user explicitly asks for a comprehensive, exhaustive, repo-wide, or entire-codebase audit, open [docs/comprehensive-codebase-audit.md](docs/comprehensive-codebase-audit.md) and follow that protocol; ordinary scoped reviews continue with this workflow, and Architecture Review remains the owner and selection authority.
-2. Read relevant docs, findings, ADRs, glossary/context docs, and tests. Respect existing decisions unless there is concrete friction.
+2. Read relevant docs, ADRs, glossary/context docs and tests. Defer prior findings until independent assessment. Respect existing decisions unless there is concrete friction.
 3. Trace callers, data flow, configuration, side effects, and verification seams. Use `rg` first; avoid broad rewrites.
 4. When the target area changes integration topology, a shared substrate, cross-component coordination, or failure containment, open `docs/whole-system-review.md` and apply its optional lens. Skip it for contained local refactors.
 5. When the reviewed change adds an entrypoint or touches durable behavior reachable from two or more entrypoints, open `docs/multi-entrypoint-capability-review.md` and apply its ownership, bypass, effect, and proof checks. Skip it when work stays behind one existing interface, entrypoints share only a product-free primitive, or the project already has one proven behavior path and the new work does not change it.

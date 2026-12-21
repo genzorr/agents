@@ -3,11 +3,9 @@
 
 # Write and maintain project instructions and docs
 
-Use this guide to structure, write and maintain global and project instructions, skills, behavior specs, architecture, commands and other project documents as a connected whole. It explains what belongs where, how readers find it and how changes stay consistent.
+Start with one task. In [Shelf Report](examples/shelf-report/README.md), a new low-stock filter still has to reject a malformed row. The [project entry](examples/shelf-report/AGENTS.md) takes a contributor to the promise, the design and a check. They can fix the filter without reading this guide.
 
-An author uses the relevant pages to leave useful instructions and documents in a project. Subsequent agents follow that project's entry to its specs, architecture and commands; they revisit this guide when writing or improving those materials. Essential working instructions stay where contributors encounter them before acting. Copying this collection into AGENTS.md or importing all of it at startup defeats that reading path.
-
-Start with the row that matches what you are writing or improving. These are choices, not a required document set or a sequence to run for every change.
+Use the relevant row to structure, write or maintain global and project instructions, skills, specs, architecture, commands and related documents. Keep the rule where the reader encounters it before acting. Rehearse the same task after a change, including the failure case. A small project can keep several answers on one page.
 
 <a id="existing-links"></a>
 
@@ -23,7 +21,7 @@ Start with the row that matches what you are writing or improving. These are cho
 | Leave pickup notes after a session | [Descriptive handoff](project-work.md#leave-a-descriptive-handoff) | Recoverable work state, evidence, authority and open choices |
 | <a id="changed-intent-and-affected-knowledge-closeout"></a>Maintain instructions, skills and docs | [Update the affected knowledge](project-maintenance.md#maintain-docs-with-the-change); [changed intent](project-work.md#when-the-intended-result-changes) | Current guidance that agrees with the delivered behavior, with original evidence still available |
 
-If you want to see the result before reading the method, open [Shelf Report](examples/shelf-report/README.md). It is a complete, small fictional document set: purpose, agent entry, behavior, architecture, commands and a connected change. Its commands are illustrative. The [walkthroughs](project-foundations-examples.md) connect the example to ordinary repair and research.
+Shelf Report is fictional. Its commands illustrate the route. The [walkthroughs](project-foundations-examples.md) connect the example to ordinary repair and research.
 
 ## Tree docs and progressive disclosure
 

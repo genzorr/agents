@@ -27,12 +27,19 @@ class ExplainContractTest(unittest.TestCase):
         self.assertNotIn("render_static.py", skill)
         self.assertNotIn("Default to static HTML", skill)
 
+    def visual_guidance(self) -> str:
+        entry = (SHARED_SKILL / "SKILL.md").read_text(encoding="utf-8")
+        route = next(line for line in entry.splitlines() if "(references/native-visuals.md)" in line)
+        for trigger in ("interactive", "native", "standalone"):
+            self.assertIn(trigger, route)
+        return (SHARED_SKILL / "references/native-visuals.md").read_text(encoding="utf-8")
+
     def test_visuals_are_preferred_when_useful_with_a_complete_host_fallback(self) -> None:
-        skill = (SHARED_SKILL / "SKILL.md").read_text(encoding="utf-8")
+        skill = self.visual_guidance()
 
         for phrase in (
             "Prefer interactive visualizations when interaction improves understanding",
-            "the bundled `visualize` skill is the primary route",
+            "use bundled `visualize` when available",
             "If the host does not provide that capability",
             "do not claim that the host can render an inline HTML or interactive visual",
             "do not force interactivity for a trivial fact",
@@ -42,7 +49,7 @@ class ExplainContractTest(unittest.TestCase):
                 self.assertIn(phrase, skill)
 
     def test_visualizer_is_bounded_helper_and_explain_owns_the_narrative_contract(self) -> None:
-        skill = (SHARED_SKILL / "SKILL.md").read_text(encoding="utf-8")
+        skill = self.visual_guidance()
 
         for phrase in (
             "use it as a bounded helper for the visual surface",

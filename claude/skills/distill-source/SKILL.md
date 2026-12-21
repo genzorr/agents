@@ -86,7 +86,7 @@ keep/reject/defer/propose decisions—never only `done`.
 - `ask-pro` — external deep-research consult beyond the provided source.
 - `prepare-dynamic-workflow` — work requiring the larger coordinated preparation described above; a finite supplied source bundle alone is not a trigger.
 - `skill-lifecycle` — evaluates an approved skill delta; this skill only proposes it.
-- `harness-add-inbox` / `harness-add-tasks` / `harness-adr` — perform explicit approved routing.
+- For approved Harness writes use `harness add-inbox`, `harness add-task` or `harness add-decision` at the canonical record owner.
 
 ## Guardrails
 

@@ -27,7 +27,7 @@ Select intermediate outcome checkpoints where earlier evidence could change a co
 The normal submitted feature request is:
 
 ```text
-Use $orchestrate-feature to launch or resume a separate owner for this agreed feature. I authorize as many bounded Luna helpers as useful and advisor consultation as needed, and require independent review before completed delivery. Assess the handoff here through validation; bring merge and adoption decisions to me.
+Use $orchestrate-feature to launch or resume a separate owner for this agreed feature. I authorize as many bounded helpers as useful and advisor consultation as needed, and require independent review before completed delivery. Assess the handoff here through validation; bring merge and adoption decisions to me.
 ```
 
 The actual user request supplies task-scoped delegation authority; installed skill text and profile tables do not. Distill that request and prior agreements into the launch packet. A bare invocation lacking optional assistance permission leaves direct work continuing. Missing required review or necessary consultation capability stays explicit at the affected boundary while unaffected authorized work continues; never silently waive or substitute it. Another resolved feature needs another invocation.
@@ -47,7 +47,7 @@ The owner normally owns investigation, implementation, build, test, repair, inte
 | Owner has substantial coordination across several efforts and can delegate a coherent execution loop | Main worker may be explicitly selected |
 | Work merely long or repository large | Insufficient reason alone for another worker |
 
-Delegate when avoided work or delivery benefit exceeds briefing, supervision and integration cost. Briefly explain a consequential choice; require no score, dispatch form or permission question for already-authorized help. Use as many bounded Luna helpers as useful on demand without a fixed count cap or per-dispatch permission. Run independent assignments in parallel when resource ownership permits; serialize coupled/shared-resource work and never manufacture assignments merely to occupy cheap workers. A separate main worker or planner requires explicit instruction, compatible resource ownership and a named benefit.
+Delegate when avoided work or delivery benefit exceeds briefing, supervision and integration cost. Briefly explain a consequential choice; require no score, dispatch form or permission question for already-authorized help. Use as many bounded helpers as useful on demand without a fixed count cap or per-dispatch permission. Run independent assignments in parallel when resource ownership permits; serialize coupled/shared-resource work and never manufacture assignments merely to occupy cheap workers. A separate main worker or planner requires explicit instruction, compatible resource ownership and a named benefit.
 
 The coordinator assesses actual native returns and evidence, then integrates, corrects, continues or records the actual blocker. A report is never automatic success. Preserve complete owned-change inspection, meaningful consequence tests, actual artifact evidence, material error/retry/recovery checks and honest limitations. The owner manages technical review coverage; the originating orchestrator assesses scope, authority, coverage and intended usefulness without automatically commissioning a second technical audit. Reuse still-applicable checks and review coverage; extend for changes, contradictions, gaps and required gates rather than reflexively repeating an audit.
 
@@ -56,13 +56,13 @@ The coordinator assesses actual native returns and evidence, then integrates, co
 | Role | Creation default |
 | --- | --- |
 | Project orchestrator | Preserve current model and effort |
-| Ordinary feature owner | `gpt-6.2-sol` / `medium` |
-| Bounded native helper | `gpt-6-luna` / `xhigh` |
-| Independent native reviewer | `gpt-6.2-sol` / `high` |
-| Native advisor | `gpt-6.2-sol` / `xhigh` |
-| Explicitly selected main worker | `gpt-6.2-sol` / `medium` |
+| Ordinary feature owner | `gpt-6.3-astra` / `medium` |
+| Bounded native helper | `gpt-6.3-astra` / `xhigh` |
+| Independent native reviewer | `gpt-6.3-astra` / `high` |
+| Native advisor | `gpt-6.3-astra` / `xhigh` |
+| Explicitly selected main worker | `gpt-6.3-astra` / `medium` |
 
-Resolve only roles actually used. Explicit per-field role overrides remain independent. For an actual worker assignment resolve each field in order: role default → explicit general worker override → matching named-assignment override. Missing fields inherit the applicable role/general field; labels alone require no launch. Preserve override provenance without eager unused role maps. Exact unsupported controls fail honestly; never silently substitute or upgrade Luna. Accepted creation establishes requested settings, not independent readback. An explicit orchestrator profile is a precondition, never authority to mutate the existing chat.
+Resolve only roles actually used. Explicit per-field role overrides remain independent. For an actual worker assignment resolve each field in order: role default → explicit general worker override → matching named-assignment override. Missing fields inherit the applicable role/general field; labels alone require no launch. Preserve override provenance without eager unused role maps. Exact unsupported controls fail honestly; never silently substitute or upgrade a requested model. Accepted creation establishes requested settings, not independent readback. An explicit orchestrator profile is a precondition, never authority to mutate the existing chat.
 
 Create the advisor on first use and reuse it within one unresolved discussion; a substantially new question gets a fresh context. Consult before committing to a consequential technical direction when focused investigation leaves the owner unable to justify a defensible next step, such as an architecture/interface choice, conflicting evidence, verification validity or a difficult failure explanation. Do not wait for repeated failed implementations or consult on routine settled choices. Send a compact question, decisive facts/references, constraints and credible alternatives. Advice cannot grant approval, external authority or acceptance, or settle a user-owned product/scope decision. An advisor that shaped the result cannot independently review it.
 
