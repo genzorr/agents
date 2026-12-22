@@ -42,6 +42,20 @@ Prefer existing project commands, libraries, platform capabilities and supported
 
 Keep unrelated improvements as proposals at the existing record owner. Do not add a new requirement merely because it would make the implementation easier to assess. When a different approach materially changes the outcome or commitments, follow the decision boundary below.
 
+## Replace an existing workflow
+
+For a substantial replacement, agree the intended behavior and who owns it before selecting a design. Separate proposals from decisions. Reuse an adequate spec. Mark affected promises retained, revised or retired, resolve conflicts and review the revised set before dependent changes. Agreement on direction grants no additional execution authority. A settled small repair can use its existing checks directly.
+
+Reconcile the plan. Close finished work and mark displaced work superseded with a successor or reason for none. Route open findings, dependencies and recovery duties explicitly and keep negative evidence. Trace the last caller before removal. For temporary dependencies name the consumer, responsible owner and exit condition.
+
+Keep shared criteria and spec revisions together on the slice or in the existing plan. Give each independently verifiable outcome its own task with affected clauses, callers, preservation and removal criteria, scoped exceptions and tests that expose the old behavior. Review the plan before execution.
+
+When authorized, delegate outcomes with decision bounds and required evidence. The manager sequences, tests, removes old paths, dispatches authorized independent reviews, repairs and rechecks. At material checkpoints compare evidence to the agreement and name the next uncertainty. Escalate drift, conflicting ownership, threatened limits and reserved choices to the lead. Routine iterations need no further approval. Pause only dependent work if a promise changes.
+
+For example, when Save becomes opt-in, test omission, explicit Save and refusal from CLI, API and Console. A Console default can still enable writes after CLI and API pass. Remove the obsolete default even if disabled, but keep the writer that reconstruction uses. Check failure, recovery and reconstruction on the same installed build. Explain material complexity or cost increases.
+
+An independent reviewer can group tasks. Before closing each replacement task require its explicit pass and lead verification of preservation and removal against the same candidate and current requirements. Keep earlier reports as history and renew affected review and verification when either changes. For a substantial multi-task replacement obtain a separate fresh independent review of the final combined candidate against the original baseline. Supply requirements and original evidence without prior verdicts or producer interpretations. Include unchanged helpers, installed callers, obsolete configuration, fallbacks, tools, tests, guidance and recovery. Missing evidence, unmet promises or surviving displaced paths keep the slice open. Repair, recheck affected tasks and reassess the combined result. Record the lead’s decision separately with the candidate, review, evidence, rationale and limits. Use existing records and review routes without requiring new infrastructure.
+
 ## When the intended result changes
 
 Distinguish a repair from a new promise. Fixing invalid-input data loss restores Shelf Report's existing behavior. Allowing partial acceptance of invalid batches would change it: downstream readers and retry behavior may depend on all-or-nothing output.

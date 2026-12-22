@@ -18,6 +18,8 @@ Ask the person responsible when a choice would change the intended result or req
 
 Use the existing spec/task and concrete ordinary, boundary and failure examples to decide how to check the result. Add a capability spec only when the behavior needs a shared written agreement. When a spec needs writing, open `docs/project-documents.md` from the installed skill's directory, or repository-root `docs/` in the source checkout. Its complete example separates requirements from design. Do not resolve supporting docs from the consumer project's cwd.
 
+For a substantial replacement, follow the [replacement guide](docs/project-work.md#replace-an-existing-workflow). Settle intended ownership and review retained, revised and retired requirements before dependent implementation. Reconcile displaced tasks and duties, then review the plan with shared criteria, applicable revisions and independently testable outcomes. Name each caller, what survives, what disappears and how to expose the old path. Plan separate fresh integrated review for a multi-task replacement. Keep decisions and execution authority distinct.
+
 ## Run a disposable feasibility probe when useful
 
 State one question that the prototype must answer. When authorized to build it, use the smallest runnable scratch script, isolated UI or workflow step that lets the operator observe the uncertain behavior. For a state question, print the state after representative actions. For a UI or workflow question, expose only the alternatives or uncertain step. Follow the project's scratch convention and keep dependencies and persistence out of production unless the question requires them.

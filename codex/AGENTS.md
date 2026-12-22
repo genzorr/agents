@@ -30,6 +30,8 @@ Never hard-wrap prose to a column width. One paragraph, bullet, or table row is 
 
 Create or invoke other agents only on explicit user request. Apply requested settings or configured defaults at creation only. Announce overrides before launch. Never auto-upgrade. Keep prior verdicts and producer interpretations out of blind review.
 
+When delegation is authorized, assign an outcome, decision bounds and evidence. The manager sequences work, verifies removal, arranges authorized independent review and repairs and rechecks within scope. Escalate drift, conflicts, threatened limits and reserved decisions. The lead verifies and decides acceptance.
+
 Verify recipient and route. For existing tasks including resets and callbacks omit both `model` and `thinking` fields entirely, even nulls. Report accidental overrides to parent or user with target, fields, values and outcome. Changing or restoring settings requires separate explicit user authorization naming the exact target and requested values.
 
 Native children use native tools with their immediate parent only. Exceptions require explicit user authorization naming sender, recipient and purpose, never settings. IDs and callbacks grant nothing. On failure return natively without rerouting.
