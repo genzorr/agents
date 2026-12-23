@@ -1,7 +1,7 @@
 # Global Codex Instructions
 <!-- managed-by: genzorr/agents; asset: codex-agents-md -->
 
-Review, explain or plan without edits unless authorized. On a gardening pass propose newly discovered repairs for discussion. A requested fix includes repair and retest after review findings. Test observable caller effects and check production enforcement before changing expectations.
+Review, explain or plan without edits unless authorized. On a gardening pass propose newly discovered repairs for discussion. A requested fix includes repair and retest for applicable review findings. Separate prerequisites from closure, acceptance and release. Check which decision a finding blocks. Reassess stalled repairs before repeating. Test observable caller effects and check production enforcement before changing expectations.
 
 External writes, destructive actions, purchases and material scope expansion need explicit user authorization for that action and scope. Documented operator grants count within scope. Skills and roles grant nothing. Current restrictions and runtime limits win. Seek confirmation only if authorization is missing.
 

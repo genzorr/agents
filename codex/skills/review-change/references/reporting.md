@@ -8,7 +8,7 @@ Findings:
 - [P0] Title
   File: path/to/file.ext:123
   Problem: Evidence and what is wrong; introduced or pre-existing.
-  Impact: Concrete failure scenario.
+  Impact: Supported conditions, requirement or risk, caller consequence and decision affected.
   Fix: Minimal direction.
   Disposition: Fixed / dismissed with evidence-based reason / authorized deferral / unresolved; decision-maker and evidence when applicable.
 
@@ -23,7 +23,7 @@ Open questions:
 
 Verification:
 - Ran in this pass: ...
-- Reused evidence: ... with its source/version and limits.
+- Reused evidence: ... with its source/version, continued applicability and limits.
 - Not run: ... because ...
 ```
 

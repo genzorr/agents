@@ -42,6 +42,10 @@ Prefer existing project commands, libraries, platform capabilities and supported
 
 Keep unrelated improvements as proposals at the existing record owner. Do not add a new requirement merely because it would make the implementation easier to assess. When a different approach materially changes the outcome or commitments, follow the decision boundary below.
 
+Work toward the earliest safe integration test. Distinguish prerequisites for the next action from conditions for task closure, integrated acceptance and release. In an authorized isolated rewrite, name any temporarily broken caller, its owner and the integration check where it must work again. Keep that task open. Preserve explicit ordering, live and shared use, safety, data and recovery throughout.
+
+After two consecutive failed repair and verification cycles on the same underlying problem, reassess before another attempt. Act sooner on drift, threatened limits or rotating findings without progress. Tell the lead which assumption failed, what to change and which check could distinguish the explanations. Change course within authority. The lead resolves conflicts and decisions outside the assignment before dependent work resumes. Continue independent work. Record the decision and why the next check matters with the existing evidence. No automatic waiver, review cap or approval step follows.
+
 ## Replace an existing workflow
 
 For a substantial replacement, agree the intended behavior and who owns it before selecting a design. Separate proposals from decisions. Reuse an adequate spec. Mark affected promises retained, revised or retired, resolve conflicts and review the revised set before dependent changes. Agreement on direction grants no additional execution authority. A settled small repair can use its existing checks directly.
@@ -86,8 +90,12 @@ For a prompt the user will paste into another session, return the brief in a cop
 
 ## Review and finish
 
-Use required independent review at the boundary selected by the project or assignment. Keep ordinary implementation feedback inside the development loop. Batch review around a coherent result; obtain focused help for a named uncertainty. If independent review is required but unavailable, report that gap and hold the dependent readiness claim, while continuing unaffected work. Self-review is not independent review.
+Use required independent review at the boundary selected by the project or assignment. Keep ordinary implementation feedback inside the development loop. Check failure and recovery first or state the gap. Request review at a required coherent checkpoint or for a named consequential uncertainty. A phase change or routine edit creates no review duty. If independent review is required but unavailable, report that gap and hold the dependent readiness claim, while continuing unaffected work. Self-review is not independent review.
 
-The lead assesses the delivered files, relevant checks and intended use. A worker's summary or a review verdict is evidence for that assessment, not a substitute for it. Review, acceptance, merge and operational adoption remain separate where the project distinguishes them. Delegation itself needs the authority and runtime support selected for the task.
+For each finding identify the supported conditions, promise or credible hazard, caller consequence and decision blocked. Reproduction alone cannot expand scope. Keep written promises, credible risks and missing proof visible even without a reproduction. Weigh likelihood and cost for optional improvements. Route disputes to the decision owner.
+
+For authorized independent correction review, default to focused verification of grouped repairs. Give a fresh independent reviewer the original failures, exact reviewed basis, current requirements, complete intervening change and affected callers. Link maintained regression cases and contrary evidence. Explain why retained coverage still applies and renew affected verdicts. Repeat the full review when requested, required or when changed boundaries or lost evidence prevent reliable focused coverage. Preserve separate final integrated review requirements.
+
+The lead checks scope, authority, delivered files, decisive evidence and intended use. Investigate gaps, conflicts and consequential unreviewed claims without routinely repeating the technical audit. A worker's summary or a review verdict is evidence for that assessment, not a substitute for it. Review, acceptance, merge and operational adoption remain separate where the project distinguishes them. Delegation itself needs the authority and runtime support selected for the task.
 
 Finish at the existing issue, task or report. State what changed, the actual source/working-file basis, checks and limits, where useful evidence and outputs remain, and the next owner/action for unresolved work. Update current documentation with the change using [maintenance guidance](project-maintenance.md). Do not create a second history store or a standing instruction for every completed task.
