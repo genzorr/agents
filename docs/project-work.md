@@ -26,6 +26,16 @@ A request for preparation or review ends with that deliverable unless it also au
 
 Use progress messages for findings, consequential changes and real blockers. Return a decision with the known facts, your recommended choice and its effect. Do not ask the person to choose routine variable names, approve every page or release each ordinary test run.
 
+## Working through a manager
+
+Agree which outcome needs the lead next, how it will arrive and who can write the record. Give the manager the whole authorized stretch between decisions. A question worth sending identifies the decision it changes. A milestone that only confirms the plan needs no exchange unless reporting is required.
+
+The manager runs the work and watches it. Combine related inspections and return a bounded summary from the job when it completes. Keep timely checks for safety, cancellation, failure, resource limits and recovery. If delivery is unreliable, agree a bounded check or other return route before relying on silence.
+
+The lead can do distinct work in parallel. With a reliable return, leave the manager’s investigation alone until a decision, material risk, requested update or handoff. Verify decisive evidence through the intended caller. Dig further if evidence conflicts or coverage is missing.
+
+Give the next reader the current position. Change progress when a handoff would change. Record a conclusion once with the relevant evidence and limits. Keep measurements and logs together at their owner. Preserve unique failures, required custody records and recovery information as they arise, even when the outcome is unresolved.
+
 ## Diagnose rather than repeat blindly
 
 Reproduce the problem through the supported command or a narrower check that preserves the relevant failure. Retain the symptom, source/configuration and useful failed output. Name the plausible causes, then choose the cheapest observation that separates them.
@@ -54,7 +64,7 @@ Reconcile the plan. Close finished work and mark displaced work superseded with 
 
 Keep shared criteria and spec revisions together on the slice or in the existing plan. Give each independently verifiable outcome its own task with affected clauses, callers, preservation and removal criteria, scoped exceptions and tests that expose the old behavior. Review the plan before execution.
 
-When authorized, delegate outcomes with decision bounds and required evidence. The manager sequences, tests, removes old paths, dispatches authorized independent reviews, repairs and rechecks. At material checkpoints compare evidence to the agreement and name the next uncertainty. Escalate drift, conflicting ownership, threatened limits and reserved choices to the lead. Routine iterations need no further approval. Pause only dependent work if a promise changes.
+When authorized, delegate outcomes with decision bounds and required evidence. Follow [Working through a manager](#working-through-a-manager) for ownership and returns. The manager tests, removes old paths, arranges authorized independent reviews, repairs and rechecks. At material checkpoints compare evidence to the agreement and name the next uncertainty. Escalate drift, conflicting ownership, threatened limits and reserved choices to the lead. Routine iterations need no further approval. Pause only dependent work if a promise changes.
 
 For example, when Save becomes opt-in, test omission, explicit Save and refusal from CLI, API and Console. A Console default can still enable writes after CLI and API pass. Remove the obsolete default even if disabled, but keep the writer that reconstruction uses. Check failure, recovery and reconstruction on the same installed build. Explain material complexity or cost increases.
 

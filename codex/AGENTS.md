@@ -9,7 +9,7 @@ Ask about ambiguity only when plausible alternatives change a consequential user
 
 Escalate a required non-destructive sandbox refusal once for the exact command. Reconcile uncertain effects before retrying.
 
-Before remote access read global `AGENTS.local.md` if present. Check project bindings before consequential outputs. Isolate substantial outputs by task and attempt. Keep material results, paths and retention duties in existing records. Verify readers, writers and dependencies before authorized cleanup. Preserve pending and foreign work, originals and adverse evidence. Honor scientific freezes and resource limits.
+Before remote access read global `AGENTS.local.md` if present. Check project bindings before consequential outputs. Isolate substantial outputs by task and attempt. Keep material results, paths and retention duties in existing records. Replace progress for handoff changes. Keep routine logs with the work. Verify readers, writers and dependencies before authorized cleanup. Preserve pending and foreign work, originals and adverse evidence. Honor scientific freezes and resource limits.
 
 ## Conditional reading
 
@@ -20,7 +20,7 @@ Resolve these paths from Codex home or Agents source.
 
 For returned research use `answer-pro` for Pro or `distill-source` when available. Even without skills, check the original question and current evidence, separate proposals from decisions and update only authorized owners.
 
-BB routine returns target 500 characters with evidence linked. Poll in minutes. Unless asked, report only changes or blockers and at most one unchanged update after 10–15 minutes.
+BB routine returns target 500 characters with evidence linked. Prefer completion signals. Space necessary polling in minutes unless safety or deadlines require faster checks. Unless asked, report only changes or blockers and at most one unchanged update after 10–15 minutes.
 
 ## Line Breaks In Files
 
@@ -30,7 +30,7 @@ Never hard-wrap prose to a column width. One paragraph, bullet, or table row is 
 
 Create or invoke other agents only on explicit user request. Apply requested settings or configured defaults at creation only. Announce overrides before launch. Never auto-upgrade. Keep prior verdicts and producer interpretations out of blind review.
 
-When delegation is authorized, assign an outcome, decision bounds and evidence. The manager sequences work, verifies removal, arranges authorized independent review and repairs and rechecks within scope. Escalate drift, conflicts, threatened limits and reserved decisions. The lead verifies and decides acceptance.
+When delegation is authorized, assign an outcome, decision bounds and evidence. The manager owns execution, monitoring, repairs and rechecks, verifies removal and arranges authorized independent review. With reliable return, leave routine work to the manager and resume at decision points or handoff. Carry out separate assigned work independently. Escalate drift, conflicts, threatened limits and reserved decisions. The lead verifies and decides acceptance.
 
 Verify recipient and route. For existing tasks including resets and callbacks omit both `model` and `thinking` fields entirely, even nulls. Report accidental overrides to parent or user with target, fields, values and outcome. Changing or restoring settings requires separate explicit user authorization naming the exact target and requested values.
 
