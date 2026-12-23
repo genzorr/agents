@@ -12,6 +12,8 @@ Trace shared state, retries, queues, caches, migrations and permissions through 
 
 A small diff is not automatically surgical. Reject a change that spreads hidden operational knowledge across callers or enlarges the failure surface without a task-related reason and proportionate safeguards.
 
+For a substantial replacement, check the agreed requirements and plan before relying on the old design. Trace every caller to its owner, including installed defaults and recovery. Remove displaced paths after the last consumer moves. Account for retained dependencies, added cost and complexity. Verify preservation and removal per outcome and on the final combined candidate using the [replacement guide](project-work.md#replace-an-existing-workflow).
+
 Separate requirements from the design used to meet them. Test consequences, not decisions. Each assertion needs a production defect it would catch and an observable behavior it protects. Do not pin changeable values or implementation details unless they are the artifact or contract under test. Use synthetic valid and invalid inputs for parsers and validators; enforce safety and compatibility in production and test that enforcement through observable behavior. After a legitimate change, inspect production enforcement before updating an expectation. When removing a guard, test what the remaining production code still guarantees. Reframe or delete an in-scope test with no protected consequence; propose removal of unrelated tests instead of silently deleting them.
 
 Comments earn their place by explaining why, not what. Delete anything that restates the code, narrates how the change came about, or records investigation history — that belongs in the commit message or project tracking, not the source.
