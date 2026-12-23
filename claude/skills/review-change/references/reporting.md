@@ -8,7 +8,7 @@ Findings:
 - [P0] Title
   File: path/to/file.ext:123
   Problem: What is wrong.
-  Impact: Concrete failure scenario.
+  Impact: Supported conditions, requirement or risk, caller consequence and decision affected.
   Fix: Minimal direction.
 
 Review coverage:
@@ -22,7 +22,7 @@ Open questions:
 
 Verification:
 - Ran in this pass: ...
-- Reused evidence: ... with its source/version and limits.
+- Reused evidence: ... with its source/version, continued applicability and limits.
 - Not run: ... because ...
 ```
 
