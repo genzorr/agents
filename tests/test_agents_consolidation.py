@@ -191,6 +191,36 @@ class AgentsConsolidationTest(unittest.TestCase):
                 self.assertTrue(foreign.is_file())
                 self.assertFalse((agents_home / "skills/design-experiment").exists())
 
+    def test_codex_routes_work_from_the_installed_home(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            home = Path(tmp) / "codex"
+            result = run_installer("codex", home)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            entry = home / "AGENTS.md"
+            self.assertEqual(entry.read_bytes(), (REPO_ROOT / "codex/AGENTS.md").read_bytes())
+            conditional = entry.read_text(encoding="utf-8").split("## Conditional reading", 1)[1]
+            for trigger, guide in (
+                ("retry", "codex-implementation"),
+                ("project setup", "project-foundations"),
+                ("agent instructions", "context-file-authoring"),
+                ("reviewer", "project-work"),
+            ):
+                with self.subTest(trigger=trigger):
+                    target = f"docs/{guide}.md"
+                    routes = [line for line in conditional.splitlines() if trigger in line.lower()]
+                    self.assertEqual(len(routes), 1)
+                    self.assertIn(target, routes[0])
+                    self.assertEqual((home / target).read_bytes(), (REPO_ROOT / target).read_bytes())
+            self.assertIn("## Review and finish", (home / "docs/project-work.md").read_text(encoding="utf-8"))
+            for role, contract in (
+                ("feature", "references/feature-contract.md"),
+                ("workers", "references/worker-contract.md"),
+            ):
+                base = Path("skills") / f"orchestrate-{role}"
+                self.assertIn(f"({contract}#", (home / base / "SKILL.md").read_text(encoding="utf-8"))
+                self.assertEqual((home / base / contract).read_bytes(),
+                                 (REPO_ROOT / "codex" / base / contract).read_bytes())
+
     def test_claude_keeps_managed_copies_of_portable_and_provider_skills(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             claude_home = Path(tmp) / "claude"
