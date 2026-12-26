@@ -55,6 +55,8 @@ class BoundedCognitionContractsTest(unittest.TestCase):
         self.assertRegex(codex.lower(), r"external writes.*destructive.*purchases.*scope.*explicit user authorization")
         self.assertRegex(codex.lower(), r"propose .*gardening .*separately")
         self.assertRegex(codex.lower(), r"grants.*within scope.*restrictions.*win")
+        self.assertRegex(codex.lower(), r"sandbox.*required non-destructive.*escalat\w* once.*exact command.*permitted")
+        self.assertRegex(codex.lower(), r"respect explicit denials")
         self.assertRegex(codex.lower(), r"reconcile.*before retrying")
         claude = self.read("claude/rules/think-before-coding.md")
         self.assertIn("unless the current session already authorizes that action and scope", claude)
@@ -64,6 +66,8 @@ class BoundedCognitionContractsTest(unittest.TestCase):
 
     def test_cleanup_requires_consumer_and_recovery_checks(self) -> None:
         text = self.read("codex/AGENTS.md").lower()
+        self.assertRegex(text, r"isolate.*outputs.*attempt")
+        self.assertRegex(text, r"record.*results.*locations.*retention")
         self.assertRegex(text, r"before authorized cleanup.*active readers.*writers.*dependencies")
         self.assertRegex(text, r"preserve.*pending work.*originals.*adverse evidence.*recovery")
 
