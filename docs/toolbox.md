@@ -1,57 +1,60 @@
 # Find support for the task
 
-The [project guide](project-foundations.md) works without installed skills. Use an available skill where its method changes the work; ordinary implementation needs no skill for every phase. The catalog owns actual provider membership.
+Start with the [project guide](project-foundations.md) or go straight to the work. The [catalog](../catalog.json) lists optional methods by provider. Discovery, tools and permissions can differ.
 
 ## Understand and frame
 
-- Trace one path through an unfamiliar system or explain a decision with [Explain](../shared/skills/explain/SKILL.md). Use [Surface Unknowns](../shared/skills/surface-unknowns/SKILL.md) when important questions are still unclear. For an editable or exportable diagram, use [Archify](../codex/skills/archify/SKILL.md) where installed.
+[Explain](../shared/skills/explain/SKILL.md) traces a decision. [Surface Unknowns](../shared/skills/surface-unknowns/SKILL.md) identifies important open questions. [Archify](../codex/skills/archify/SKILL.md) produces editable diagrams.
 
 ## Define work and approach
 
-- For unsettled work, identify the intended outcome, likely failure and deciding evidence. Use [Prepare Change](../codex/skills/prepare-change/SKILL.md) for a deeper assessment where available. Keep disposable probes isolated and within scope.
-- Request [Architecture Review](../codex/skills/architecture-review/SKILL.md) explicitly in Codex for a critique of boundaries or competing designs.
-- Freeze the project’s question, baseline and gates before a decision-bearing experiment. See the [portable protocol](experiment-protocol-readout-contract.md#compute-the-protocol-digest) or use [Design Experiment](../shared/skills/design-experiment/SKILL.md) if selected.
+- For unsettled work identify an outcome, likely failure and deciding check. Keep probes isolated. [Prepare Change](../codex/skills/prepare-change/SKILL.md) goes deeper. Request [Architecture Review](../codex/skills/architecture-review/SKILL.md) explicitly in Codex.
+- Before a decisive experiment freeze the question, baseline and gates with the [portable protocol](experiment-protocol-readout-contract.md#compute-the-protocol-digest) or [Design Experiment](../shared/skills/design-experiment/SKILL.md).
 
 ## Execute and investigate
 
-- Start with [the failing command and a deciding check](project-work.md#diagnose-rather-than-repeat-blindly). Optional methods include [Diagnose](../codex/skills/diagnose/SKILL.md) or its [Claude counterpart](../claude/skills/diagnose/SKILL.md) when a failure needs investigation. Ask for the systemic lens when recurrence, feedback or interacting components are the question.
-- Use [Check a Docker image rebuild](docker-rebuilds.md) or [Improve diagnostic logging](logging-diagnostics/README.md) for work on those mechanisms. Use [versioned dependency pointers](project-documents.md#leave-versioned-dependency-pointers) for APIs such as GTSAM.
-- Invoke [piecemeal-growth](../shared/skills/piecemeal-growth/SKILL.md) by name or explicitly request “piecemeal growth”, “piecemeal mode”, or “piecemeal mentality” as the approach to design, implementation, refactoring, or review. This task-scoped lens grounds complexity in present requirements and credible failures while preserving the full contract; the current workflow stays in charge. Concept discussion and ordinary coding requests do not activate it. It installs in the shared Agents home for Codex and Devin discovery and as a Claude copy.
+- Reproduce the [failing command](project-work.md#diagnose-rather-than-repeat-blindly). For recurrence or interacting failures request the systemic lens in Diagnose for [Codex](../codex/skills/diagnose/SKILL.md) or [Claude](../claude/skills/diagnose/SKILL.md).
+- [Piecemeal growth](../shared/skills/piecemeal-growth/SKILL.md) keeps complexity tied to current requirements and credible failures. Activate it by name or by explicitly requesting “piecemeal growth”, “piecemeal mode” or “piecemeal mentality”. Discussion alone leaves it inactive. The existing workflow and full contract still apply.
 
 ## Assess the result
 
-- [Review](project-work.md#review-and-finish) the requested scope through affected callers and tests. [Review Change](../codex/skills/review-change/SKILL.md) and its [Claude counterpart](../claude/skills/review-change/SKILL.md) offer additional review modes. For a suite audit see [Change tests without losing detection](test-suite/README.md).
-- Compare what actually ran with the frozen plan and baseline. Record the evidence, limits and result separately from adoption at the [scientific owner](experiment-protocol-readout-contract.md#1-choose-the-scientific-record-owner). [Review Experiment](../shared/skills/review-experiment/SKILL.md) can guide this review.
+- [Review](project-work.md#review-and-finish) the requested scope through callers and tests. Review Change offers additional modes for [Codex](../codex/skills/review-change/SKILL.md) and [Claude](../claude/skills/review-change/SKILL.md).
+- Compare execution with the frozen plan. Record evidence, limits and adoption separately at the [scientific owner](experiment-protocol-readout-contract.md#1-choose-the-scientific-record-owner). [Review Experiment](../shared/skills/review-experiment/SKILL.md) is optional.
 
 ## Coordinate sustained work
 
-In BB use its own `bb-orchestrate` for authorized assignments. The Codex skills below cover separate native routes. For an explicit-only skill missing from discovery, check the selected provider catalog, installed bundle and invocation controls before assuming retirement. Keep the assigned route or report the gap. A skill name, UI suggestion or installation grants no delegation authority.
+Delegation requires user authorization. Keep the assigned route. For missing tools check the catalog, installed bundle and invocation controls before reporting a gap.
 
-- For an authorized separate owner, use [Codex Orchestrate Feature](../codex/skills/orchestrate-feature/SKILL.md) or the [Pi counterpart](../pi/skills/orchestrate-feature/SKILL.md). For settled work, copy the [short Codex request](orchestration-prompts.md#start-a-bounded-codex-feature). For bounded assistance under the current assignment use [Codex Orchestrate Workers](../codex/skills/orchestrate-workers/SKILL.md) or the [Pi counterpart](../pi/skills/orchestrate-workers/SKILL.md). To hand off work to an authorized Claude Code session, see [the workflow handoff](claude-workflow-handoff.md).
+| Need | Route |
+| --- | --- |
+| BB delegation | BB's own `bb-orchestrate` |
+| Separate owner | [Codex Feature](../codex/skills/orchestrate-feature/SKILL.md) · [Pi Feature](../pi/skills/orchestrate-feature/SKILL.md) · [Sample requests](orchestration-prompts.md#start-a-bounded-codex-feature) |
+| Bounded help | [Codex Workers](../codex/skills/orchestrate-workers/SKILL.md) · [Pi Workers](../pi/skills/orchestrate-workers/SKILL.md) |
+| Claude Code session | [Workflow handoff](claude-workflow-handoff.md) |
 
 ## Assess sources and improve guidance
 
-- [Ask Pro](../shared/skills/ask-pro/SKILL.md) handles consultation requests and replies. [Answer Pro](../shared/skills/answer-pro/SKILL.md) remains available for a standalone assessment. For other reports compare the claims with the original question, current evidence and agreed scope. [Distill Source](../codex/skills/distill-source/SKILL.md#choose-the-intake) offers a longer method.
-- [Improve a specific instruction](project-maintenance.md#improve-a-specific-instruction) when a reader missed an action or decision. Use [Skill Lifecycle](../shared/skills/skill-lifecycle/SKILL.md) where installed for a requested overlap, retirement or inventory assessment.
+[Ask Pro](../shared/skills/ask-pro/SKILL.md) handles requests and replies. [Answer Pro](../shared/skills/answer-pro/SKILL.md) assesses a reply separately. For any report compare claims with the original question and current evidence. Separate advice from decisions and update only authorized owners. [Distill Source](../codex/skills/distill-source/SKILL.md#choose-the-intake) offers a longer method.
+
+[Repair a missed instruction](project-maintenance.md#improve-a-specific-instruction) or request a [skill inventory or retirement assessment](../shared/skills/skill-lifecycle/SKILL.md).
 
 ## Deliver, continue and retain
 
-- [Babysit PR](../shared/skills/babysit-pr/SKILL.md) separates watching CI from authorized repair. [Goal Prompt](../codex/skills/goal-prompt/SKILL.md) prepares a resumable execution assignment. Leave [descriptive pickup notes](project-work.md#leave-a-descriptive-handoff) when the next actor still needs to choose what to do. [Replace Orchestrator](../codex/skills/replace-orchestrator/SKILL.md) transfers an active Codex role when explicitly authorized.
-- Start storage work with the [project's storage and cleanup guidance](project-documents.md#settle-storage-and-cleanup-at-setup). For bounded inventory, retention and cleanup, use Storage Cleanup in [Codex](../codex/skills/storage-cleanup/SKILL.md) or [Claude](../claude/skills/storage-cleanup/SKILL.md). Actual removal depends on authority, active readers and writers, and what the project must retain.
-
-The [request examples](orchestration-prompts.md) distinguish direct work, preparation-only work and a supervised owner. BB's runtime-specific skill stays at BB's maintained source; provider counterparts are complete procedures with real differences, not overlays. A task list neither activates absent tools nor authorizes agent creation.
-
-For older prompts, route Fix Build to Diagnose or ordinary repair, Zoom Out to Explain, and a design challenge from Grill With Docs to Prepare Change. Start preparation in Claude with `/prepare-change`. A settled repair can proceed directly under its existing mandate.
-
-The former `tdd` and `test-audit` entries use the testing guide above. For `session-handoff`, use the descriptive handoff route. For `gtsam-doc`, start from the selected project's versioned dependency pointers. [Update and prune](installation.md#update-prune-or-remove)
-
-For the former `systemic-diagnosis` entry, request the systemic lens in Diagnose. For the former `thermo-nuclear-code-quality-review` entry, request the named structural lens in Review Change. Both apply only to the corresponding task.
+- [Babysit PR](../shared/skills/babysit-pr/SKILL.md) distinguishes monitoring from authorized repair. Use [handoff notes](project-work.md#leave-a-descriptive-handoff) for an open decision, [Goal Prompt](../codex/skills/goal-prompt/SKILL.md) for resumable execution and [Replace Orchestrator](../codex/skills/replace-orchestrator/SKILL.md) for an explicitly authorized role transfer.
+- Check [storage and retention](project-documents.md#settle-storage-and-cleanup-at-setup) before removal. Confirm authority, dependencies and active users. Optional cleanup procedures cover [Codex](../codex/skills/storage-cleanup/SKILL.md) and [Claude](../claude/skills/storage-cleanup/SKILL.md).
 
 ## Provider setup and migration
 
-[Select a home and preview changes](installation.md#preview-the-selected-provider). Each provider receives the project guide under `docs/` for reading on demand. Skill-relative copies have separate catalog ownership. Compare [shared](../shared/skills/), [Codex](../codex/skills/) and [Claude](../claude/skills/) procedures before assuming equivalent invocation, tools or permissions.
+[Preview each home](installation.md#preview-the-selected-provider). Provider guides live under `docs/`. Copies inside skills have separate owners. Review [Codex permissions](codex-thread-bridge.md), [Claude auto-mode](claude-auto-mode.md), [Pi setup](pi-setup.md), [permissions](pi-permissions.md) and [migration](pi-distribution.md) separately. [Pi accounts](https://github.com/genzorr/pi-accounts#readme) owns accounts and hourly maintenance.
 
-- [Codex permissions and thread bridge](codex-thread-bridge.md) and [Claude auto-mode](claude-auto-mode.md) require separate setup. Review the individual permissions before enabling any option.
-- [Pi setup](pi-setup.md) covers assets, automatic updates and [permissions](pi-permissions.md). See [migration and recovery](pi-distribution.md) for earlier layouts. [Pi accounts](https://github.com/genzorr/pi-accounts#readme) owns accounts and hourly maintenance.
-- For `codex-project-init`, use [Context File Authoring](context-file-authoring.md). For `integrate-research`, use Distill Source if available. Otherwise check the original question against current evidence, distinguish proposals from decisions and update only authorized owners.
-- The [Docker](docker-rebuilds.md) and [logging](logging-diagnostics/README.md) pages replace `docker-optimize` and `logging-optimize`. Preview [pruning](installation.md#update-prune-or-remove) separately for shared and Claude homes. [Preserve customized bundles](installation.md#keep-a-customized-retired-skill) first.
+| Older name | Current route |
+| --- | --- |
+| Fix Build, Zoom Out, Grill With Docs | Ordinary repair or Diagnose, Explain, Prepare Change (Claude `/prepare-change`) respectively |
+| `tdd`, `test-audit` | [Testing guide](test-suite/README.md). Old `test-audit` copies belonged to Codex and Claude. |
+| `docker-optimize`, `logging-optimize` | [Docker](docker-rebuilds.md), [logging](logging-diagnostics/README.md). Check shared and Claude homes for old logging copies. |
+| `systemic-diagnosis`, `thermo-nuclear-code-quality-review` | Systemic lens in Diagnose, structural lens in Review Change |
+| `session-handoff`, `codex-project-init`, `integrate-research` | Handoff notes, [Context File Authoring](context-file-authoring.md), source assessment above |
+| `babysit-pr` | Restore and verify Codex's copy before pruning the old shared copy. |
+| `gtsam-doc` | [Check the version](project-documents.md#leave-versioned-dependency-pointers). Preserve useful notes and provenance in `skills/gtsam-doc/cache/`. The catalog never owned them. |
+
+[Preserve customized bundles](installation.md#keep-a-customized-retired-skill) before pruning each home.

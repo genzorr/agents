@@ -1,31 +1,38 @@
 # Skill Installer Contract
 
-This contract defines how Agents installs, updates, prunes, and uninstalls shared Agents, Codex, Claude, Devin, and Pi assets. Each repository manages only the assets it owns, and each installer home has an independent ownership ledger.
+Use [command behavior](#2-command-surface) to predict a change, [scratch checks](#4-scratch-home-testing-and-live-gate) before live use and [recovery](#9-idempotency-conflict-handling-and-rollback) on conflict. Paths to scripts and sources below are relative to the Agents repository.
 
 ## 1. Purpose and ownership
 
-Each repository manages only assets physically present in its own source tree. It never manages, prunes, or removes another repository's assets or a foreign/unknown installed asset such as `codex-primary-runtime`. Agents owns generic personal/global skills, commands, subagents, rules, provider global instructions, the Devin default-config fragment, Claude notification files, and explicitly cataloged traveling documents. Harness owns its `harness-*` assets and coupled Codex stop-gate files. session-harvester owns `skills/harvest-sessions/`.
+`catalog.json` defines desired Agents assets. Each home's `.agents-install-state.json` records what Agents previously installed there. The engine, wrappers and validators share the catalog. Only files present in this repository can ship from it.
 
-The `agents` platform owns complete provider-neutral skills under `~/.agents/skills` (runtime-home). Codex, Devin and Pi discover that shared location natively but do not own its files or state; their provider installers never write, prune, or uninstall it. Claude receives cataloged copies under `~/.claude/skills` (runtime-home). A runtime must never receive a shared skill and a same-name provider-specific skill simultaneously because discovery does not merge them. Provider twins remain separate whenever tool names, frontmatter, invocation, permissions, model behavior, or support files differ materially. A shared source directory alone does not select the shared installed home; audited shared-source assets can have independent provider-home destinations.
-
-Agents uses `catalog.json` as the sole desired-state authority. The catalog loader, installer engine, and validators derive identity, platform, sources, source layers, targets, adapters, and traveling documents from that file; the compatibility shell wrappers contain no asset allowlists or copy/prune logic.
+- Shared `agents` owns provider-neutral skill directories. Codex, Devin and Pi discover them independently. Their installers leave the shared home untouched. Claude installs its own copies.
+- A runtime must never receive both a shared and a provider-specific skill under the same name. Keep distinct variants when tool names, frontmatter, permissions, invocation, behavior or support files differ. Sharing source does not select a shared installation.
+- Agents also owns its provider instructions, commands, subagents, rules, Claude notifications, Devin defaults and explicitly selected documents. Preserve foreign assets such as `codex-primary-runtime`, Harness skills and stop gates, and `harvest-sessions`. See [repository boundaries](#10-per-repository-applicability).
 
 ## 2. Command surface
 
-| Command | Mutates? | Meaning |
-|---|---|---|
-| `validate` | no | Validate catalog schema, source/target coverage, frontmatter, portability, traveling references, boundaries, and compatible state shape. |
-| `--dry-run` | no | Report planned install, update, prune, uninstall, or adapter actions without creating directories, writing files, changing modes, merging settings, migrating state, or removing files. |
-| `--diff` | no | Observational diff surface; implies `--dry-run`. |
-| install/update | yes | Materialize current catalog desired state, adopt exact unrecorded outputs, update unchanged recorded outputs, and preserve/report conflicts. |
-| `--prune` | yes | Remove only unchanged files recorded as Agents-owned that are absent from current desired state. |
-| `--uninstall` | yes | Reconcile every recorded Agents-owned file, including assets removed from the current catalog, then remove state after successful reconciliation. |
+| Command | Writes | Effect |
+| --- | --- | --- |
+| Validate | No | Check catalog, sources, targets, metadata, references, boundaries and state compatibility. |
+| `--dry-run` or `--diff` | No | Show proposed file and adapter changes. Diff implies dry run. No directories, file or mode changes, state migration or settings writes. |
+| Install or update | Yes | Create missing outputs, adopt exact matches and update unchanged recorded files. Preserve conflicts. |
+| `--prune` | Yes | Install current assets **and** retire eligible stale outputs. |
+| `--uninstall` | Yes | Reconcile all recorded outputs including retired ones and managed settings. Delete state only after successful reconciliation. |
 
-Agents exposes the commands through `scripts/install-agents.sh`, `scripts/install-codex.sh`, `scripts/install-claude.sh`, and `scripts/install-devin.sh`, which resolve the repository, resolve an interpreter through `scripts/lib/python.sh`, and `exec` `scripts/install-assets.py <platform>`. The interpreter is probed by execution rather than by `command -v`, because on Windows `python3` may be a Store alias stub that resolves and then exits without running; the probe also enforces the `requires-python` floor and fails closed with a single diagnostic when no candidate works. The engine is stdlib-only and uses `AGENTS_HOME`, `CODEX_HOME`, `CLAUDE_HOME`, or installer-specific `DEVIN_HOME`. Defaults are `~/.agents` (runtime-home), `~/.codex` (runtime-home), `~/.claude` (runtime-home), and the platform XDG/AppData Devin config directory.
+Choose at most one of prune and uninstall. **Both can finish safe actions despite conflicts.** Inspect the resulting files and ledger before retrying.
 
-Pi assets use `scripts/install-pi-assets.sh`, which invokes the same engine with platform `pi`; `PI_CODING_AGENT_DIR` selects its home, default `~/.pi/agent` (runtime-home). The Python entrypoint is `python3 scripts/install-assets.py pi`. This catalog surface owns only the admitted skills, Pi global instruction file and traveling guidance. Optional permission setup remains in `scripts/install-pi.py` with `.agents-pi-setup.json` and disjoint targets. The external `genzorr/pi-accounts` repository owns its account tool and maintenance through its supported package interface; Agents only reconciles unchanged historical account outputs during explicit legacy retirement. Asset install/uninstall never owns auth, pools, sessions, permission-extension settings, service units or the optional setup ledger. The separate repository command `scripts/migrate-pi-assets.py` handles only exact provisional Codex links and the selected Codex skills setting, retaining reversible state; ordinary catalog installation does not detach unmanaged links or edit settings.
+| Platform | POSIX wrapper under `scripts/` | Home variable | Default |
+| --- | --- | --- | --- |
+| `agents` | `install-agents.sh` | `AGENTS_HOME` | `~/.agents` (runtime-home) |
+| `codex` | `install-codex.sh` | `CODEX_HOME` | `~/.codex` (runtime-home) |
+| `claude` | `install-claude.sh` | `CLAUDE_HOME` | `~/.claude` (runtime-home) |
+| `devin` | `install-devin.sh` | `DEVIN_HOME` | Platform XDG/AppData Devin directory |
+| `pi` | `install-pi-assets.sh` | `PI_CODING_AGENT_DIR` | `~/.pi/agent` (runtime-home) |
 
-On a native Windows host the POSIX wrappers are not a supported entry point: the `bash` on PATH is WSL, so it reaches neither the Windows home nor `powershell.exe`. The supported commands there are the four matching `scripts\install-<platform>.ps1` wrappers. They dot-source `scripts\lib\python.ps1`, resolve an interpreter the same way, forward every engine option unchanged, and propagate the engine's exit code.
+Wrappers resolve this checkout and execute the standard-library engine `scripts/install-assets.py <platform>`. `scripts/lib/python.sh` probes interpreters by execution to enforce `requires-python` and reject nonworking aliases. Failure gives one diagnostic.
+
+On native Windows use the four matching PowerShell wrappers. Pi requires POSIX. WSL Bash selects a different home. The wrappers dot-source `scripts\lib\python.ps1`, probe Python, forward options and propagate exit status.
 
 ```powershell
 $env:CLAUDE_HOME = "$PWD\.scratch-home\claude"
@@ -39,15 +46,21 @@ $env:DEVIN_HOME = "$PWD\.scratch-home\devin"
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\install-devin.ps1 --dry-run --diff
 ```
 
+Pi's asset installer owns only cataloged skills, global guidance and documents. `scripts/install-pi.py` manages separate permissions with `.agents-pi-setup.json`. `genzorr/pi-accounts` owns accounts and maintenance. Only explicit legacy retirement reconciles unchanged historical account outputs. Asset operations leave auth, pools, sessions, permission settings, service units and optional setup state alone. Only `scripts/migrate-pi-assets.py` handles exact provisional Codex links and the selected Codex skills setting, with reversible state.
+
 ## 3. Ownership and prune invariant
 
-`prune` removes a target only when all three conditions hold: the target is recorded in `.agents-install-state.json` as Agents-owned, the target is absent from current catalog desired state, and its current SHA-256 digest and mode equal the last-installed record. A modified recorded target is reported and preserved. An unrecorded exact source match may be adopted during install; uninstall never adopts unrecorded files and removes a recorded file only when its current SHA-256 digest and mode equal the recorded signature. An unrecorded differing destination is an unmanaged conflict and is never overwritten.
+Prune removes a file only if all three checks pass.
 
-The state requirement prevents current desired state from becoming historical ownership authority. State entries remain after normal installs when an asset leaves the catalog, so an explicit prune or uninstall can reconcile the historical output. Foreign, Harness-owned, session-harvester-owned, unrecorded, and legacy names remain untouched.
+1. This home's ledger proves Agents ownership with a trusted baseline.
+2. The current catalog no longer selects the target.
+3. Its SHA-256 and mode match the installed signature.
+
+Ordinary install retains stale records. Uninstall also requires recorded ownership and a matching signature but includes current targets. It never adopts a file. Install can adopt an exact unrecorded match. For unrecorded global instructions check the exact exceptions in section 5. Preserve and report other differing unmanaged contents. A legacy filename alone proves nothing.
 
 ## 4. Scratch-home testing and live gate
 
-Every mutation-capable command must be exercised against isolated scratch homes before a live run. Fresh-home tests must prove that `--dry-run` and `--diff` leave the home path absent, then prove install, second-install idempotence, update, prune, and uninstall behavior. Shared-home tests must also prove that Codex and Devin provider installs in either order leave the `agents` state and files byte-for-byte unchanged.
+Exercise every mutating command in isolated homes before live use. Start with absent destinations. Prove that dry run and diff leave them absent. Test installation, repeat with zero changes, update, prune and uninstall. Install Codex and Devin in both orders and verify the shared files and ledger remain byte-identical.
 
 ```bash
 CLAUDE_HOME="$PWD/.scratch-home/claude" bash scripts/install-claude.sh --dry-run --diff
@@ -60,47 +73,46 @@ AGENTS_HOME="$PWD/.scratch-home/agents" bash scripts/install-agents.sh --prune -
 DEVIN_HOME="$PWD/.scratch-home/devin" bash scripts/install-devin.sh --prune --dry-run
 ```
 
-Running install, update, prune, or uninstall against the real `~/.agents` (runtime-home), `~/.codex` (runtime-home), `~/.claude` (runtime-home), Devin config home, or `~/.pi/agent` (runtime-home) requires explicit operator approval every time. Live Pi migration has the same gate. Repository validation and all prescribed verification use scratch homes and must not mutate live global state.
+**Each live install, update, prune, uninstall or Pi migration needs explicit operator approval.** Repository checks use scratch homes exclusively.
 
 ## 5. Platform adapter safety
 
-Codex and Devin write provider-specific global `AGENTS.md` files, and Claude writes global `CLAUDE.md`, only when the destination is absent, empty, exactly matches the source and can be adopted, is recorded as unchanged, or has the exact platform header plus its managed ownership marker; other global instructions are preserved and reported. These are separate runtime-specific installed artifacts, never shared-home files or symlinks. At project scope, `AGENTS.md` is the common baseline; a compatibility `CLAUDE.md` imports `@AGENTS.md`, with a real Claude-only delta below it when needed. An import-only wrapper also preserves the baseline without relying on checkout symlink support. The Devin global layer respects project `AGENTS.md` instructions and preserves the session's selected model and permission mode. Codex permission-profile merging remains in `scripts/install-codex-permissions.py` and is not part of the generic engine.
+Codex and Devin install provider-specific `AGENTS.md` and Claude installs `CLAUDE.md`. Install into an absent path, adopt an exact match or update a file that matches its recorded signature. Only for unrecorded files, an empty file or the exact historical platform header plus managed marker also permits replacement, even after edits to the body. Preserve and report other instructions. Keep real files in separate provider homes. In projects a Claude wrapper imports `@AGENTS.md` and adds only Claude-specific differences. Codex permissions stay with `scripts/install-codex-permissions.py`.
 
-Pi receives a complete `pi/AGENTS.md` counterpart through ordinary ownership reconciliation; no `SYSTEM.md` replacement is used. Its operative home-level guidance is explicitly cataloged. Existing project AGENTS files need no conversion. A provisional link to another runtime remains a conflict until the separate exact-match migration is explicitly selected; the asset engine does not follow that link to overwrite another runtime's source.
+- **Pi** installs cataloged `pi/AGENTS.md` under normal ownership rules. Leave `SYSTEM.md` and project instructions alone. A provisional link remains a conflict until explicit migration. Never write through it.
+- **Devin** respects project instructions and session model and permissions. Merge cataloged `config.json` leaves, recording exact paths and values. Preserve unrelated settings. Conflicting unmanaged values, edited or moved managed values, non-object roots, invalid JSON and comments leave original bytes intact and report conflict. Credentials, authentication, MCP and permissions stay outside this adapter.
+- **Claude** merges only its hooks into `settings.json`. Preserve unrelated settings, commands and existing mode. Use normal creation mode for new files. Record exact commands and script target. Invalid JSON, malformed adapter data, missing prerequisites or changed historical commands report failure. Uninstall removes only exact recorded or safely inferred Agents commands.
 
-The Devin config adapter merges cataloged leaf values into `config.json`, preserves unrelated strict-JSON values, and records exact managed paths and values for retry, prune, and uninstall. A differing unmanaged value, a modified or moved recorded value, a non-object root, invalid JSON, or JSON with comments is an unresolved conflict and is preserved byte-for-byte. The adapter does not manage authentication, credentials, MCP configuration, or permissions.
+A malformed current hook fragment or a command missing the managed notifier blocks merging and preserves installed wiring. Uninstall ignores the current fragment. Prune can retire recorded leaves that no current fragment claims.
 
-Claude never overwrites `settings.json` wholesale. It merges the catalog hook fragment while preserving unrelated hook commands, and records the exact Agents commands and script target needed for later reconciliation. Invalid JSON, malformed adapter data, missing prerequisites, and modified historical Agents commands produce an unresolved conflict with non-success status; they do not authorize destructive cleanup. Uninstall removes only exact recorded or safely inferred Agents commands and preserves unrelated settings and hooks. Existing settings mode is preserved, and new settings use normal file-creation mode.
-
-The current repository fragment gates only the merge/update path. A malformed fragment, or one whose command does not invoke the managed notifier, is an unresolved conflict for install and leaves the live adapter's wiring untouched, because a leaf the loader could not re-validate would make the next run reject its own state. Uninstall never reads the fragment, and prune still retires recorded hook leaves that no current fragment can claim, so a broken fragment cannot strand recorded state in a home.
-
-The settings-hooks adapter is per-host. Its catalog entry declares one `posix-script` notifier, one `windows-script` notifier, and one `settings-hooks` fragment; the loader rejects any other shape and requires the two notifier targets to be `<name>.sh` and `<name>.ps1` twins. Both scripts are materialized in every selected home, so a home stays complete across platforms, and exactly one is wired into `settings.json`: the POSIX script under a POSIX `os.name`, the PowerShell script on native Windows, invoked explicitly through `powershell.exe` with a double-quoted native path. The unwired script is an inert installed asset, never referenced from configuration. Fragment text supports exactly one token, `__CLAUDE_NOTIFY__`, which becomes the host-selected notifier invocation rendered JSON-safely so a home containing a backslash or a double quote cannot corrupt the fragment. Adapter history records the wired `script_target` and derives the command form from that recorded target rather than the current host, so a home installed on one platform stays validatable, prunable, and uninstallable from the other. The twin of the recorded target is derived from its name, never read from state, so an installed state file cannot nominate an extra file as adapter-owned.
+The hook catalog requires one `posix-script` and one `windows-script` with matching `<name>.sh` and `<name>.ps1` targets, plus one `settings-hooks` fragment. Install both scripts. Wire exactly one using the sole token `__CLAUDE_NOTIFY__` with JSON-safe escaping. POSIX uses the shell script. Native Windows calls `powershell.exe` with the double-quoted native path. For cross-platform recovery derive the command from the recorded `script_target`, independent of today's host. Derive the twin from its name so state cannot claim extra files.
 
 ## 6. Desired catalog and source layers
 
-Each catalog entry declares `id`, `kind`, `platforms`, `owner`, `source`, `install_target`, and optional `handling`, `tags`, and `$comment`. Supported platforms are `agents`, `codex`, `claude`, `devin`, and `pi`. Any other key is rejected rather than ignored, so prose belongs in `$comment` and a new field must earn loader support. A source may be a file or complete directory; directory sources include every nested file, support asset, template, script, metadata file, and source mode. Ordered source-layer objects take `path`, `target`, and `role`, and may give each layer an explicit non-colliding target or an adapter-only role such as Claude settings hooks or the Devin config fragment.
+Each entry requires `id`, `kind`, `platforms`, `owner`, `source` and `install_target`. Only `handling`, `tags` and `$comment` are optional. Use the five platforms above. A file or directory source includes nested files, support assets, metadata and modes. Ordered layers use `path`, `target` and `role` for distinct destinations or adapter inputs.
 
-Install targets are relative to the selected platform home and never repeat the home prefix. The loader rejects path traversal, absolute paths, missing or escaping sources, symlinked source trees, duplicate ids, duplicate targets, source-layer collisions, invalid platform declarations, incomplete physical coverage, and reserved cross-repository ids.
+Use home-relative targets without a home prefix. Reject unknown keys, invalid platforms, traversal, absolute targets, missing or escaping sources, symlinked trees, duplicate or reserved IDs, colliding targets or layers and incomplete physical coverage.
 
-Document ownership follows the consumer that resolves the path. A skill-relative `docs/<name>.md` reference is an explicit source layer of that skill at `skills/<skill-id>/docs/<name>.md`, and its operative `docs/*.md` closure travels under the same skill root; a home-root copy does not satisfy that reference. A non-skill home-root consumer uses `kind: traveling_document` with an explicit platform target, as Claude's always-on model rule does for the model-and-effort document. Do not keep an additional home-root copy without a real home-root consumer. Runtime text scanning never decides what is installed. The transition reader accepts the old `.agents-doc-manifest` once, records its paths in historical state with a trusted-baseline marker, and removes the legacy file only after successful migration; an untrusted legacy baseline cannot authorize destructive removal.
+Ship documents where readers resolve them. A skill's `docs/<name>.md` and its operative dependencies travel as explicit layers under `skills/<skill-id>/docs/`. A home-root reader such as Claude's model rule needs `kind: traveling_document` and its own explicit platform target. Add a home copy only for a real home reader. Runtime text scanning cannot select assets.
 
 ## 7. Historical install state
 
-Each selected home may contain `.agents-install-state.json` with `schema_version`, `owner`, `platform`, a path-keyed `files` object, and historical `adapters`. Each file record contains catalog asset id and kind, last-installed SHA-256, mode, explicit owner, and whether its baseline is trusted; adapter records contain exact structural hook leaves or Devin config path/value identities needed for safe retry and uninstall. State is historical ownership evidence, not a second desired-state catalog, and malformed or foreign records are rejected before mutation. A state file is valid only for its own selected home platform, so a provider cannot adopt or prune the shared `agents` ledger.
+Validate `schema_version`, `owner`, `platform`, path-keyed `files` and historical `adapters` before mutation. Reject malformed or foreign state and platform mismatches. Each file records asset ID, kind, SHA-256, mode, owner and baseline trust. Adapters retain structural hook leaves or Devin paths and values.
 
-One identity migration is supported, because moving a notifier between catalog entries would otherwise leave a valid record that the identity check rejects before install, prune, or uninstall can reconcile it. A record adopts the current catalog identity only when the target is a settings-hooks adapter notifier, the record is intact Agents hook state with a trusted baseline and a non-foreign id, and its recorded signature equals the installed file or the current source byte for byte. Any other identity mismatch, an unprovable baseline, and a foreign id keep failing closed.
+- Import `.agents-doc-manifest` once and record baseline trust. Remove the old manifest only after successful migration. Untrusted baselines cannot authorize deletion.
+- Only a `settings-hooks` notifier can change catalog identity. Require intact Agents hook state, a trusted baseline, a non-foreign ID and a signature matching either installed bytes or current source. Reject all other mismatches.
 
-Normal install creates missing desired targets, adopts exact existing targets, updates destinations that still match the recorded digest and mode, and preserves/report modified or unmanaged conflicts. State is written atomically only after a mutating reconciliation; unresolved conflicts retain the state needed for retry. Prune removes unchanged stale entries and empty directories only after owned files are removed. Uninstall removes unchanged recorded outputs and adapter fragments, preserves modified outputs, and deletes state only when reconciliation has no unresolved conflict.
+Write state atomically on mutation. Retain unresolved entries for retry. Clean empty directories only after removing owned files.
 
 ## 8. Validation behavior
 
-`scripts/validate_catalog.py` and the installer load the same stdlib catalog module. Validation covers catalog schema and identity, bidirectional source coverage, complete directory expansion, frontmatter name/description identity, safe relative targets, source-layer collisions, explicit traveling references across skills/commands/subagents/rules/global instructions, boundary ownership, and install-state schema compatibility. `scripts/validate_skills.py` retains skill portability checks and invokes the catalog-backed text/reference validation. Platform-specific assets may differ; files under shared source layers must be byte-identical across their consumers.
+`scripts/validate_catalog.py` and the engine use `scripts/agent_catalog.py`. Check schema, identities, bidirectional coverage, complete expansion, frontmatter names and descriptions, safe paths, collisions, ownership and state compatibility. Validate traveling references in skills, commands, subagents, rules and global instructions. `scripts/validate_skills.py` checks portability and catalog-backed text references. Shared layers must be byte-identical across consumers. Provider variants can differ.
 
 ## 9. Idempotency, conflict handling, and rollback
 
-Install is copy-based and idempotent: unchanged source and mode produce no file action; source or mode changes update only unchanged recorded outputs. Conflicts produce a non-success disposition and fail-closed install behavior. Safe prune/uninstall actions may complete while modified stale paths remain recorded and reported for retry.
+Identical sources and modes yield zero file actions. On destination conflict ordinary install stops before applying planned changes, though it may save recovered migration state. Prune and uninstall can finish safe actions while reporting conflicts. Inspect the ledger and affected paths even on exit 2.
 
-Rollback is to check out a known-good source commit and re-run the installer against the selected scratch or approved live home. A prior home backup may restore install outputs independently. There is no broad force flag: explicit operator action outside the installer is required for a destination that cannot be proven Agents-owned.
+Preview a known-good revision in scratch. With approval rerun against the selected live home or restore a prior backup. No force flag can replace an unproven destination. Resolve it separately with the operator.
 
 ## 10. Per-repository applicability
 
