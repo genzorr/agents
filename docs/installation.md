@@ -1,60 +1,42 @@
 # Install and update Agents assets
 
-Use this page for normal shared/provider installation. Run commands from the selected Agents source checkout. Source edits do not update runtime copies. Use the action's existing authority for live changes and use scratch homes for verification. The [installer contract](skill-installer-contract.md) owns reconciliation, state, adapters and recovery details.
+Run from the selected source checkout with Python 3.9 or newer. The installer uses only the standard library. If you only need the [project guide](project-foundations.md), read it directly.
 
 ## Preview the selected provider
 
-Requires Python 3.9 or newer. The installer uses the Python standard library; no Python packages are required.
+Review the [catalog](../catalog.json) and the instructions for the home you intend to change. Some skills require tools or services listed in their `SKILL.md`.
 
-Review the [Codex instructions](../codex/AGENTS.md), [Claude instructions](../claude/CLAUDE.md), [Devin instructions](../devin/AGENTS.md), [Devin defaults](../devin/config.json), [Pi instructions](../pi/AGENTS.md), and [asset catalog](../catalog.json) before installing. These are opinionated workflows and global defaults. Some skills require separately installed tools or services; see each skill's `SKILL.md` for its requirements.
+| Home | Installer in `scripts/` | Override | Default |
+| --- | --- | --- | --- |
+| [Shared skills](../shared/skills/) | `install-agents.sh` | `AGENTS_HOME` | `~/.agents` |
+| [Codex](../codex/AGENTS.md) | `install-codex.sh` | `CODEX_HOME` | `~/.codex` |
+| [Claude](../claude/CLAUDE.md) | `install-claude.sh` | `CLAUDE_HOME` | `~/.claude` |
+| [Devin](../devin/AGENTS.md) | `install-devin.sh` | `DEVIN_HOME` | `${XDG_CONFIG_HOME:-~/.config}/devin` or `%APPDATA%\devin` |
+| [Pi](../pi/AGENTS.md) | `install-pi-assets.sh` | `PI_CODING_AGENT_DIR` | `~/.pi/agent` |
 
-Portable skills have one managed runtime location at `~/.agents/skills`, which Codex, Devin and Pi discover natively. Claude receives managed copies under `~/.claude/skills`; its current documented discovery paths do not include the global shared directory. Provider-specific skills remain complete, unique assets under their provider home and are never overlaid on a same-name shared skill. Skills that require another runtime skill remain provider assets until their complete dependency chain is proven portable; for example, `babysit-pr` remains a Codex/Claude asset with its own review requirements.
+Codex, Devin and Pi discover shared skills from `~/.agents/skills`. Select the shared installer separately if you want those skills. Provider installers never alter the shared home. Claude installs its own managed copies. Each provider skill must stand alone, including its dependencies and permissions.
 
-From a local checkout, preview the changes first:
-
-```bash
-bash scripts/install-codex.sh --dry-run --diff
-bash scripts/install-claude.sh --dry-run --diff
-bash scripts/install-agents.sh --dry-run --diff
-bash scripts/install-devin.sh --dry-run --diff
-bash scripts/install-pi-assets.sh --dry-run --diff
-```
-
-Then run the installer for the platform you use:
+Try one provider in a fresh disposable directory. This example installs Codex assets there, then checks that the repeat preview reports zero actions.
 
 ```bash
-bash scripts/install-agents.sh
-bash scripts/install-codex.sh
-bash scripts/install-devin.sh
-bash scripts/install-pi-assets.sh
-# Claude does not consume ~/.agents/skills, so its provider installer includes managed skill copies:
-bash scripts/install-claude.sh
+trial=$(mktemp -d) || exit 1
+CODEX_HOME="$trial/codex" bash scripts/install-codex.sh
+CODEX_HOME="$trial/codex" bash scripts/install-codex.sh --dry-run --diff
 ```
 
-The default destinations are `~/.agents`, `~/.codex`, `~/.claude`, `${XDG_CONFIG_HOME:-~/.config}/devin` (or `%APPDATA%\devin` on Windows), and `~/.pi/agent`. Set `AGENTS_HOME`, `CODEX_HOME`, `CLAUDE_HOME`, installer-specific `DEVIN_HOME`, or `PI_CODING_AGENT_DIR` to use another directory. The shared installer is deliberately independent: provider install, prune, and uninstall commands never mutate `~/.agents`, so provider homes can be installed or removed in either order without competing for shared state. For an isolated trial:
+For actual setup select the intended home and run its installer with `--dry-run --diff`. For example, `bash scripts/install-codex.sh --dry-run --diff` uses the selected Codex home. Review the paths and changes. Resolve [conflicts](#recover-a-conflict) first. With permission to install, repeat **only that command** without the preview flags. Repeat the preview to verify. Source edits alone leave installed copies unchanged.
 
-```bash
-CODEX_HOME="$PWD/.scratch-home/codex" bash scripts/install-codex.sh
-CLAUDE_HOME="$PWD/.scratch-home/claude" bash scripts/install-claude.sh
-AGENTS_HOME="$PWD/.scratch-home/agents" bash scripts/install-agents.sh
-DEVIN_HOME="$PWD/.scratch-home/devin" bash scripts/install-devin.sh
-PI_CODING_AGENT_DIR="$PWD/.scratch-home/pi" bash scripts/install-pi-assets.sh
-```
-
-Pi asset setup uses the POSIX entrypoint; native Windows Pi setup is unsupported. For the other providers on native Windows, use the PowerShell entry points:
+On Windows use the matching `.ps1` script and `$env:CODEX_HOME` or the corresponding override above. Pi assets require the POSIX entrypoint.
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\install-codex.ps1 --dry-run --diff
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\install-codex.ps1
-# For Claude, use scripts\install-claude.ps1 instead.
-# The shared and Devin twins are scripts\install-agents.ps1 and scripts\install-devin.ps1.
 ```
 
-Set `$env:AGENTS_HOME`, `$env:CODEX_HOME`, `$env:CLAUDE_HOME`, or `$env:DEVIN_HOME` to override the corresponding Windows destination.
+### Provider differences
 
-When migrating an existing Codex installation, install and verify the shared surface first. The Codex installer still supplies `babysit-pr`. If it is missing from the Codex home, restore it with the Codex installer before pruning the old shared copy.
-
-Preview `install-codex.sh --prune` before applying it. Prune removes unchanged owned files from retired skills, including the former `thermo-nuclear-code-quality-review` invocation. Request the named thermo-nuclear lens in Review Change. Before pruning a customized retired invocation, follow [Keep a customized retired skill](#keep-a-customized-retired-skill) to preserve the complete bundle and its references.
+- **Codex migration.** Install and verify shared assets first. Codex still supplies `babysit-pr`. Restore it with the Codex installer before pruning any former shared copy. The former `thermo-nuclear-code-quality-review` procedure is a named lens in Review Change.
+- **Devin.** The installer merges [defaults](../devin/config.json) into strict JSON. Project rules stay enabled and foreign-tool imports stay disabled. It leaves unrelated model and permission choices alone. Conflicting values, edited managed settings, invalid JSON and JSON with comments stop reconciliation. Credentials are outside installer ownership.
+- **Claude and Pi.** See [Claude auto-mode](claude-auto-mode.md) and [Pi setup](pi-setup.md) for separate configuration. The optional [Codex permission installer](codex-thread-bridge.md) is also separate.
 
 ## Update, prune or remove
 

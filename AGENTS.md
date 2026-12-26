@@ -1,25 +1,23 @@
 # Agents
 
-Edit catalog sources here, never installed copies. For global Codex instructions change `codex/AGENTS.md` and test [scratch installation and recovery](docs/development.md#diagnosis-and-recovery). See the [provider map](README.md#choose-a-starting-point) and [catalog](catalog.json).
+Edit [catalog sources](catalog.json) here. Installed copies are generated. For Codex defaults edit [codex/AGENTS.md](codex/AGENTS.md), then verify the [installed routes](docs/development.md#check-guidance-and-distribution) and [conflict recovery](docs/development.md#diagnosis-and-recovery) in scratch homes.
 
 ## Purpose of the project guide
 
-The [portable guide](docs/project-foundations.md) helps authors structure, write and maintain global and project instructions, skills, specs, architecture and commands together. Test changes with [Shelf Report](docs/examples/shelf-report/README.md). The next contributor should need only that project's entry and affected docs.
+The [portable guide](docs/project-foundations.md) teaches authors how instructions, optional skills, specs, architecture and commands fit together. A [Shelf Report](docs/examples/shelf-report/README.md) contributor should be able to make a change using just that project's entry and affected docs.
 
 ## Boundary
 
-Use the existing checkout unless the operator requests a worktree. Local records live in ignored `docs/harness/` when present. Public contributions need no private records. For substantial outputs see [retention](docs/development.md#local-outputs-and-retention).
-
-The [installer](docs/skill-installer-contract.md) manages only physical cataloged sources and this repository's recorded assets. Never prune foreign files or overlay same-name provider skills on shared skills. Preserve provider-specific tools, permissions and supporting files. [Claude auto-mode](docs/claude-auto-mode.md) stays manual. The regular Claude project wrapper imports `@AGENTS.md` before Claude additions.
+The [installer](docs/skill-installer-contract.md) manages physical catalog sources and this repository's recorded assets only. Preserve foreign files and provider differences in tools, permissions and support files. Never overlay provider skills on shared skills. [Claude auto-mode](docs/claude-auto-mode.md) stays manual. The Claude wrapper imports `@AGENTS.md` before local additions.
 
 ## Stop / Ask gates
 
-Ask the operator before live mutation of `~/.agents`, `~/.codex`, `~/.claude`, `~/.config/devin`, `~/.pi/agent` or Pi accounts and permissions, including installation, migration and pruning. Also require approval for GitHub changes, remote pushes, branch deletion, reading app-private settings/auth/cache files, raw session logs or private transcripts, moving Harness-coupled `harness-*` sources across repos or changing installer ownership.
+Ask the operator before live mutation of provider or shared homes, Pi accounts or permissions, including installation, migration and pruning. Require specific approval for GitHub changes, pushes, branch deletion, reading app-private settings, auth, caches, raw session logs or private transcripts, moving Harness-coupled `harness-*` sources across repositories or changing installer ownership.
 
 ## Commands
 
-Use [development checks](docs/development.md#checks) and [installer previews](docs/installation.md#preview-the-selected-provider). Check sibling ownership with `python3 scripts/check_cross_repo_consistency.py` and local tracking with `harness check` when available.
+Use [development checks](docs/development.md#checks) and [provider previews](docs/installation.md#preview-the-selected-provider). Local maintainers check sibling ownership with `python3 scripts/check_cross_repo_consistency.py` and ignored `docs/harness/` with `harness check` when present. Public work needs no private records.
 
 ## Branching and publishing
 
-Default to `main`. Use short feature branches for non-trivial changes.
+Use this checkout unless the operator requests a worktree. Default to `main` and use short feature branches for substantial changes.
