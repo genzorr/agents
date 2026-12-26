@@ -47,7 +47,7 @@ For a code or change review, if there is no discoverable diff, PR, branch compar
    - otherwise current branch compared to merge base with the default upstream/base branch.
    Record the original base and current revision, or identify the working-tree snapshot including untracked files; for a documentation audit, record the topic and document scope. Retain this scope for repeat reviews. Bind findings to the examined version and disclose changes made after that version.
 2. Read project instructions and the smallest set of files needed to understand the change.
-3. Inspect the diff first, then read full surrounding files for changed behavior.
+3. Start with the reported behavior and diff. Trace affected callers, implementation and tests. Widen to surrounding files and other consumers when risk, uncertainty or contrary evidence warrants it. Cover the full requested scope.
 4. Identify intended behavior and risk areas from the user's argument. If the user names focus areas, prioritize them without ignoring obvious high-severity issues elsewhere.
 5. Run cheap, relevant read-only checks when practical, such as existing tests/lint for touched areas. Do not run destructive, slow, or environment-mutating commands unless the user asked.
 6. When the diff changes integration topology, a shared substrate, cross-component coordination/control, or recovery behavior, read `docs/whole-system-review.md` using the supporting-document lookup above and apply its optional lens. Skip it for contained local changes.

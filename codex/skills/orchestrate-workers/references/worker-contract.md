@@ -36,7 +36,7 @@ The standard feature launch request authorizes as many bounded helpers as useful
 
 Send a compact question, decisive facts/references, constraints and credible alternatives. Advice grants no approval, external authority or acceptance and cannot replace a user-owned product/scope decision. An advisor that shaped the result cannot be its independent reviewer.
 
-For consequential friction or meaningful existing checkpoints, use [Prepare Change's focused approach review](../../prepare-change/SKILL.md#reassess-the-approach) to distinguish repair from a change of approach under the actual mandate. The executing owner initiates authorized advice/review and bounded improvements; carry consequential changes and their authority/basis into the existing record, final handoff and applicable independent review. Manual assistance retains its actual scope; a feature owner retains its origin's acceptance boundary. No extra agent, phase gate or approval follows from reassessment alone.
+When the approach is in doubt, identify the intended outcome, possible failure and decisive check. Repair within the mandate. Carry material changes, evidence and authority into the existing record, handoff and applicable review. The origin retains feature acceptance. Reassessment alone creates no new approval step.
 
 ## Assignment and continuity
 
@@ -60,7 +60,7 @@ Use the task/spec and carried prior agreements to settle questions before escala
 
 A feature launch normally requires independent review of the final delivered target before reporting readiness for validation, unless the user explicitly waives review. Apply the reviewer protocol to the complete intervening delta and affected surfaces. Batch corrections at a coherent target, not after every edit. Carry the actual task-scoped user request. If absent/unavailable, preserve the required review as pending and prepare a concrete target while unaffected execution continues. Manual use follows its actual checkpoint mandate without inheriting unrequested final-state review.
 
-For temporary caller breakage or stalled repairs, follow [Prepare Change](../../prepare-change/SKILL.md#plan-the-work-and-check-the-risks). Alert the origin after two consecutive failed repair and verification cycles on one problem, or sooner on drift, threatened limits or stalled progress.
+Allow temporary breakage only for an isolated, disarmed caller with an explicit restoration check before use. Protect live callers, data, ordering and recovery. Alert the origin after two consecutive failed repair and verification cycles on one problem, or sooner on drift, threatened limits or stalled progress. Reassess the failed assumption before retrying.
 
 Request review for a coherent required checkpoint or a named consequential uncertainty. First check the candidate and relevant failure and recovery paths within authority. Report any missing checks. Resolve reviewer controls and load [references/independent-reviewer-protocol.md](independent-reviewer-protocol.md) only when review is active. It owns target coverage, reviewer selection and correction rounds. An independent reviewer must have had no part in shaping the candidate. The owner forwards the attributable target, verdict and evidence through its own callback route.
 

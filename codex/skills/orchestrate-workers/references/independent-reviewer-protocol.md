@@ -18,7 +18,7 @@ For focused verification of related fixes on unchanged scope prefer the original
 
 ## Finding quality and correction rounds
 
-Use [Review Change’s finding dispositions](../../review-change/SKILL.md#finding-dispositions) for evidence-backed failure scenarios, introduced/pre-existing scope and fixed, dismissed, authorized-deferred or unresolved findings. Read that section when reporting or resolving findings; it owns the substantive finding rules. Required blocking closure still needs the independent confirmation below, including a disputed dismissal; the actual acceptor resolves disputes and any amendment/waiver within their authority.
+For each finding connect the requirement or credible hazard to a caller consequence and evidence. Distinguish introduced defects from pre-existing ones. Record fixed, dismissed, authorized-deferred or unresolved with reasons. The acceptor settles disputes and waivers within authority. Blocking findings still need independent confirmation of closure, including a disputed dismissal.
 
 Check failure and recovery before submission or disclose gaps. After two consecutive failed repair and verification cycles on the same underlying problem, reassess before another attempt. Act sooner on drift, threatened limits or rotating findings without progress. Tell the lead which assumption failed, what to change and which check could distinguish the explanations. Change course within authority. The lead resolves conflicts and decisions outside the assignment before dependent work resumes. Continue independent work. Record the decision and why the next check matters with the existing evidence. No automatic waiver, review cap or approval step follows.
 

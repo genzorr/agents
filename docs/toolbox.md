@@ -8,19 +8,19 @@ The [project guide](project-foundations.md) works without installed skills. Use 
 
 ## Define work and approach
 
-- Use [Prepare Change](../codex/skills/prepare-change/SKILL.md) in Codex or Claude when the intended behavior, approach or evidence is unsettled. For a disposable probe, state one question and test it in isolation. Pi can do that directly under the same authorization.
-- Use [Architecture Review](../codex/skills/architecture-review/SKILL.md) where installed when considering seams or competing designs. Start from the actual behavior and constraints.
-- Use [Design Experiment](../shared/skills/design-experiment/SKILL.md) to freeze a baseline, question, and gates before a decision-bearing experiment. Use the [Protocol digest recipe](experiment-protocol-readout-contract.md#compute-the-protocol-digest) when freezing it.
+- For unsettled work, identify the intended outcome, likely failure and deciding evidence. Use [Prepare Change](../codex/skills/prepare-change/SKILL.md) for a deeper assessment where available. Keep disposable probes isolated and within scope.
+- Request [Architecture Review](../codex/skills/architecture-review/SKILL.md) explicitly in Codex for a critique of boundaries or competing designs.
+- Freeze the project’s question, baseline and gates before a decision-bearing experiment. See the [portable protocol](experiment-protocol-readout-contract.md#compute-the-protocol-digest) or use [Design Experiment](../shared/skills/design-experiment/SKILL.md) if selected.
 
 ## Execute and investigate
 
-- Start with the project's supported commands. Use [Diagnose](../codex/skills/diagnose/SKILL.md) or its [Claude counterpart](../claude/skills/diagnose/SKILL.md) when a failure needs investigation. Ask for the systemic lens when recurrence, feedback or interacting components are the question.
+- Start with [the failing command and a deciding check](project-work.md#diagnose-rather-than-repeat-blindly). Optional methods include [Diagnose](../codex/skills/diagnose/SKILL.md) or its [Claude counterpart](../claude/skills/diagnose/SKILL.md) when a failure needs investigation. Ask for the systemic lens when recurrence, feedback or interacting components are the question.
 - Use [Check a Docker image rebuild](docker-rebuilds.md) or [Improve diagnostic logging](logging-diagnostics/README.md) for work on those mechanisms. Use [versioned dependency pointers](project-documents.md#leave-versioned-dependency-pointers) for APIs such as GTSAM.
 
 ## Assess the result
 
-- Start with the project's checks. Use [Review Change](../codex/skills/review-change/SKILL.md) or its [Claude counterpart](../claude/skills/review-change/SKILL.md) for a delivered change. Request the named thermo-nuclear lens if structural maintainability is the subject. For adding a test first or auditing test coverage, see [Change tests without losing detection](test-suite/README.md).
-- Use [Review Experiment](../shared/skills/review-experiment/SKILL.md) after the run. Compare actual evidence with the frozen Protocol and baseline, then record the conclusion separately from adoption at the [project's scientific record owner](experiment-protocol-readout-contract.md#1-choose-the-scientific-record-owner).
+- [Review](project-work.md#review-and-finish) the requested scope through affected callers and tests. [Review Change](../codex/skills/review-change/SKILL.md) and its [Claude counterpart](../claude/skills/review-change/SKILL.md) offer additional review modes. For a suite audit see [Change tests without losing detection](test-suite/README.md).
+- Compare what actually ran with the frozen plan and baseline. Record the evidence, limits and result separately from adoption at the [scientific owner](experiment-protocol-readout-contract.md#1-choose-the-scientific-record-owner). [Review Experiment](../shared/skills/review-experiment/SKILL.md) can guide this review.
 
 ## Coordinate sustained work
 
@@ -30,7 +30,7 @@ In BB use its own `bb-orchestrate` for authorized assignments. The Codex skills 
 
 ## Assess sources and improve guidance
 
-- [Ask Pro](../shared/skills/ask-pro/SKILL.md) prepares an external consultation. [Answer Pro](../shared/skills/answer-pro/SKILL.md) checks its return. For other supplied sources or completed reports, start with [Distill Source](../codex/skills/distill-source/SKILL.md#choose-the-intake) where installed and choose the route by input.
+- [Ask Pro](../shared/skills/ask-pro/SKILL.md) handles consultation requests and replies. [Answer Pro](../shared/skills/answer-pro/SKILL.md) remains available for a standalone assessment. For other reports compare the claims with the original question, current evidence and agreed scope. [Distill Source](../codex/skills/distill-source/SKILL.md#choose-the-intake) offers a longer method.
 - [Improve a specific instruction](project-maintenance.md#improve-a-specific-instruction) when a reader missed an action or decision. Use [Skill Lifecycle](../shared/skills/skill-lifecycle/SKILL.md) where installed for a requested overlap, retirement or inventory assessment.
 
 ## Deliver, continue and retain

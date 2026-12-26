@@ -75,7 +75,7 @@ class BoundedCognitionContractsTest(unittest.TestCase):
         self.assertIn("without edits unless authorized", codex)
         self.assertIn("explicit user authorization for that action and scope", codex)
         self.assertIn("confirmation only if authorization is missing", codex)
-        self.assertIn("gardening pass propose newly discovered repairs", codex)
+        self.assertRegex(codex.lower(), r"propose .*gardening .*separately")
         self.assertIn("Documented operator grants count within scope", codex)
         self.assertIn("Current restrictions and runtime limits win", codex)
         claude = self.read("claude/rules/think-before-coding.md")
@@ -192,15 +192,12 @@ class BoundedCognitionContractsTest(unittest.TestCase):
         think = self.read("claude/rules/think-before-coding.md")
 
         self.assertNotIn("surface-unknowns", codex)
-        self.assertIn("Ask about ambiguity only when plausible alternatives change a consequential user decision", codex)
-        self.assertIn("one interpretation dominates", codex)
-        self.assertIn("resolution costs more than it can change", codex)
+        self.assertRegex(codex, r"Ask when ambiguity changes a consequential user decision\. Otherwise .*reversible assumption")
         self.assertIn("state a reversible assumption and proceed", codex)
         self.assertIn("deviations and verification gaps", codex)
         conflicts = next(line for line in codex.splitlines() if "conflict" in line.lower())
-        for distinction in ("observations", "inferences", "user decisions"):
+        for distinction in ("observations", "inferences", "proposals", "user decisions"):
             self.assertIn(distinction, conflicts.lower())
-        self.assertIn("separate proposals from decisions", codex)
         self.assertIn("originals and adverse evidence", codex)
         self.assertNotIn("surface-unknowns", think)
         self.assertIn("multiple plausible", think)

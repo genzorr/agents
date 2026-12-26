@@ -164,7 +164,14 @@ class AgentsConsolidationTest(unittest.TestCase):
                 self.assertTrue((root / "codex/skills/babysit-pr/SKILL.md").is_file())
                 self.assertFalse((root / "codex/skills/thermo-nuclear-code-quality-review").exists())
                 self.assertFalse((root / "devin/skills/babysit-pr").exists())
-                self.assertTrue((root / "codex/skills/ask-pro/SKILL.md").is_file())
+                skills = root / "codex/skills"
+                pro = skills / "ask-pro"
+                self.assertIn("](references/prepare.md)", (pro / "SKILL.md").read_text())
+                self.assertEqual((pro / "references/prepare.md").read_bytes(),
+                                 (REPO_ROOT / "shared/skills/ask-pro/references/prepare.md").read_bytes())
+                for name in ("architecture-review", "orchestrate-feature", "orchestrate-workers"):
+                    policy = (skills / name / "agents/openai.yaml").read_text()
+                    self.assertIn("allow_implicit_invocation: false", policy, name)
 
                 for platform in (*order, "claude"):
                     for operation in ("--prune", "--uninstall"):

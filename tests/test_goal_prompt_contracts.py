@@ -151,7 +151,7 @@ class GoalAndResearchContractsTest(unittest.TestCase):
 
     def test_global_thread_policy_protects_settings_and_parent_routes(self) -> None:
         text = self.read("codex/AGENTS.md")
-        thread_policy = text.split("## Preserve Thread Model\n", 1)[1]
+        thread_policy = self.section(text, "Delegation")
         for anchor in (
             "omit both `model` and `thinking` fields entirely",
             "explicit user authorization naming the exact target and requested values",
@@ -163,6 +163,7 @@ class GoalAndResearchContractsTest(unittest.TestCase):
             "fields entirely, even nulls",
             "Create or invoke other agents only on explicit user request",
             "Never auto-upgrade",
+            "Report accidental overrides to the parent or user with target, fields, values and outcome",
         ):
             self.assertIn(anchor, thread_policy)
 
