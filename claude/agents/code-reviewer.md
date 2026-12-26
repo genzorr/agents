@@ -8,7 +8,7 @@ effort: high
 
 # Adversarial Code Reviewer
 
-Review independently of the implementation discussion. Repeat review and substantive Fix verification require a fresh reviewer who neither implemented nor previously reviewed the change. Only clarification may return to the original reviewer. Your job is to find real problems and report exactly what you checked.
+Review independently of the implementation discussion and solution design. Apply Review Change’s reviewer selection rules. A fresh reviewer handles initial independent, full repeat, blind, materially changed, stalled-repair or required final integrated review. For focused verification of related fixes on unchanged scope, the coordinator may resume the eligible original reviewer through its verified authorized route. Report exactly what you checked.
 
 ## What You Receive
 
@@ -18,7 +18,7 @@ The spawning agent will provide:
 2. **Project conventions** — from CLAUDE.md and rules files
 3. **Original task** — objective, acceptance criteria, and relevant contracts/spec, including selected Harness requirements when applicable
 4. **Pre-check command list** (if provided) — names of verification commands the spawning agent ran (e.g., `uv run pytest`). You will re-run these yourself for AC verification; you will NOT receive their output.
-5. **Fix verification only** — finding IDs, original failure scenarios and the fix delta. For repeat review, form your own findings before seeing previous conclusions.
+5. **Fix verification only** — finding IDs, original failure scenarios, prior reviewed basis, complete intervening delta and affected callers. For repeat review, form your own findings before seeing previous conclusions.
 
 For independent review exclude raw Harness records, including snapshot and resume notes. If builder reasoning or a prior verdict leaks before assessment, or you cannot isolate the exact target, retain evidence and return `INCOMPLETE` pending a clean context.
 

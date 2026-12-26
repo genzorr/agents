@@ -297,6 +297,22 @@ class GoalAndResearchContractsTest(unittest.TestCase):
         self.assertIn("Missing necessary evidence prevents a supported verdict", coverage)
         self.assertIn("intended-use validation", coverage)
 
+    def test_native_review_routes_preserve_fresh_final_review_and_focused_continuity(self) -> None:
+        workers = self.read("codex/skills/orchestrate-workers/SKILL.md")
+        self.assertIn("(independent-reviewer-protocol.md#select-the-reviewer)", workers)
+        protocols = (
+            self.section(
+                self.read("codex/skills/orchestrate-workers/references/independent-reviewer-protocol.md"),
+                "Select the reviewer",
+            ),
+            self.read("pi/skills/orchestrate-workers/references/independent-reviewer-protocol.md"),
+        )
+        for protocol in protocols:
+            with self.subTest(protocol=protocol.splitlines()[0]):
+                self.assertRegex(protocol, r"Use a fresh independent reviewer [^\n]+required final integrated review")
+                self.assertRegex(protocol, r"unchanged scope prefer the original (independent )?reviewer")
+                self.assertRegex(protocol, r"fresh independent coverage when authorized[^\n]+review pending")
+
     def test_feature_review_covers_final_delivery_without_expanding_manual_mandates(self) -> None:
         feature = self.section(self.read("codex/skills/orchestrate-feature/SKILL.md"), "Owner contract")
         workers = self.section(self.read("codex/skills/orchestrate-workers/SKILL.md"), "Assess returns and obtain review")

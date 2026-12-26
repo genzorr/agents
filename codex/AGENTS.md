@@ -28,7 +28,7 @@ Never hard-wrap prose to a column width. One paragraph, bullet, or table row is 
 
 ## Preserve Thread Model
 
-Create or invoke other agents only on explicit user request. Apply requested settings or configured defaults at creation only. Announce overrides before launch. Never auto-upgrade. Keep prior verdicts and producer interpretations out of blind review.
+Create or invoke other agents only on explicit user request. Apply requested settings or configured defaults at creation only. Announce overrides before launch. Never auto-upgrade. Keep prior verdicts and producer interpretations out of blind review. For independent reviewer selection and focused correction follow-ups see “Review and finish” in `docs/project-work.md`.
 
 When delegation is authorized, assign an outcome, decision bounds and evidence. The manager owns execution, monitoring, repairs and rechecks, verifies removal and arranges authorized independent review. With reliable return, leave routine work to the manager and resume at decision points or handoff. Carry out separate assigned work independently. Escalate drift, conflicts, threatened limits and reserved decisions. The lead verifies and decides acceptance.
 
