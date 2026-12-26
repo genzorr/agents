@@ -5,58 +5,37 @@ description: Find architecture, module-boundary, interface, and refactor opportu
 
 # Architecture Review
 
-Surface architectural friction and deepening opportunities; do not implement by default.
-
-## Vocabulary
-
-Use these terms consistently in findings.
-
-- **Module**: anything with an interface and an implementation: function, class, package, CLI command, UI view, or feature slice.
-- **Interface**: everything callers must know to use the module correctly: types, invariants, ordering, errors, config, side effects, and performance expectations.
-- **Implementation**: the hidden work behind the interface.
-- **Depth**: leverage at the interface. A deep module hides substantial behavior behind a small, stable interface.
-- **Seam**: a place behavior can be changed or tested without editing every caller.
-- **Adapter**: one concrete implementation behind a seam.
-- **Leverage**: what callers get from depth: more capability per fact they must learn.
-- **Locality**: what maintainers get from depth: change, bugs, knowledge, and verification concentrated in one place.
-
-## Principles
-
-- **Deletion test**: imagine deleting the module. If complexity vanishes, it was likely pass-through. If complexity reappears across callers, it was earning its keep.
-- **The interface is the test surface**: tests should cross the same seam callers use. Testing past the interface signals the module may be the wrong shape.
-- **One adapter is a hypothetical seam; two adapters make a real seam**: do not introduce ports/adapters unless something actually varies.
-- **Deepening beats shuffling**: prefer changes that put behavior behind a stronger interface over splitting files by layer or vocabulary alone.
+Assess design. Edit code only on an explicit implementation request.
 
 ## Workflow
 
-Resolve supporting `docs/` paths inside the installed skill or from the Agents root in source.
+Use the user's concern, planned change or upcoming work. For ordinary work in a Harness project check the canonical owner's `harness snapshot`, task and parent slice. If none supplies a scope, use recent Git path history to prioritize repeatedly changed paths. Treat churn as a priority signal, not evidence of an architecture defect.
 
-1. Read the user's concern, planned change or upcoming work. For ordinary Harness work also read `harness snapshot`, the task and parent slice at the canonical record owner. When none supplies a scope for an ordinary audit, use recent Git path history to prioritize repeatedly changed paths. Treat churn as a priority signal, not evidence of an architecture defect.
-   For independent review use selected requirements, constraints, original evidence and the exact target. Skip unfiltered records including status, snapshot and resume notes. If the target cannot be isolated or builder reasoning or prior verdicts leak before independent assessment, preserve evidence and report independent review pending for a clean context.
-   If the user explicitly asks for a comprehensive, exhaustive, repo-wide, or entire-codebase audit, open [docs/comprehensive-codebase-audit.md](docs/comprehensive-codebase-audit.md) and follow that protocol; ordinary scoped reviews continue with this workflow, and Architecture Review remains the owner and selection authority.
-2. Read relevant docs, ADRs, glossary/context docs and tests. Defer prior findings until independent assessment. Respect existing decisions unless there is concrete friction.
-3. Trace callers, data flow, configuration, side effects, and verification seams. Use `rg` first; avoid broad rewrites.
-4. When the target area changes integration topology, a shared substrate, cross-component coordination, or failure containment, open `docs/whole-system-review.md` and apply its optional lens. Skip it for contained local refactors.
-5. When the reviewed change adds an entrypoint or touches durable behavior reachable from two or more entrypoints, open `docs/multi-entrypoint-capability-review.md` and apply its ownership, bypass, effect, and proof checks. Skip it when work stays behind one existing interface, entrypoints share only a product-free primitive, or the project already has one proven behavior path and the new work does not change it.
-6. Look for signals:
-   - callers must understand too much implementation detail;
-   - one behavior is scattered across many files;
-   - tests need private helpers, mocks of internals, or duplicated setup;
-   - a large file mixes unrelated reasons to change;
-   - a wrapper adds vocabulary but no leverage;
-   - a seam has only one real adapter;
-   - adding the next feature would require editing many callers.
-7. Classify dependency shape for each candidate:
-   - **In-process**: pure computation or in-memory state. Deepen and test through the new interface.
-   - **Local-substitutable**: local test stand-ins exist, such as temp files or in-memory stores. Keep the seam internal and test with the stand-in.
-   - **Remote but owned**: define a port at the seam, with production and in-memory adapters.
-   - **True external**: inject a port for the third-party dependency and use a mock/test adapter.
-8. Keep only candidates with concrete friction and a change that earns its abstraction under the principles above. It is valid to return no candidates; do not fill a quota.
-9. Present ranked opportunities. For each, include files, current friction, proposed shape, why it improves locality/leverage/testability, dependency shape, risk, and suggested verification.
-   When a candidate consolidates rules or calculations, including internal duplication behind one entrypoint, compare material guards, defaults, units, rounding, clamps, failure behavior, and intentional variants before claiming equivalence. Distinguish structural preservation from an authorized correction with a named domain authority; leave unsupported semantic choices unresolved. Carry discriminating inputs and evidence into the candidate's existing Risk/Verification fields and the selected handoff's acceptance criteria; baseline equivalence alone does not establish scientific correctness.
-10. Stop for selection. For one user-selected candidate at a time, resolve an unsettled seam or acceptance contract with `prepare-change` where available, or use the existing project requirements and evidence directly; do not develop implementation detail for or schedule unselected candidates.
+For independent review use the exact candidate, selected requirements, constraints and original evidence. Skip status, snapshots, prior findings and resume notes. If builder reasoning or prior verdicts leak before assessment, or you cannot isolate the target, preserve evidence and report independent review pending for a clean context.
+
+Resolve `docs/` inside the installed skill or from the Agents root in source.
+
+- If the user explicitly asks for a comprehensive, exhaustive, repo-wide, or entire-codebase audit, follow `docs/comprehensive-codebase-audit.md`. Architecture Review owns selection. All ordinary scoped reviews continue with this workflow.
+- For changed topology, shared infrastructure, coordination or failure containment use `docs/whole-system-review.md`. Skip it for local refactors.
+- When the reviewed change adds an entrypoint or touches durable behavior reachable from two or more entrypoints, use `docs/multi-entrypoint-capability-review.md`. Skip it when work stays behind one existing interface, entrypoints share only a product-free primitive, or the project already has one proven behavior path and the new work does not change it.
+
+## Principles
+
+Trace a real caller with `rg`. Check requirements, prior design decisions, data, configuration, effects and tests. Identify knowledge that leaks into callers or changes that cross unrelated owners.
+
+**Deletion test.** Imagine removing a module. Does its complexity disappear or spread to callers? Prefer hiding a real decision behind an interface callers can test. For example, if every client handles a lost acknowledgement differently, move reconciliation to the writer and test each public caller. A file split alone proves little. Prefer a safe vertical change over rearranging layers.
+
+## Vocabulary
+
+A module earns its place when it hides behavior behind a simpler interface. Count everything callers need to know, including ordering, failures and side effects.
+
+Classify each dependency by how the caller can exercise it. For in-process behavior test the interface. For local-substitutable resources use a real temporary substitute. At a remote-owned boundary compare production and in-memory adapters. For true-external services isolate third-party effects behind a testable boundary. Introduce abstraction only for real variation, hidden complexity or an established pattern.
+
+When consolidating calculations or rules compare guards, defaults, units, rounding, clamps, refusals and intentional variants. A correction needs a named domain authority. Leave unsupported choices open. Put discriminating inputs and evidence in Risk, Verification and any selected acceptance criteria. Baseline equivalence alone cannot establish scientific correctness.
 
 ## Output
+
+Rank concrete opportunities by the cost to callers. It is valid to return no candidates, so do not fill a quota.
 
 ```markdown
 Verdict: <short overall judgment>
@@ -74,13 +53,12 @@ Candidates:
 Recommended next step: <select one candidate for proportional preparation | No action>
 ```
 
-When no candidate clears the bar, keep the `Verdict:` line, replace the candidate list with `Candidates: None — <why no candidate cleared the bar>`, and set `Recommended next step: No action`; omit candidate subfields.
-
-For large architecture reviews, offer to turn the candidates into a temp-file report and use `archify` for requested diagram artifacts. Do not create report files unless the user asks for that artifact.
+When no candidate clears the bar, give the verdict, `Candidates: None` with the reason and `Recommended next step: No action`.
 
 ## Rules
 
-- Do not propose a new abstraction unless it hides real complexity or matches an existing pattern.
-- Do not suggest horizontal "split by layer" work when a vertical task would be safer.
-- Do not edit code unless the user explicitly asks for implementation.
-- Route concrete selected work to the project's current specification and record owners. Do not create tasks directly during the review. If asked to retain unselected candidates, use the active writer's proposal route without elaborating or scheduling them. Where Harness owns the records, use `harness-record` for inbox items.
+Stop for selection. Resolve one user-selected candidate at a time with the project's requirements, evidence and record owners. `prepare-change` is optional. After selection, do not develop implementation detail for or schedule unselected candidates.
+
+Do not create tasks directly during the review. If asked to retain other candidates, use the active writer's proposal route without elaborating or scheduling them. For Harness inbox items use `harness add-inbox` at the record root or `harness-record` when available.
+
+Create reports or diagrams only on request. For diagrams use the requested format directly or `archify` when available.

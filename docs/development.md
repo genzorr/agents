@@ -13,7 +13,11 @@ python3 -m unittest discover -s tests
 bash scripts/test-prune-safety.sh
 ```
 
-[CI](../.github/workflows/validate.yml) runs these checks on Python 3.9 and 3.13. Before moving the runner, check [Python build availability](https://github.com/actions/python-versions/blob/main/versions-manifest.json) for both. To try the minimum version locally use `uv run --python 3.9 --no-project python -m unittest discover -s tests`. See [maintainer checks](../AGENTS.md#commands) for sibling ownership and local records.
+[CI](../.github/workflows/validate.yml) runs these checks on Python 3.9 and 3.13. Before moving the runner, check [Python build availability](https://github.com/actions/python-versions/blob/main/versions-manifest.json) for both. To try the minimum version locally use `uv run --python 3.9 --no-project python -m unittest discover -s tests`. See [maintainer checks](#maintainer-checks) for sibling ownership and local records.
+
+### Maintainer checks
+
+With the registered sibling repositories present, run `python3 scripts/check_cross_repo_consistency.py`. If this checkout has an ignored `docs/harness/` ledger, run `harness check` here. For a provider change check the [installer contract](skill-installer-contract.md), including [conflict recovery](#diagnosis-and-recovery). The Claude project wrapper imports `@AGENTS.md` before provider additions.
 
 ## Local outputs and retention
 
