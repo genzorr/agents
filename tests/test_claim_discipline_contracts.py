@@ -133,7 +133,7 @@ class ClaimDisciplineContractsTest(unittest.TestCase):
                 self.assertIn("Never mutate an Area Brief", text, (platform, skill))
         boundary_phrases = {
             "AGENTS.md": ("Ask the operator before", "live mutation"),
-            "codex/AGENTS.md": ("External writes, destructive actions", "confirmation"),
+            "codex/AGENTS.md": ("External writes", "destructive actions", "explicit user authorization"),
             "claude/rules/think-before-coding.md": ("External writes, destructive actions", "confirmation"),
         }
         for path, phrases in boundary_phrases.items():

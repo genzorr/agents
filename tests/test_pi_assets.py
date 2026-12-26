@@ -474,6 +474,8 @@ class PiAssetsTest(unittest.TestCase):
         for identity, source in (("architecture-review", "codex/skills/architecture-review"), ("archify", "codex/skills/archify"), ("surface-unknowns", "shared/skills/surface-unknowns")):
             expected = inventory(ROOT / source)
             if identity == "architecture-review":
+                # Provider invocation policy belongs to Codex alone.
+                expected.pop("agents/openai.yaml")
                 for name in ("multi-entrypoint-capability-review", "whole-system-review", "comprehensive-codebase-audit"):
                     path = ROOT / "docs" / f"{name}.md"
                     expected[f"docs/{name}.md"] = (stat.S_IMODE(path.stat().st_mode), path.read_bytes())

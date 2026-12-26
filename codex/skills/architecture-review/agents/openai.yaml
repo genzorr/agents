@@ -1,0 +1,6 @@
+interface:
+  display_name: "Architecture Review"
+  short_description: "Review boundaries, dependencies and design tradeoffs."
+  default_prompt: "Use $architecture-review to assess the requested design and explain the options before making changes."
+policy:
+  allow_implicit_invocation: false

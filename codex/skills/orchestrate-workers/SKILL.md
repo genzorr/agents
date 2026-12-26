@@ -19,7 +19,7 @@ Read [Assignment and continuity](references/worker-contract.md#assignment-and-co
 
 Read [Assess returns and obtain review](references/worker-contract.md#assess-returns-and-obtain-review) when work returns or review becomes due. Inspect actual files, meaningful checks and their limits; integrate, correct or continue within the work already authorized. An ordinary failure or progress message does not pause authorized execution. Required independent review of the final result does not replace the requesting orchestrator/user’s acceptance decision; a feature owner cannot accept or close its feature.
 
-Only for an active independent-review request, read [the reviewer protocol](references/independent-reviewer-protocol.md). Use fresh contexts for substantive review requests, identify exact targets, verify finding closure and distinguish whole-target review from focused fix verification. Ordinary feedback creates no review panel.
+Only for an active independent-review request, read [the reviewer protocol](references/independent-reviewer-protocol.md). Follow its reviewer selection, exact target and closure rules for whole-target review and focused fix verification. Ordinary feedback creates no review panel.
 
 Only a direct request naming the ordinary-task route can enable the [manual ordinary-task exception](references/worker-contract.md#existing-manual-ordinary-task-exception). A feature-owner launch cannot use it.
 

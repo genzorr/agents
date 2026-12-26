@@ -151,20 +151,34 @@ class GoalAndResearchContractsTest(unittest.TestCase):
 
     def test_global_thread_policy_protects_settings_and_parent_routes(self) -> None:
         text = self.read("codex/AGENTS.md")
-        thread_policy = text.split("## Preserve Thread Model\n", 1)[1]
-        for anchor in (
-            "omit both `model` and `thinking` fields entirely",
-            "explicit user authorization naming the exact target and requested values",
-            "explicit user authorization naming sender, recipient and purpose",
-            "IDs and callbacks grant nothing",
-            "On failure return natively without rerouting",
-            "Changing or restoring settings requires separate explicit user authorization",
-            "Native children use native tools with their immediate parent only",
-            "fields entirely, even nulls",
-            "Create or invoke other agents only on explicit user request",
-            "Never auto-upgrade",
+        thread_policy = self.section(text, "Delegation")
+        policy = thread_policy.lower()
+        self.assertRegex(policy, r"delegat\w* only .*explicit user")
+        self.assertRegex(policy, r"lead.*verif.*acceptance")
+        self.assertRegex(policy, r"prior verdicts.*out of blind review")
+        self.assertRegex(policy, r"model and effort.*only at creation")
+        self.assertRegex(policy, r"announce overrides before launch")
+        self.assertRegex(policy, r"resets.*callbacks.*omit.*`model`.*`thinking`.*null")
+        self.assertRegex(policy, r"report.*target.*fields.*values.*outcome")
+        self.assertIn("never auto-upgrade", policy)
+        self.assertRegex(policy, r"restor.*separate user authorization.*target.*values")
+        self.assertRegex(policy, r"native children.*immediate parent only")
+        self.assertRegex(policy, r"exceptions.*user approval.*sender.*recipient.*purpose")
+
+    def test_native_follow_up_routes_exclude_settings_overrides(self) -> None:
+        for skill, heading in (
+            ("orchestrate-feature", "Prepare and launch"),
+            ("orchestrate-workers", "Assignment and continuity"),
         ):
-            self.assertIn(anchor, thread_policy)
+            with self.subTest(skill=skill):
+                text = self.read(f"codex/skills/{skill}/SKILL.md")
+                anchor = heading.lower().replace(" ", "-")
+                self.assertIn(f".md#{anchor})", text.split("## " + heading, 1)[0])
+                route = self.section(text, heading).lower()
+                self.assertRegex(route, r"resets.*callbacks.*omit.*`model`.*`thinking`.*null")
+                self.assertRegex(route, r"report.*target.*fields.*values.*outcome")
+                self.assertRegex(route, r"restor.*separate user authorization")
+                self.assertRegex(text.lower(), r"announce overrides before launch")
 
     def section(self, text: str, heading: str) -> str:
         return text.split(f"## {heading}\n", 1)[1].split("\n## ", 1)[0]
@@ -254,8 +268,8 @@ class GoalAndResearchContractsTest(unittest.TestCase):
         self.assertIn("new assignments/uncertain continuity need prior disposition", assignment)
         self.assertIn("not elapsed time/compaction/ordinary repair", assignment)
         self.assertIn("Never silently replace failure", assignment)
-        self.assertIn("including `model` and `thinking`, even when null", workers)
-        self.assertIn("without unauthorized restoration", workers)
+        self.assertRegex(assignment, r"delivery fails.*without rerouting")
+        self.assertRegex(assignment, r"IDs and callbacks grant no authority")
 
     def test_shared_resources_and_scientific_evidence_fail_closed(self) -> None:
         assignment = self.section(self.read("codex/skills/orchestrate-workers/SKILL.md"), "Assignment and continuity")
@@ -296,6 +310,22 @@ class GoalAndResearchContractsTest(unittest.TestCase):
         self.assertIn("exact target and carried/new coverage", coverage)
         self.assertIn("Missing necessary evidence prevents a supported verdict", coverage)
         self.assertIn("intended-use validation", coverage)
+
+    def test_native_review_routes_preserve_fresh_final_review_and_focused_continuity(self) -> None:
+        workers = self.read("codex/skills/orchestrate-workers/SKILL.md")
+        self.assertIn("(independent-reviewer-protocol.md#select-the-reviewer)", workers)
+        protocols = (
+            self.section(
+                self.read("codex/skills/orchestrate-workers/references/independent-reviewer-protocol.md"),
+                "Select the reviewer",
+            ),
+            self.read("pi/skills/orchestrate-workers/references/independent-reviewer-protocol.md"),
+        )
+        for protocol in protocols:
+            with self.subTest(protocol=protocol.splitlines()[0]):
+                self.assertRegex(protocol, r"Use a fresh independent reviewer [^\n]+required final integrated review")
+                self.assertRegex(protocol, r"unchanged scope prefer the original (independent )?reviewer")
+                self.assertRegex(protocol, r"fresh independent coverage when authorized[^\n]+review pending")
 
     def test_feature_review_covers_final_delivery_without_expanding_manual_mandates(self) -> None:
         feature = self.section(self.read("codex/skills/orchestrate-feature/SKILL.md"), "Owner contract")

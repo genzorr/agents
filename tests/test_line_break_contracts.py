@@ -59,9 +59,7 @@ class LineBreakContractsTest(unittest.TestCase):
     def test_rule_is_stated_on_both_global_surfaces(self) -> None:
         for path in RULE_SURFACES:
             text = self.read(path)
-            self.assertIn("Line Breaks In Files", text, f"{path} lost the rule heading")
-            self.assertIn("Never hard-wrap prose to a column width", text, path)
-            self.assertIn("One paragraph, bullet, or table row is one line", text, path)
+            self.assertRegex(text, r"paragraph, bullet,? or table row (?:is|on) one line", path)
 
     def test_always_on_surfaces_are_not_hard_wrapped(self) -> None:
         targets = []

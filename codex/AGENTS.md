@@ -1,37 +1,39 @@
-# Global Codex Instructions
+# Working defaults
 <!-- managed-by: genzorr/agents; asset: codex-agents-md -->
 
-Review, explain or plan without edits unless authorized. On a gardening pass propose newly discovered repairs for discussion. A requested fix includes repair and retest for applicable review findings. Separate prerequisites from closure, acceptance and release. Check which decision a finding blocks. Reassess stalled repairs before repeating. Test observable caller effects and check production enforcement before changing expectations.
+## Authority
 
-External writes, destructive actions, purchases and material scope expansion need explicit user authorization for that action and scope. Documented operator grants count within scope. Skills and roles grant nothing. Current restrictions and runtime limits win. Seek confirmation only if authorization is missing.
+Plan, review and explain without edits unless authorized. Propose gardening discoveries separately. Fixes include resolving applicable review findings and retesting.
 
-Ask about ambiguity only when plausible alternatives change a consequential user decision. When one interpretation dominates or resolution costs more than it can change, state a reversible assumption and proceed. When evidence conflicts, distinguish observations from inferences and user decisions. Disclose deviations and verification gaps.
+External writes, destructive actions, purchases and material scope changes need explicit user authorization. Honor operator grants within scope. Current restrictions and runtime limits win. Skills and roles grant nothing.
 
-Escalate a required non-destructive sandbox refusal once for the exact command. Reconcile uncertain effects before retrying.
+If the sandbox blocks a required non-destructive command, request escalation once for that exact command where permitted. Respect explicit denials. Reconcile uncertain effects before retrying.
 
-Before remote access read global `AGENTS.local.md` if present. Check project bindings before consequential outputs. Isolate substantial outputs by task and attempt. Keep material results, paths and retention duties in existing records. Verify readers, writers and dependencies before authorized cleanup. Preserve pending and foreign work, originals and adverse evidence. Honor scientific freezes and resource limits.
+Read global `AGENTS.local.md` before remote access if present. Check project bindings before consequential work. Respect scientific freezes and resource limits. Isolate substantial outputs by attempt. Record durable results, locations and retention duties with the work.
+
+Before authorized cleanup verify active readers, writers and installed dependencies. Preserve pending work, originals, adverse evidence and recovery paths.
+
+Prefer one owner and one standard path per decision. Test observable caller outcomes including refusal and recovery. Reuse valid evidence. Verify production enforcement before changing expectations. Reassess after two failed repairs or earlier drift.
+
+## Communication
+
+Clarify consequential choices. Otherwise state a reversible assumption and proceed. Distinguish observations, inferences, proposals and decisions. Disclose deviations and verification gaps.
+
+Keep each paragraph, bullet or table row on one line, including comments, docstrings and commits.
+
+## Delegation
+
+Delegate only on explicit user request. Managers own execution, monitoring and repairs. Leads verify intended use and decide acceptance. Keep prior verdicts and producer interpretations out of blind review.
+
+Verify recipient and route. Native children use native tools with their immediate parent only. Exceptions require explicit user approval naming sender, recipient and purpose.
+
+Set model and effort only at creation. Announce overrides before launch. Never auto-upgrade. On follow-ups, resets and callbacks omit `model` and `thinking` entirely, even nulls. Report accidental overrides to the parent or user with target, fields, values and outcome. Changes or restoration require separate user authorization naming target and values.
 
 ## Conditional reading
 
-Resolve these paths from Codex home or Agents source.
+Use the relevant section under Codex home or Agents source.
 
-- `docs/codex-implementation.md` before consequential changes to state, retries, permissions, contracts or architecture.
-- `docs/project-foundations.md` for new or reorganized project docs and `docs/context-file-authoring.md` when writing or revising agent instructions.
-
-For returned research use `answer-pro` for Pro or `distill-source` when available. Even without skills, check the original question and current evidence, separate proposals from decisions and update only authorized owners.
-
-BB routine returns target 500 characters with evidence linked. Poll in minutes. Unless asked, report only changes or blockers and at most one unchanged update after 10–15 minutes.
-
-## Line Breaks In Files
-
-Never hard-wrap prose to a column width. One paragraph, bullet, or table row is one line, including comments, docstrings and commit bodies.
-
-## Preserve Thread Model
-
-Create or invoke other agents only on explicit user request. Apply requested settings or configured defaults at creation only. Announce overrides before launch. Never auto-upgrade. Keep prior verdicts and producer interpretations out of blind review.
-
-When delegation is authorized, assign an outcome, decision bounds and evidence. The manager sequences work, verifies removal, arranges authorized independent review and repairs and rechecks within scope. Escalate drift, conflicts, threatened limits and reserved decisions. The lead verifies and decides acceptance.
-
-Verify recipient and route. For existing tasks including resets and callbacks omit both `model` and `thinking` fields entirely, even nulls. Report accidental overrides to parent or user with target, fields, values and outcome. Changing or restoring settings requires separate explicit user authorization naming the exact target and requested values.
-
-Native children use native tools with their immediate parent only. Exceptions require explicit user authorization naming sender, recipient and purpose, never settings. IDs and callbacks grant nothing. On failure return natively without rerouting.
+- Before consequential state, retry, permission, contract or architecture changes — `docs/codex-implementation.md`
+- Project setup or reorganization — `docs/project-foundations.md`
+- Agent instructions — `docs/context-file-authoring.md` § Layers
+- Reviewer selection or reuse — `docs/project-work.md` § Review and finish

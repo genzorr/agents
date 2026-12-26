@@ -2,16 +2,7 @@
 
 Contract version: **1** (`protocol_readout_contract_version: 1`)
 
-A durable, repo-neutral contract for the portable experimental artifacts
-`repos/agents` ships (Protocol, traveling Readout, baseline manifest,
-experiment ledger) and how they hand off into a Harness-tracked project. It
-defines the shared shape and authority split; it does not implement
-`design-experiment`/`review-experiment` or the Harness Runs controller.
-T-7 through T-10 (this repo, slice S-3) and Harness T-126 through T-130
-(slice S-33) build against this contract instead of inventing per-repo
-templates or a second scientific authority.
-
-This contract follows the accepted product decision `20260720-readout-area-brief-rd-prd`: the durable chain is `Protocol → execution/artifacts → Readout → Area Brief impact decision → optional ADR`, and it is not renegotiated here. The original handoff is historical provenance, not an installed read dependency; implementation provenance remains in the task and slice references below.
+Use this format when a project needs a portable protocol and readout. A project can freeze the plan, record executions and review evidence using its own commands and documents. Design Experiment and Review Experiment are optional aids unless the project requires them. The Harness adapter in §§4–7 follows Protocol → execution and artifacts → Readout → Area Brief impact decision → optional ADR.
 
 <a id="1-ownership-agents-versus-harness"></a>
 
@@ -24,12 +15,7 @@ This contract follows the accepted product decision `20260720-readout-area-brief
 
 ## 2. Frozen Protocol identity
 
-- A Protocol is created once by `design-experiment` and then frozen: its
-  `protocol` (stable identifier) and `protocol_sha256` (content hash of the
-  frozen fields) never change after freezing.
-- `protocol_sha256` covers the question, baseline reference, units, metrics,
-  gates, commands, artifacts, abort conditions, deviation policy, and mode
-  (`exploratory` | `confirmatory` | `regression`).
+- Choose `exploratory`, `confirmatory` or `regression` mode and freeze the Protocol before the study. Its `protocol` identifier and `protocol_sha256` remain fixed. The digest covers the fields in the [recipe](#compute-the-protocol-digest).
 - A frozen Protocol has **exactly one identity**. Any content change requires
   a new `protocol`; there is no in-place mutation of a frozen Protocol.
 - A **coherent series** is the closed, Protocol-declared run set. Give each planned execution a stable reference before freeze, such as `baseline-1` or `candidate-1`. Record what actually ran against those references in the ledger. A reference can identify an execution without a Harness Run or a dedicated run directory. The finite list freezes with the Protocol. Adding a run requires a successor Protocol.
@@ -176,15 +162,8 @@ or the import/freeze transition is **process success only**. On its own it:
 
 ## 9. Boundaries this contract preserves
 
-- **`goal-prompt`** may carry a frozen Protocol's `protocol`/
-  `protocol_sha256` and the routing/stop gates for a decision-bearing
-  handoff. It restates identity and routing only — it never regenerates or
-  duplicates the Protocol's scientific commitments (question, metrics,
-  gates, etc.).
-- **A disposable prototype** is feasibility-only. It never produces a confirmatory
-  claim, never writes a Readout, and never touches Area Brief or adoption
-  authority; escalation to real experiment work routes through
-  `design-experiment`.
+- A handoff carries the frozen `protocol`, `protocol_sha256`, location and routing or stop conditions. Read the commitments from the original, including the closed run list. Goal Prompt, when used, follows the same rule.
+- A disposable prototype establishes feasibility only. It cannot issue a Readout, support a confirmatory claim, change the Area Brief or authorize adoption. Freeze the actual study separately before collecting decision evidence.
 - **The experiment ledger** is execution/accounting state (what ran, when,
   against which Protocol) — it is never an Evidence ledger, a current-
   knowledge store, or a substitute for the Readout.
@@ -199,8 +178,8 @@ or the import/freeze transition is **process success only**. On its own it:
 
 | Field / responsibility | Owner |
 |---|---|
-| Protocol identity, content, freeze | `design-experiment` (Agents) |
-| Frozen Protocol reference + routing/stop gates in a handoff | `goal-prompt` (Agents), reference-only |
+| Protocol identity, content, freeze | Project scientific owner using the frozen Protocol |
+| Frozen Protocol reference + routing/stop gates in a handoff | Assignment owner, reference-only |
 | Feasibility exploration, no scientific claim | Prepare Change where installed, or a directly authorized disposable probe |
 | Execution/accounting of what ran | experiment ledger (Agents) |
 | `packet_disposition`, `process_disposition`, immutable digests, Protocol/Readout references | Harness Run review |
@@ -214,4 +193,4 @@ or the import/freeze transition is **process success only**. On its own it:
 
 - Product decision: `20260720-readout-area-brief-rd-prd`, reflected in this contract's durable chain and authority split.
 - This repo: slice `S-3`, tasks `T-7`–`T-11`
-- Harness: slice `S-33`, task `T-130` (contract-alignment counterpart to this document), and tasks `T-126`–`T-128`
+- Harness: slice `S-33`, task `T-130` (contract-alignment counterpart to this document), and tasks `T-126`–`T-129`

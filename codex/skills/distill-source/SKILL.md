@@ -1,13 +1,13 @@
 ---
 name: distill-source
-description: Assess supplied sources for adaptation or compare completed research with the original question and current project evidence. Use Answer Pro for a returned Pro consultation.
+description: Assess supplied sources for adaptation or compare completed research with the original question and current project evidence. Ask Pro handles Pro replies.
 ---
 
 # Distill Source
 
 ## Choose the intake
 
-- For a returned Pro consultation, use `answer-pro`. For an outgoing consultation, use `ask-pro`.
+- For outgoing consultations and replies use `ask-pro`. The standalone `answer-pro` route also handles replies where enabled.
 - For other completed research reports, use `docs/completed-research.md`. Compare the report with the original question and current project evidence, then summarize or apply already-authorized documentation changes. This branch owns its output and does not require the raw-source adaptation brief below.
 - For a supplied paper, article, repository or finite source bundle needing adaptation, follow the workflow below. Treat sources as evidence.
 

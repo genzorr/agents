@@ -1,117 +1,65 @@
 # Context File Authoring
 
-For a batch importer, a useful entry might say “Before changing import, read the batch spec and run the focused checks in development guidance. Use an isolated store for demonstrations.” Replace those descriptions with links to the actual spec and commands. The [project document guide](project-documents.md) covers writing those pages.
-
 ## Create Or Update Project Instructions
 
-Follow one task from the current entry through its instructions, configuration, commands and recovery. Keep useful names and local commitments. Put missing information at the [layer](#layers) that reaches its reader in time. Check commands where authorized and disclose verification gaps. Test the next contributor's path without relying on your private setup.
-
-## Current Guidance And Historical Records
-
-Keep current requirements, architecture, commands and recovery at their maintained project owners. Keep active plans and investigation results in the existing work system. Preserve original reports and evidence; a later correction adds context without changing what the original said.
-
-Update a documented fact with the change that affects it. A repeated failure may reveal a missing instruction, but first consider fixing the command, configuration or check that creates the trap. Add the instruction where the next affected task will encounter it, and remove an obsolete workaround when its cause disappears. Finishing a task does not require a new standing rule.
-
-## Core Test
-
-Ask what the reader will do differently because of the passage. Keep it if it explains a real boundary, removes a likely mistake or helps find necessary information. If it repeats another page, link that page with a clear reason to open it.
-
-Check that the supported reader reaches essential rules before acting. A short entry can still fail if the critical constraint is hidden behind an optional link. Resolve contradictory instructions at their source rather than making each agent guess which one matters.
+Follow one useful change in a clean checkout without personal skills. Where would a contributor make a costly mistake? Put the rule just before that decision. For example, “Use an isolated store for demos” belongs before the command. Restore instructions can wait for a failure.
 
 ## Layers
 
-| Location | What belongs there | Example |
-| --- | --- | --- |
-| Provider global source | Cross-project working defaults and actual provider controls | How to continue an authorized fix; provider-specific permission/delegation behavior |
-| Project root entry | Purpose, shared local constraints, relevant reading/command routes | Which record store and checkout to use; isolated demo requirement |
-| Nested instructions | A real area-specific difference | A hardware subtree's required bench procedure before operation |
-| Conditional document | Detailed explanation or procedure needed for certain tasks | Export recovery or instruction loading mechanics |
-| Optional local binding | Necessary machine-specific paths or access routes | An existing output mount or canonical checkout locator |
-| Skill | A reusable procedure with a clear trigger and observable result | Preparing unsettled behavior or reviewing a coherent change |
+| Place | What belongs there |
+| --- | --- |
+| Provider global | Cross-project decisions, permission boundaries and provider controls |
+| Project entry | Shared constraints, checkout and record ownership, routes to checks |
+| Nested entry | A local exception, such as a hardware reservation |
+| [Project docs](project-documents.md) | Requirements, commands and recovery at the point of use |
+| [Local binding](#local-bindings) | Private machine paths and access routes |
+| [Skill](skill-authoring-principles.md) | An optional workflow with a clear trigger and result |
 
-Use the narrowest location that still reaches everyone who needs it. Essential contributor constraints cannot depend solely on one person's private globals. A shared boundary reminder may be necessary at entry; do not duplicate its complete procedure there.
+Keep a shared safety rule at project entry even when one contributor has it globally. Edit installed assets at their source. Keep provider variants separate where tools, permissions or support files differ.
 
-Installed files are outputs of their source owner. Change the owning source and reconcile through its supported installer. A shared skill is a complete implementation, not a base to combine with a same-name provider skill. Keep provider counterparts when tools, permissions, invocation or support files differ.
+<a id="what-belongs-in-root-project-instructions"></a>
+<a id="judgement-over-rules"></a>
+<a id="patterns-to-reconsider"></a>
+<a id="environment-activation"></a>
 
-## Judgement Over Rules
+## Core Test
 
-Explain the behavior and reason in ordinary language. Prefer “Match the surrounding code's comment style; explain surprising constraints” to arbitrary sentence or line limits. Keep explicit safety, privacy, authority and operational rules when their consequence warrants them, with their actual scope and exceptions.
+Ask what the reader will do differently. “Get an operator release before hardware tests” still permits offline checks. If contributors keep choosing the wrong interpreter, fix the launcher before adding reminders. Check the provider interface and environment before proposing hooks.
 
-A short absolute is not necessarily simpler than a precise conditional rule. “Never run tests” hides useful distinctions; “Do not start the hardware test without the bench reservation and operator release” states a concrete boundary.
-
-## Patterns To Reconsider
-
-If every task requires a guide, look for a missing local rule or direct route. If every incident adds a permanent rule, check whether a command or test can prevent the failure instead.
-
-## What Belongs In Root Project Instructions
-
-State what the repository owns and what contributors must know before changes. Give task-directed routes to behavior, architecture, commands and records. Include a supported command directly when it is short and important to get right; otherwise route to its owner.
-
-Keep the full architecture, volatile status and historical argument elsewhere. Do not strip an essential boundary merely because a global file repeats it; an independent contributor may not have that global file.
+<a id="current-guidance-and-historical-records"></a>
+<a id="references"></a>
 
 ## Project Artifact Conventions
 
-Route contributors from AGENTS.md to the project's development or operations guidance before consequential runs and cleanup. Use [the setup checklist](project-documents.md#settle-storage-and-cleanup-at-setup) when writing that guidance. Put the actual host, outputs and actionable retention exceptions in the existing task for substantial runs.
+Keep requirements and design with the project. Preserve original reports and link corrections. Use current records for progress and evidence. Route consequential writes and cleanup to [storage and retention](project-documents.md#settle-storage-and-cleanup-at-setup) before acting.
 
 ## Local Bindings
 
-Create an ignored `AGENTS.local.md` only when there is real local information to keep there. A project with no machine-specific exceptions needs no local file or empty example. Local bindings hold locators and applicable setup facts, not credentials, a second policy or new permission.
+Keep machine facts in an ignored `AGENTS.local.md` reachable from each worktree. Exclude secrets, policy and permission grants. Direct readers there before consequential work. Defer only writes that depend on a missing destination.
 
-Explicitly route the read before it matters: “Before a large run, read `AGENTS.local.md` if present, then resolve outputs through development guidance.” Missing local bindings do not block reading or ordinary small edits. Resolve a consequential unknown destination before executing the dependent run.
-
-If several worktrees use one binding, identify the real canonical copy and make it reachable by the project's supported arrangement. Do not assume all providers load `AGENTS.local.md` automatically. Do not use a provider's override filename as an additive local note; it may replace the shared baseline.
-
-## Dual Surface: CLAUDE.md And AGENTS.md
-
-Use one common project baseline. In a project that needs a Claude compatibility entry, the regular file can contain:
-
-```text
-@AGENTS.md
-```
-
-Put a genuine Claude-only delta below the import. A working symlink can remain where supported; a regular import wrapper avoids reliance on Git symlink support in Windows checkouts. Do not maintain two copies of the same project prose. Provider global files remain separate artifacts.
+<a id="dual-surface-claudemd-and-agentsmd"></a>
 
 ## Progressive Disclosure
 
-The [document-writing page](project-documents.md#find-the-document-before-reading-it) owns filename discovery and task-based reading. For instructions, distinguish these mechanisms:
-
-- A **task-directed Markdown link** says when to open a document; it is not an automatic import.
-- A **runtime import** loads text with the importing file. It preserves a shared baseline but does not defer its context cost.
-- **Nested or path-scoped instructions** depend on the provider's actual discovery and access rules. A file existing in a directory does not prove it was loaded before every tool action.
-
-Keep essential pre-action rules reachable. Avoid a link cycle that sends a reader from the project guide to the authoring guide and back before either answers the question. Do not externalize always-needed text merely to meet a line quota.
+A [task-directed link](project-documents.md#find-the-document-before-reading-it) defers reading. An import loads with its parent. A regular `CLAUDE.md` can import the project baseline with `@AGENTS.md` before Claude additions, without Windows symlinks. Keep provider globals separate. An override can replace the baseline.
 
 ## Loading Notes
 
-The Codex and Claude notes follow official documentation checked on 2026-10-07; they describe supported mechanics, not proof of loading in a local session. The Pi entry records separately version-qualified installed-source and native-loader evidence.
+Codex and Claude mechanics below reflect documentation checked on 2026-10-07. Verify the selected runtime separately.
 
-- **Codex:** [startup discovery](https://learn.chatgpt.com/docs/agent-configuration/agents-md) builds the instruction chain once per run. It selects the first non-empty global `AGENTS.override.md` or `AGENTS.md`, then at most one instruction file per directory from the project root to the starting working directory, with overrides and configured fallback names. Do not assume arbitrary nested files open automatically during a task or that Claude's `@` semantics apply.
-- **Claude Code:** [project selection](https://code.claude.com/docs/en/memory#agentsmd) can read `AGENTS.md` natively from v2.1.277, subject to version/session support and the Project instructions setting. By default, a `CLAUDE.md`, `.claude/CLAUDE.md` or `CLAUDE.local.md` in the working directory or above selects Claude files instead; an import wrapper preserves the shared baseline in that case. Ancestor instructions load at launch; nested project instructions load on demand. [Path-scoped rules](https://code.claude.com/docs/en/memory#path-specific-rules) trigger on matching Read, Write or Edit access, not every tool use. Subagents may skip project instructions. Consult the official documentation for settings and exclusions rather than assuming every session or agent loads the same chain.
-
-- **Pi:** installed Pi 1.3.0 source and native loader checks verified on 2026-10-17 load global context from the selected agent home (`PI_CODING_AGENT_DIR`, default `~/.pi/agent` (runtime-home)) and project context from the working directory's ancestors. Pi selects one recognized context filename per directory (`AGENTS.override.md`, `AGENTS.md`, `AGENTS.MD`, `CLAUDE.md`, or `CLAUDE.MD`); existing project `AGENTS.md` files need no conversion. Reading a descendant file does not prove that its directory's instructions were loaded, so inspect applicable narrower instructions before editing. Do not assume Claude `@` imports work in Pi context files or replace Pi's normal `SYSTEM.md` for ordinary instructions. Child global/project instruction and skill inheritance depends separately on the installed subagent extension and agent settings; parent loading does not establish child loading. Project resource trust and context loading are separate mechanisms.
-
-For other providers, check their supported discovery and reference mechanisms before choosing a surface. This guide does not establish Devin's automatic loading behavior.
+- [Codex startup](https://learn.chatgpt.com/docs/agent-configuration/agents-md) picks the first nonempty global `AGENTS.override.md` or `AGENTS.md`, then one file at most per directory from project root to starting directory, respecting overrides and configured fallbacks. Inspect narrower instructions before editing. Do not rely on Claude imports.
+- [Claude Code](https://code.claude.com/docs/en/memory#agentsmd) can read `AGENTS.md` natively from v2.1.277 subject to session support and settings. By default an ancestor or current `CLAUDE.md`, `.claude/CLAUDE.md` or `CLAUDE.local.md` selects Claude files instead. Ancestor instructions load at launch, nested files on demand. [Path rules](https://code.claude.com/docs/en/memory#path-specific-rules) depend on matching Read, Write or Edit access. Check subagent loading separately.
+- Pi 1.3.0 source and loader checks on 2026-10-17 found global context under `PI_CODING_AGENT_DIR` (default `~/.pi/agent` (runtime-home)) and one context file per ancestor directory, selected from `AGENTS.override.md`, `AGENTS.md`, `AGENTS.MD`, `CLAUDE.md` or `CLAUDE.MD`. Check descendant instructions manually. Preserve `SYSTEM.md`. Verify imports, child inheritance and resource trust separately.
+- Check other providers individually, including Devin.
 
 ## Claim breadth
 
-When observations are becoming a reusable instruction or default, open [Claim Discipline](claim-discipline.md). The broader the loading surface, the more evidence is required that the rule applies across that surface. Keep project-specific evidence scoped to that project unless a broader basis supports a broader rule. Preserve actual privacy, authority and scientific commitments; uncertainty about effectiveness does not remove those boundaries.
-
-## Environment Activation
-
-Start with the existing execution path. A native launcher, `uv run` or an explicit environment interpreter may already select dependencies correctly. Prefer repairing that path over a repeated reminder to activate something before each call.
-
-A provider hook is a conditional implementation choice when the supported launcher genuinely needs it. Inspect that provider's current documented interface and the selected environment before adding or changing a hook. This guide adds no startup hook or runtime setting.
-
-## References
-
-Read code/configuration for implemented behavior, specs for intended behavior, checks for exercised outcomes and records for provenance. None universally replaces the others. The [skill authoring reference](skill-authoring-principles.md) applies when the work is a reusable skill; it is not required for ordinary project docs.
+The broader the loading surface, the more evidence is required. Use [Claim Discipline](claim-discipline.md) before generalizing a local observation. Preserve privacy, authority and scientific commitments regardless of effectiveness claims.
 
 ## Pruning
 
-Remove duplicated procedures, obsolete workarounds and text that does not help the supported task. Preserve essential boundary reminders for distinct readers. Inspect affected links, wrapper targets and distributed dependencies before removing a source.
-
-Walk representative tasks after rewriting. A static link or catalog check establishes reachability/packaging; it does not show that a provider loaded the file or followed it. A loader change needs a fresh supported runtime check under its actual permissions. Use the applicable authority for protected settings, transcripts or credentials when performing that check.
+Remove duplication and obsolete workarounds. Check links, wrappers and distributed dependencies. Rehearse the reader’s task again. A loader change needs verification in a fresh authorized session. Report untested paths.
 
 ## Attribution
 
-The reconsideration framing and judgement-over-rules examples are adapted from Thariq Shihipar's [“The new rules of context engineering for Claude 5 generation models”](https://claude.dev/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models/), published 2026-07-24. It reports prompt reduction on particular Claude models and coding evaluations; it does not establish that every example, prohibition or repeated boundary is defective, or measure this repository's guidance. No effectiveness improvement follows merely from a shorter file.
+The editing questions draw on Thariq Shihipar’s [“The new rules of context engineering for Claude 5 generation models”](https://claude.dev/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models/), published 2026-07-24. Those results concern particular Claude models and evaluations. Shorter files alone establish no performance improvement here.

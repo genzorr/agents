@@ -24,15 +24,6 @@ class BoundedCognitionContractsTest(unittest.TestCase):
             return self.read("docs/codex-implementation.md")
         return self.read(path)
 
-    def test_conditional_guides_are_reachable(self) -> None:
-        text = self.read("codex/AGENTS.md")
-        # Exercise selection separately with the reader cases in docs/development.md.
-        conditional = text.split("## Conditional reading", 1)[1].split("\n## ", 1)[0]
-        for name in ("codex-implementation", "project-foundations", "context-file-authoring"):
-            target = f"docs/{name}.md"
-            self.assertIn(target, conditional)
-            self.assertTrue(self.read(target).strip(), target)
-
     def test_routine_repair_preserves_caller_checks(self) -> None:
         text = self.read("codex/AGENTS.md")
         self.assertRegex(text.lower(), r"observable.*caller|caller.*observable")
@@ -45,44 +36,40 @@ class BoundedCognitionContractsTest(unittest.TestCase):
         surgical = self.read("claude/rules/surgical-changes.md")
 
         for text in (codex, think):
-            self.assertIn("local reasoning", text)
-            self.assertIn("bounded failure", text)
-            self.assertIn("blast radius", text)
-            self.assertIn("local component correctness is not sufficient", text)
-            self.assertIn("first find and reuse the existing path for its durable behavior", text)
-            self.assertIn("do not implement a parallel copy in the nearest adapter", text)
-
+            self.assertRegex(text.lower(), r"reuse.*existing (?:writer|path).*adapter")
+            self.assertRegex(text.lower(), r"queues.*caches.*migrations.*permission")
+            self.assertRegex(text.lower(), r"scale safeguards.*spread")
         for text in (codex, surgical):
-            self.assertIn("small diff", text.lower())
-            self.assertIn("hidden operational knowledge", text)
-            self.assertIn("proportionate safeguards", text)
+            self.assertRegex(text.lower(), r"small diff.*hidden.*caller")
 
     def test_global_surfaces_require_consequence_level_test_design(self) -> None:
         for path in ("codex/AGENTS.md", "claude/rules/think-before-coding.md"):
-            text = self.implementation_guidance(path)
-            for phrase in (
-                "Test consequences, not decisions.",
-                "production defect it would catch",
-                "synthetic valid and invalid inputs",
-                "test that enforcement through observable behavior",
-                "artifact or contract under test",
-                "what the remaining production code still guarantees",
-            ):
-                self.assertIn(phrase, text, path)
+            text = self.implementation_guidance(path).lower()
+            self.assertRegex(text, r"production defect.*observable behavior", path)
+            self.assertRegex(text, r"synthetic.*valid and invalid", path)
+            self.assertRegex(text, r"removing a guard.*(?:protect|guarantee)", path)
 
     def test_global_authorization_preserves_mixed_requests_and_existing_consent(self) -> None:
         codex = self.read("codex/AGENTS.md")
         self.assertIn("without edits unless authorized", codex)
-        self.assertIn("explicit user authorization for that action and scope", codex)
-        self.assertIn("confirmation only if authorization is missing", codex)
-        self.assertIn("gardening pass propose newly discovered repairs", codex)
-        self.assertIn("Documented operator grants count within scope", codex)
-        self.assertIn("Current restrictions and runtime limits win", codex)
+        self.assertRegex(codex.lower(), r"external writes.*destructive.*purchases.*scope.*explicit user authorization")
+        self.assertRegex(codex.lower(), r"propose .*gardening .*separately")
+        self.assertRegex(codex.lower(), r"grants.*within scope.*restrictions.*win")
+        self.assertRegex(codex.lower(), r"sandbox.*required non-destructive.*escalat\w* once.*exact command.*permitted")
+        self.assertRegex(codex.lower(), r"respect explicit denials")
+        self.assertRegex(codex.lower(), r"reconcile.*before retrying")
         claude = self.read("claude/rules/think-before-coding.md")
         self.assertIn("unless the current session already authorizes that action and scope", claude)
         self.assertIn("Do not implement unless the request also authorizes changes", claude)
         self.assertIn("Ask only for user-owned or difficult-to-reverse choices", claude)
         self.assertNotIn("If you are not confident in it, ask instead of guessing", claude)
+
+    def test_cleanup_requires_consumer_and_recovery_checks(self) -> None:
+        text = self.read("codex/AGENTS.md").lower()
+        self.assertRegex(text, r"isolate.*outputs.*attempt")
+        self.assertRegex(text, r"record.*results.*locations.*retention")
+        self.assertRegex(text, r"before authorized cleanup.*active readers.*writers.*dependencies")
+        self.assertRegex(text, r"preserve.*pending work.*originals.*adverse evidence.*recovery")
 
     def test_denials_distinguish_user_refusal_from_runtime_enforcement(self) -> None:
         text = self.read("claude/CLAUDE.md")
@@ -192,16 +179,9 @@ class BoundedCognitionContractsTest(unittest.TestCase):
         think = self.read("claude/rules/think-before-coding.md")
 
         self.assertNotIn("surface-unknowns", codex)
-        self.assertIn("Ask about ambiguity only when plausible alternatives change a consequential user decision", codex)
-        self.assertIn("one interpretation dominates", codex)
-        self.assertIn("resolution costs more than it can change", codex)
-        self.assertIn("state a reversible assumption and proceed", codex)
-        self.assertIn("deviations and verification gaps", codex)
-        conflicts = next(line for line in codex.splitlines() if "conflict" in line.lower())
-        for distinction in ("observations", "inferences", "user decisions"):
-            self.assertIn(distinction, conflicts.lower())
-        self.assertIn("separate proposals from decisions", codex)
-        self.assertIn("originals and adverse evidence", codex)
+        self.assertRegex(codex.lower(), r"(?:ask|clarify).*consequential.*reversible assumption")
+        self.assertRegex(codex.lower(), r"disclose.*deviations.*verification gaps")
+        self.assertRegex(codex.lower(), r"observations.*inferences.*proposals.*decisions")
         self.assertNotIn("surface-unknowns", think)
         self.assertIn("multiple plausible", think)
         self.assertIn("materially different actions", think)
@@ -385,17 +365,12 @@ class BoundedCognitionContractsTest(unittest.TestCase):
     def test_scalable_mechanism_tie_break_has_matching_constraints(self) -> None:
         for path in ("codex/AGENTS.md", "claude/rules/think-before-coding.md"):
             text = self.implementation_guidance(path)
-            ladder = text.index("reuse-before-build ladder")
-            tie_break = text.index("when candidate designs otherwise satisfy", ladder)
-            self.assertGreater(tie_break, ladder, path)
-            for phrase in (
-                "correctness, safety, authority, proportional-proof, cost, latency, and maintainability constraints",
-                "stronger models, search, learning, evaluation, or compute",
-                "task-specific heuristics",
-                "does not override domain invariants, deterministic checks, or bounded task-specific logic",
-                "does not license a new evaluator, judge, corpus, runner, dependency, or abstraction",
-            ):
-                self.assertIn(phrase, text, path)
+            after_reuse = text.lower().split("standard library", 1)[1]
+            tie_break = next(line for line in after_reuse.splitlines() if "compute" in line)
+            self.assertRegex(tie_break, r"when.*correctness.*safety.*authority.*(?:proof|evidence).*cost.*latency.*maint", path)
+            self.assertRegex(tie_break, r"prefer.*models.*compute.*over accumulating", path)
+            self.assertRegex(tie_break, r"domain invariants.*deterministic checks.*bounded", path)
+            self.assertRegex(tie_break, r"(?:no authority|does not license).*evaluator", path)
 
 
 if __name__ == "__main__":
